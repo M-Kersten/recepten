@@ -4032,10 +4032,10 @@ const concepts=[
 const conceptById=Object.fromEntries(concepts.map(c=>[c.id,c]));
 const conceptGroups=['Keukenbasis','Ingrediënten','Bakken','Koken'];
 
-const pitches={4:'Klaar voor je de tafel hebt gedekt. En je houdt aquafaba over, dat vind ik het leukste.',5:'Ik eet ze stiekem al van de bakplaat.',6:'Zo oranje als een zonsondergang boven de sloot. Vergeet de krokante salie niet!',7:'Bak de champignons echt bruin. Daarna ruikt je hele huis naar bos.',8:'Rode linzen koken vanzelf stuk tot een romige soep. Dat vind ik knap van ze.',9:'Een halfuur roeren in de uien. Daar word je rustig van, en de soep wordt diep zoet.',10:'Er gaat een zak friet in. Echt waar. Kwinker!',11:'Een hele plak bloemkool als steak. Hij is groter dan ik.',12:'Twintig minuten roeren. Ik help mee met kijken.',13:'Pasta die eruitziet als rijst. Daar snap ik nog steeds niks van.',14:'Krokante gnocchi uit de pan. Het lijken net kussentjes.',15:'Buisjes vullen is een beetje priegelen. Ik wil er zelf in kruipen, maar dat mag niet.',16:'Trek strepen met je vork. Ik tel ze altijd na.',17:'Het chicste gerecht van de site. Merijn maakte hem voor Valentijn.',32:'Een feestgerecht in een jasje van bladerdeeg. Jij kent hem van kerst.',19:'Warme peren met koud ijs. Daar krijg ik rillingen van, de goede soort.',20:'Knapperig randje, zacht midden. Ik heb er nooit maar één op.',21:'In het midden zit een staaf spijs. Die eet ik altijd als eerste op.',22:'Drie keer amandel en dikke rozijnen. Merijns kerstfavoriet.',23:'Maak hem een dag van tevoren. Dan hoeft er op het feest alleen nog fruit op.',24:'Hij is groen, net als ik. Ik vind hem dus de mooiste.',25:'Een hele middag werk. Daarna snijd je een plak vol chocoladelaagjes.',26:'Ze zien eruit alsof ze uit een bakkerij komen. Neem de tijd voor de appeltjes.',27:'Een Engels toetje dat in toffeesaus zwemt. Ik zwem graag mee.',28:'Merijn at hem op de Camino. Hij is makkelijker dan hij eruitziet.',29:'Zeven lagen. Neem er een rustige middag voor.',30:'Een simpele cake met rozemarijn. Ik ruik eraan als niemand kijkt.',31:'Pompoen met speculaaskruiden. Ik wist niet dat dat kon.',33:'Sinaasappel en chocola door elkaar. Elke plak ziet er anders uit.',34:'Een bakje, een deksel en flink schudden. Dat is ook mijn favoriete dansje.'};
+const pitches={4:'Klaar voor je de tafel hebt gedekt. En je houdt aquafaba over, handig voor een toetje!',5:'Ik eet ze stiekem al van de bakplaat.',6:'Zo oranje als een zonsondergang boven mijn sloot.',7:'Bak de champignons lekker bruin',8:'Rode linzen koken vanzelf stuk tot een romige soep. Dat vind ik knap van ze.',9:'Een halfuur roeren in de uien, wel je kleren in de was erna want je ruikt een halfuur in de wind.',10:'Er gaat een zak friet in. Echt waar!',11:'Een hele plak bloemkool als steak. Hij is groter dan ik.',12:'Twintig minuten roeren. Ik help mee met kijken.',13:'Pasta die eruitziet als rijst. Daar snap ik nog steeds niks van.',14:'Krokante gnocchi uit de pan. Het lijken net kussentjes.',15:'Buisjes vullen is een beetje priegelen. Ik wil er zelf in kruipen, maar dat mag niet.',16:'Oud en vertrouwde ovenschotel, zonder rode kool deze keer',17:'Het chicste gerecht van de site. Merijn maakte hem voor Valentijn.',32:'Een feestgerecht in een jasje van bladerdeeg. Jij kent hem van kerst.',19:'Warme peren met koud ijs. Ik word er warm en koud van!',20:'Knapperig randje, zacht midden. Ik heb er nooit maar één op.',21:'In het midden zit een staaf spijs. Die eet ik altijd als eerste op.',22:'Drie keer amandel en dikke rozijnen. Merijns kerstfavoriet.',23:'Maak hem een dag van tevoren. Dan hoeft er op het feest alleen nog fruit op.',24:'Hij is groen, net als ik. Ik vind hem dus de mooiste.',25:'Een hele middag werk. Daarna snijd je een plak vol chocoladelaagjes.',26:'Ze zien eruit alsof ze uit een bakkerij komen. Neem de tijd voor de appeltjes.',27:'Een Engels toetje dat in toffeesaus zwemt. Zo’n zwembad zou ik nou ook willen hebben',28:'Merijn at hem op de Camino. Hij is makkelijker dan hij eruitziet.',29:'Zeven lagen. Neem er een rustige middag voor.',30:'Een simpele cake met rozemarijn, verrassend lekker',31:'Pompoen met speculaaskruiden. Ik wist niet dat dat kon.',33:'Sinaasappel en chocola door elkaar. Elke plak ziet er anders uit.',34:'Jouw favoriet als ik het goed heb, en dat kan Pesto goed begrijpen'};
 
 
-const stages=[{min:0,name:'Kikkervisje'},{min:1,name:'Kikkertje'},{min:2,name:'Kikker'},{min:4,name:'Chef'},{min:7,name:'Meesterchef'}];
+const stages=[{min:0,name:'Kinkervisje'},{min:1,name:'Kinkertje'},{min:2,name:'Kinker'},{min:4,name:'Chef'},{min:7,name:'Meesterchef'}];
 const cookCheer=['Goed bezig, Jonas!','Rustig aan, er is geen haast.','Ruik je dat al?','Je doet het hartstikke goed.','Kwinker! Ik kijk mee.','Lees de volgende stap alvast even.','Even opruimen tussendoor scheelt straks afwas.','Proeven mag altijd.'];
 let kinkerPick=null, kinkerGrew=null;
 
@@ -4070,7 +4070,7 @@ function pestoDo(sv,mood,ms=2600){
  sv._t=setTimeout(()=>{sv.classList.remove(...mv.split(' '));sv._mv=null;base.forEach(c=>sv.classList.add(c))},ms)
 }
 const pestoHier=()=>pestoOpPagina()||pLoop.el?.querySelector('svg.pesto')||document.querySelector('#kcorner:not([hidden]):not(.weg) .kcFig svg.pesto')
-const sillies=['Kinker Pesto, aangenaam.','Ik heb ooit een vlieg gegeten. Deze recepten zijn lekkerder.','Niet aan mijn tong zitten. Die is van mij.','Mijn linkeroog kijkt naar het recept. Mijn rechteroog kijkt naar de koekjes.','Kwinker! Zo zeggen kinkers kwaak.','Ik kan zelf niet koken. Ik heb geen duimen. Jij wel.','Boing.','Nog één keer porren en ik ga kwinkeren.','Ik ben Pesto. Ik ben groen en ik hou van basilicum. Logisch.','Kwak. Nee wacht. Kwinker!'];
+const sillies=['Kinker Pesto, aangenaam.','Ik eet af en toe een vuurvliegje maar deze recepten liggen toch beter op de maag kan ik je zeggen.','Niet aan mijn tong zitten. Die is van mij.','Mijn linkeroog kijkt naar het recept. Mijn rechteroog kijkt naar de koekjes.','Riiiibiit, kuch kuch sorry dat was een zeepbel','Ik kan zelf niet koken. Ik heb geen duimen. Jij wel.','Boing.','Nog één keer porren en ik ga kwinkeren.','Geef me een kusje en ik verander in een keukenprins, haha hilarisch!','Kwak kwak!'];
 let pokes=0
 function kinkerHome(){
  const d=kData(),last=d.meals.at(-1),days=last?(Date.now()-last.t)/864e5:null
@@ -4217,10 +4217,10 @@ async function sendDiscord(b){
 function homeIntro(){
  return '<section class="wrap homeIntro"><div class="hiLinks"><div class="hiUitleg"><h2>Zo werkt <em>deze site</em></h2><ul class="hiLijst">'
   +'<li><span class="hiIc hiIc1">'+icon('book',27)+'</span><p>Hier staan de gerechten die ik het vaakst maak. De meeste heb je al eens bij mij gegeten, nu kun je ze zelf maken.</p></li>'
-  +'<li><span class="hiIc hiIc2">'+icon('bulb',27)+'</span><p>Ik heb veel geleerd van wat er misging. Mijn eerste kersttulband bleef vanbinnen plakkerig, en aan de babka sleutel ik na vijf keer nog steeds. Daarom schrijf ik bij de recepten ook op waarom ik iets op een bepaalde manier doe. Kom je er toch niet uit, app me dan.</p></li>'
+  +'<li><span class="hiIc hiIc2">'+icon('bulb',27)+'</span><p>Ik heb veel geleerd van wat er allemaal misging. Die kersttulband bleef vaak heel plakkerig, en die babka wilde maar niet rijzen. Daarom schrijf ik bij de recepten ook op waarom ik iets op een bepaalde manier doe. Kom je er toch niet uit, app me dan.</p></li>'
   +'<li><span class="hiIc hiIc3">'+icon('clock',27)+'</span><p>Ga je koken, zet dan de kookstand aan. Je ziet per stap wat je nodig hebt, en met een tik op een tijd zet je een timer.</p></li>'
   +'</ul></div></div>'
-  +'<div class="hiWaarom"><span class="hiTape" aria-hidden="true"></span><h2>Waarom ik <em>kook</em></h2><p>Koken haalt me uit mijn hoofd. Met mijn handen in het deeg denk ik even nergens anders aan, en ik kan er eindeloos mee spelen.</p><p>Soms duurt het lang. Een babka kost een hele middag en de mokkataart nog meer. Aan het eind ben ik altijd blij, want dan heb ik iets gemaakt waar een ander van kan genieten.</p><p>Koken heeft me ook geholpen om contact te maken. Met een taart onder je arm loop je makkelijker een feestje binnen. Mensen uitnodigen voor echt lekker eten voelt altijd goed. Het is mijn manier om te laten zien dat ik van ze houd.</p><p>En uitleggen dat je veganist bent, gaat een stuk makkelijker als iemand net voor de tweede keer opschept.</p><p>Als je straks naar het buitenland verhuist, hoop ik dat je daar ook mensen over de vloer haalt. Ik zou zelf beginnen met een taart voor je nieuwe buren, en daarna je collega’s uitnodigen voor de bourguignon. Ik ben benieuwd wie er als eerste bij jou aan tafel zit.</p><p class="hiSign">Merijn</p></div></section>'
+  +'<div class="hiWaarom"><span class="hiTape" aria-hidden="true"></span><h2>Waarom <em>koken</em>?</h2><p>Koken haalt me uit mijn hoofd. Met mijn handen in het deeg denk ik even nergens anders aan, en je kan er je creativiteit in kwijt.</p><p>Soms duurt het lang. Een babka kost een hele middag en de mokkataart nog meer. Aan het eind ben ik altijd blij, want dan heb ik iets gemaakt waar een ander van kan genieten.</p><p>Koken heeft me ook geholpen om contact te maken. Met een taart onder je arm loop je makkelijker een feestje binnen. Mensen uitnodigen voor echt lekker eten voelt altijd goed. Het is mijn manier om te laten zien dat ik van ze houd.</p><p>En uitleggen dat je veganist bent, gaat een stuk makkelijker als iemand net voor de tweede keer opschept.</p><p>Mocht je straks naar het buitenland verhuizen, dan hoop ik dat je daar ook mensen over de vloer krijgt. Ik zou zelf beginnen met koekjes voor je nieuwe buren, en daarna je collega’s uitnodigen voor de bourguignon. Ik ben benieuwd wie er als eerste bij jou aan tafel zit.</p><p class="hiSign">Merijn</p></div></section>'
 }
 
 // Variaties: kies er een of meer, en ingrediënten, stappen en boodschappen passen zich aan.
@@ -5068,7 +5068,7 @@ addEventListener('scroll',eenPestoLater,{passive:true})
 addEventListener('resize',eenPestoLater)
 new MutationObserver(eenPestoLater).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden']})
 
-const pLoopLijnen=['Psst. Wat eten we vandaag?','Ik kom even kijken.','Kwinker!','Ik ruik iets lekkers.','Vergeet niet te proeven.','Ik heb honger. Jij ook?','Hoi!','Wie heeft er zin in soep?','Even pauze.']
+const pLoopLijnen=['Psst. Wat eten we vandaag?','Ik kom even kijken.','Ribbit!','Ik ruik iets lekkers.','Vergeet niet te proeven.','Ik heb honger. Jij ook?','Hoi!','Wie heeft er zin in soep?','Even pauze.']
 const pZitMoods=['tea','juggle','hula','fly','boombox','umbrella','weights','fishing','selfie','disco','yawn','wave','lick','ufo','gum','egg','balloon','copter']
 const kies=a=>a[Math.floor(Math.random()*a.length)]
 const wacht=ms=>new Promise(r=>setTimeout(r,ms))
@@ -5465,19 +5465,19 @@ const introKrabbels=[
  '<svg viewBox="0 0 40 40"><path d="M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#fff"/></svg>'
 ]
 const introStappen=[
- {mood:'wave',stage:()=>3,titel:()=>'Hoi '+spelerNaam()+'!',
-  tekst:()=>'Sorry dat ik net zo boos deed. Iemand moet de keukendeur bewaken.<br><br>Ik ben kinker <b>Pesto</b>. Merijn heeft me hier neergezet om met je mee te koken.',
-  hint:'Tik eens op me!'},
+ {mood:'wave',stage:()=>3,titel:()=>'Whaddup '+spelerNaam()+'!',
+  tekst:()=>'Sorry dat ik net zo boos deed maar iemand moet de keukendeur bewaken.<br><br><b>Pesto</b> is de naam, ik ben ’n kiiinker en ik kom je helpen koken',
+  hint:'Tik ’m aan!'},
  {mood:'shy',stage:()=>3,titel:()=>kStage().i>=3?'Deze muts is echt':'Eerlijk is eerlijk',
-  tekst:()=>{const st=kStage();return (st.i>=3?'Die koksmuts heb ik zelf verdiend. Met jouw kookkunst.':'Die koksmuts was geleend. Ik ben nog maar een <b>'+st.cur.name.toLowerCase()+'</b>.')+'<br><br>Maak je een recept af in de kookstand? Dan eet ik mee en groei ik. Na zeven keer ben ik meesterchef. Met snor.'},
+  tekst:()=>{const st=kStage();return (st.i>=3?'Die koksmuts heb ik zelf verdiend. Met jouw kookkunst.':'Die koksmuts was geleend, ik ben nog maar een <b>'+st.cur.name.toLowerCase()+'</b>.')+'<br><br>Maak je een recept af? Dan eet ik een hapje mee en groei ik. Na zeven keer ben ik meesterchef. Met snor jawel jawel...'},
   extra:()=>{const st=kStage();return '<div class="pzStages">'+stages.map((s,i)=>'<div class="'+(i===st.i?'nu':i<st.i?'al':'')+'">'+(i===st.i?'<em>Jij bent hier</em>':'')+kinker('blij',70,i)+'<strong>'+s.name.replace('Meesterchef','Meester')+'</strong><small>'+(s.min?'na '+s.min+'x koken':'start')+'</small></div>').join('')+'</div>'},
   na:()=>{introTimer=setTimeout(()=>{const k=kStage().i;introTeken(k===0?'wow':'jump',k)},1600)}},
  {mood:'idea',titel:()=>'Elk recept op jouw manier',
-  tekst:()=>'Onder elk recept staat <b>Net even anders</b>. Kies een variant en het recept past zich aan. Je boodschappenlijst ook.<br><br>Met het hartje bewaar je een recept bij je favorieten. Probeer maar!',
+  tekst:()=>'Onder elk recept staat <b>“Net even anders”</b>. Kies een variant en het recept/boodschappenlijstje past zich aan.<br><br>Met het hartje bewaar je een recept bij je favorieten',
   extra:()=>{const r=byId(25),f=photoFor(r),v=(VAR[25]||[]).slice(0,2);return '<div class="pzDemo"><div class="pzDemoFoto">'+(f?'<img src="'+photoSrc(f)+'" alt="">':'')+'<button class="pzHart" data-intro="hart" aria-label="Bewaar bij favorieten" aria-pressed="false">'+icon('heart',22)+'</button></div><div class="pzDemoTekst"><strong>'+esc(r.title)+'</strong><div class="pzChips">'+v.map(x=>'<button data-intro="chip" aria-pressed="false"><span class="vcheck">'+icon('check',14)+'</span>'+esc(x.t)+'</button>').join('')+'</div></div></div>'}},
  {mood:'think',titel:()=>'Snap je iets niet?',
   tekst:()=>'Achter sommige woorden in een recept staat een vraagteken. Tik erop en ik leg uit waarom het zo moet. Probeer maar: <button class="why" data-intro="why">aquafaba</button>',
-  extra:()=>'<div class="pzBriefje" id="introWhy" hidden></div><div class="pzNood">'+icon('phone',22)+'<p>Kom je er echt niet uit? Druk op <b>Noodlijn</b>. Dan krijgt Merijn een berichtje, met het recept en de stap erbij.</p></div>'},
+  extra:()=>'<div class="pzBriefje" id="introWhy" hidden></div><div class="pzNood">'+icon('phone',22)+'<p>Je kan ook nog altijd bellen, er staat een directe verbinding met de Discord/WhatsApp van Merijn voor vragen.</p></div>'},
  {mood:'lick',titel:()=>'Waar heb je zin in?',
   tekst:()=>'Kies maar. Deze uitleg vind je later terug onderaan de pagina, bij <b>Uitleg van Pesto</b>.',
   extra:()=>{const r=byId(introDag());return '<div class="pzKeuze"><button data-intro="cat" data-id="4"><span class="pzIc">'+icon('heart',24)+'</span><span><strong>Iets zoets</strong><small>Taart, cake en toetjes</small></span></button><button data-intro="cat" data-id="3"><span class="pzIc">'+icon('cook',24)+'</span><span><strong>Een hoofdgerecht</strong><small>Voor aan tafel</small></span></button><button data-intro="pick"><span class="pzIc">'+icon('dice',24)+'</span><span><strong>Kies jij maar, Pesto</strong><small>'+esc(r.title)+'</small></span></button></div>'},
@@ -5536,7 +5536,7 @@ function introKlik(e){
   case 'verder':introGa(Math.min(introStap+1,introStappen.length-1));break
   case 'terug':introGa(Math.max(introStap-1,0));break
   case 'skip':introKlaar();break
-  case 'hart':{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);pestoDo(sv,on?'love':'flat');introZeg(on?'Bewaard! Die staat nu bij je favorieten.':'Toch niet? Ook goed.');break}
+  case 'hart':{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);pestoDo(sv,on?'love':'flat');introZeg(on?'Staat d’r op!':'Dan niet joh!');break}
   case 'chip':{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);pestoDo(sv,on?'yes':'nope',1800);introZeg(on?b.textContent+'? Goed plan. Ik pas het recept aan.':'Weer weggehaald.');break}
   case 'why':{const c=conceptById.aquafaba,w=$('#introWhy');w.innerHTML='<strong>'+(c?c.title:'Aquafaba')+'</strong>'+(c?c.short:'Het vocht uit een blik kikkererwten.');w.hidden=false;pestoDo(sv,'idea',3000);introZeg('Zie je? Zo werkt dat.');break}
   case 'cat':category=+b.dataset.id;introKlaar('#recepten');break
@@ -5664,9 +5664,9 @@ $('#gateForm').addEventListener('submit',async e=>{
   wolkFormulier=false
   const c=err?.code||'',fout=/invalid|wrong|not-found|missing/.test(c)
   if(fout)gatePogingen++
-  const zinnen=['Nee. Fout wachtwoord. Ook met koekjes kom je er niet in.','Weer fout. Ik word hier niet vrolijker van.','Ik word er duizelig van. Wachtwoord kwijt? Vraag het Merijn.']
-  if(c==='auth/too-many-requests')gateZeg('Ho! Te vaak geprobeerd. Wacht een paar minuten, dan mag je het opnieuw proberen.','boos')
-  else if(c==='auth/network-request-failed'){gateZeg('Ik kan het internet niet bereiken. Staat je wifi aan?','dizzy',false);gateStraks(3200)}
+  const zinnen=['Jammer joh, fout wachtwoord.','Weer fout. Wat zijn we hier aan het doen?','Wachtwoord kopen? Nee geintje je mag er nie in']
+  if(c==='auth/too-many-requests')gateZeg('Te vaak geprobeerd, ga jij maar even buiten wachten','boos')
+  else if(c==='auth/network-request-failed'){gateZeg('Ik voel geen verbinding, check je wifi','dizzy',false);gateStraks(3200)}
   else if(fout){gateZeg(zinnen[Math.min(gatePogingen,3)-1],gatePogingen>=3?'dizzy':'nope');gateStraks()}
   else{gateZeg('Er ging iets mis ('+(c||'onbekend')+'). Probeer het nog eens of vraag het Merijn.','sob',false);gateStraks(3200)}
   gate.classList.remove('nee');void gate.offsetWidth;gate.classList.add('nee')
