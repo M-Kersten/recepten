@@ -8,15 +8,15 @@
 <title>Receptjes voor Jonas</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>@font-face{font-family:Fraunces;src:url(fonts/fraunces-700.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:Fraunces;src:url(fonts/fraunces-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+<style>@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-italic.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-italic.woff2) format('woff2');font-weight:200 1000;font-style:italic;font-display:swap}
 @font-face{font-family:Hand;src:url(fonts/hand-700.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:DM;src:url(fonts/dm-400.woff2) format('woff2');font-display:swap}
-@font-face{font-family:DM;src:url(fonts/dm-700.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{--green:#164835;--dark:#113b2e;--ink:#1e362c;--paper:#fffaf0;--cream:#fff6e2;--yellow:#ffc455;--line:#dbd5c3;--tomato:#ba4229;--serif:Fraunces,Georgia,serif;--hand:Hand,cursive;--muted:#58695f}
 *{box-sizing:border-box}
 body,h1,h2,h3,h4,p,ol{margin:0}
-body{background:var(--paper);font:1rem/1.53 DM,sans-serif;color:var(--ink);display:flex;flex-direction:column;min-height:100vh}
+body{background:var(--paper);font:1rem/1.53 Nunito,sans-serif;color:var(--ink);display:flex;flex-direction:column;min-height:100vh}
 body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.052;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48ZmlsdGVyIGlkPSJnIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjgxIiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2cpIi8+PC9zdmc+Cg==);mix-blend-mode:multiply}
 main{flex:1;outline:none}
 h1,h2,h3{font:700 2.5rem/1.1 var(--serif);letter-spacing:-.037em;color:var(--green);text-wrap:balance}
@@ -214,7 +214,7 @@ select{appearance:none;background:#fffefa url("data:image/svg+xml,%3Csvg xmlns='
 }
 @media(max-width:620px){
  .wrap{width:90%}.section{padding:1.8rem 0 3rem}
- nav.wrap{height:68px;width:94%;gap:4px}nav a,.letterlink{font:700 .77rem/1.1 DM,sans-serif;justify-content:center;flex-direction:column;gap:6px}
+ nav.wrap{height:68px;width:94%;gap:4px}nav a,.letterlink{font:700 .77rem/1.1 Nunito,sans-serif;justify-content:center;flex-direction:column;gap:6px}
  nav a{min-width:44px}.letterlink{transform:none}.letterlink span{display:block;font-size:0}.letterlink span:before{content:'Brief';font-size:.77rem}.letterlink svg{width:26px;height:21px}
  nav a:not(.letterlink)[aria-current]:after{height:3px}
  nav b{position:absolute;top:3px;left:55%;font-size:.67rem}
@@ -428,7 +428,7 @@ html:has(#viewer[open]) {overflow:hidden}
 .kPitch .bubble:before{top:16px}
 .rtools{display:flex;gap:1.3rem;align-items:center}
 .why{display:inline;padding:0;font:inherit;font-weight:inherit;color:inherit;line-height:inherit;border-bottom:2px dotted #6fae55;cursor:help;text-align:left}
-.why:after{content:'?';display:inline-grid;place-items:center;width:.95em;height:.95em;margin-left:3px;border-radius:50%;background:#d8eac6;color:var(--green);font:700 .62em/1 DM,sans-serif;vertical-align:.18em}
+.why:after{content:'?';display:inline-grid;place-items:center;width:.95em;height:.95em;margin-left:3px;border-radius:50%;background:#d8eac6;color:var(--green);font:700 .62em/1 Nunito,sans-serif;vertical-align:.18em}
 .why:hover{background:#eaf3dd}
 .learn{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:-.4rem 0 1.6rem}
 .learn small{margin-right:.2rem}
@@ -457,7 +457,7 @@ html:has(#viewer[open]) {overflow:hidden}
 .school .schoolHead{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;margin-bottom:1.5rem}
 .schoolIntro{font:italic 400 1.3rem/1.35 var(--serif);margin-top:1rem;max-width:520px}
 .kSay{display:flex;align-items:center;gap:1rem}
-.whyDot{display:inline-grid;place-items:center;width:1.1em;height:1.1em;border-radius:50%;background:#d8eac6;color:var(--green);font:700 .75em/1 DM,sans-serif}
+.whyDot{display:inline-grid;place-items:center;width:1.1em;height:1.1em;border-radius:50%;background:#d8eac6;color:var(--green);font:700 .75em/1 Nunito,sans-serif}
 .schoolGroup{font-size:1.7rem;margin:2.4rem 0 1rem;color:var(--tomato)}
 .schoolGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:start}
 .lesson{background:#fffdf6;border:1px solid var(--line);border-radius:18px;scroll-margin-top:20px}
@@ -499,7 +499,7 @@ html:has(#viewer[open]) {overflow:hidden}
 .kcBtn .ring circle{fill:none;stroke-width:3.5}
 .kcBtn .track{stroke:#e7ecdb}
 .kcBtn .prog{stroke:#4f9a3e;stroke-linecap:round;transition:stroke-dashoffset .6s}
-.kcLvl{position:absolute;right:-3px;bottom:-3px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--green);color:#fff;font:700 .72rem/22px DM,sans-serif;box-shadow:0 0 0 2.5px var(--paper)}
+.kcLvl{position:absolute;right:-3px;bottom:-3px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--green);color:#fff;font:700 .72rem/22px Nunito,sans-serif;box-shadow:0 0 0 2.5px var(--paper)}
 .kcPanel{display:none;width:310px;background:#fffef8;border-radius:20px;padding:1.15rem 1.2rem 1rem;box-shadow:0 18px 44px rgba(17,48,35,.2),0 0 0 1px rgba(17,48,35,.06);color:var(--ink)}
 #kcorner.open .kcPanel{display:block;animation:kpop .18s ease-out}
 @keyframes kpop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -1064,117 +1064,351 @@ to{transform:translateY(-46px)}
 @media print{.photoPesto{display:none}}
 .pic .dishPhoto span{left:auto;right:14px}
 @media(max-width:620px){.pic .dishPhoto span{right:10px;left:auto}}
-/* Inlogscherm */
-.gate{position:fixed;inset:0;z-index:40;background:var(--green);overflow:auto;display:grid;place-items:center;padding:236px 20px 60px}
-.gate.weg{animation:gateUit .4s ease-in forwards}
-@keyframes gateUit{to{opacity:0;transform:scale(1.04)}}
-.gate:after{content:'';position:fixed;left:0;right:0;bottom:0;height:28px;background:repeating-conic-gradient(#2c604d 0 25%,var(--green) 0 50%) 50% 0/28px 28px}
-.gateCard{position:relative;width:min(440px,100%);background:var(--paper);border-radius:28px;padding:96px 30px 30px;box-shadow:0 26px 70px #06180f66}
-.gateCard.nee{animation:gateNee .42s}
-@keyframes gateNee{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
-.gatePesto{position:absolute;left:50%;top:-236px;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 10px 14px #06180f40);z-index:1}
-.gateSign{position:absolute;right:10px;top:-100px;width:118px;transform:rotate(7deg);transform-origin:50% 100%;animation:gateWiebel 3.4s ease-in-out infinite}
+:root{--krabbels:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440' fill='none' stroke='%23164835' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' opacity='.065'%3E%3Cpath d='M46 52v20M36 62h20'/%3E%3Cpath d='M338 46c12 3 17 14 13 26-12-3-17-14-13-26zM351 72l-9 15'/%3E%3Ccircle cx='128' cy='196' r='8'/%3E%3Ccircle cx='142' cy='180' r='3.5'/%3E%3Cpath d='M254 222c8-9 17 9 25 0s17 9 25 0'/%3E%3Cpath d='M386 312l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/%3E%3Cpath d='M206 368c13-2 22 7 20 20-13 2-22-7-20-20zM226 388l10 10'/%3E%3Cpath d='M62 318c-6-10 6-18 12-9 6-9 18-1 12 9l-12 12z'/%3E%3Ccircle cx='300' cy='120' r='2.5' fill='%23164835'/%3E%3Ccircle cx='86' cy='420' r='2.5' fill='%23164835'/%3E%3Ccircle cx='420' cy='200' r='2.5' fill='%23164835'/%3E%3C/svg%3E");--krabbelsLicht:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440' fill='none' stroke='%23fff6e2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' opacity='.11'%3E%3Cpath d='M46 52v20M36 62h20'/%3E%3Cpath d='M338 46c12 3 17 14 13 26-12-3-17-14-13-26zM351 72l-9 15'/%3E%3Ccircle cx='128' cy='196' r='8'/%3E%3Ccircle cx='142' cy='180' r='3.5'/%3E%3Cpath d='M254 222c8-9 17 9 25 0s17 9 25 0'/%3E%3Cpath d='M386 312l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/%3E%3Cpath d='M206 368c13-2 22 7 20 20-13 2-22-7-20-20zM226 388l10 10'/%3E%3Cpath d='M62 318c-6-10 6-18 12-9 6-9 18-1 12 9l-12 12z'/%3E%3Ccircle cx='300' cy='120' r='2.5' fill='%23fff6e2'/%3E%3Ccircle cx='86' cy='420' r='2.5' fill='%23fff6e2'/%3E%3Ccircle cx='420' cy='200' r='2.5' fill='%23fff6e2'/%3E%3C/svg%3E")}
+/* ===== Speelse laag: dezelfde getekende stijl als Pesto ===== */
+:root{--pen:2.5px;--lijn:#164835;--pesto:#A3DB84;--pestoD:#79c254;--pestoL:#e4f3d4;--blob:26px 32px 24px 34px/32px 24px 34px 26px;--blob2:20px 16px 22px 18px/16px 22px 18px 20px}
+body{font:500 1rem/1.6 Nunito,sans-serif;font-variation-settings:"SOFT" 100,"WONK" 1;background-image:var(--krabbels);background-size:440px 440px}
+b,strong{font-weight:800}
+h1,h2,h3{letter-spacing:-.022em}
+.hero h1{letter-spacing:-.04em}
+.hero em,h1 em,h2 em{font-weight:500}
+small{font-weight:600}
+
+/* knoppen: dik en indrukbaar */
+.btn,.secondary,.surprise{border-radius:999px;min-height:50px;font-weight:800;border:var(--pen) solid var(--lijn);transition:transform .12s,box-shadow .12s,background .16s}
+.btn{background:var(--green);color:var(--cream);box-shadow:0 4px 0 #082419}
+.btn:hover{background:#1f5c43;transform:translateY(-1px);box-shadow:0 5px 0 #082419}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #082419}
+.secondary{background:#fffdf6;color:var(--green);box-shadow:0 4px 0 var(--lijn)}
+.secondary:hover{background:var(--pestoL);transform:translateY(-1px);box-shadow:0 5px 0 var(--lijn)}
+.secondary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lijn)}
+.plain{font-weight:800}
+button:disabled{transform:none!important}
+
+/* menu bovenin: actief item als geel stickertje */
+nav a{align-self:center;padding:.42rem .9rem;margin:0 -.45rem;border-radius:999px;border:var(--pen) solid transparent;transition:transform .15s,background .15s}
+nav a:not(.letterlink)[aria-current]:after{display:none}
+nav a:not(.letterlink)[aria-current]{background:var(--yellow);color:var(--green)!important;border-color:#082419;box-shadow:0 3px 0 #082419;transform:rotate(-2deg)}
+nav a:not([aria-current]):hover{background:#ffffff14;color:var(--yellow)}
+nav a[aria-current] b{background:var(--green);color:var(--yellow)}
+
+/* zoeken en filters */
+.search{border:var(--pen) solid var(--lijn);background:#fff;box-shadow:0 3px 0 var(--lijn);min-height:50px}
+.search:focus-within{border-color:var(--lijn);box-shadow:0 3px 0 var(--lijn),0 0 0 5px #a3db8466}
+#filters button{border:var(--pen) solid var(--lijn);box-shadow:0 3px 0 var(--lijn);font-weight:800;background:#fffdf6;transition:transform .12s,box-shadow .12s,background .16s}
+#filters button[aria-pressed=true]{background:var(--yellow);color:var(--green);border-color:var(--lijn);transform:rotate(-2deg)}
+#filters button[aria-pressed=false]:hover{background:var(--pestoL)}
+#filters button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--lijn)}
+
+/* receptkaarten: scheve stickers */
+.food{border:3px solid var(--lijn);border-radius:var(--blob);box-shadow:5px 6px 0 var(--lijn);transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.grid>.card:nth-child(4n+1) .food{transform:rotate(-1.2deg)}
+.grid>.card:nth-child(4n+2) .food{transform:rotate(.9deg)}
+.grid>.card:nth-child(4n+3) .food{transform:rotate(-.5deg)}
+.grid>.card:nth-child(4n) .food{transform:rotate(1.3deg)}
+.card a:hover .food{transform:rotate(-2.5deg) translateY(-5px)!important;box-shadow:8px 11px 0 var(--lijn)}
+.card a:hover img{transform:scale(1.07) rotate(-4deg)}
+.card a:hover h3{color:var(--tomato)}
+.card h3{margin-top:19px}
+.love{border:var(--pen) solid var(--lijn);box-shadow:0 3px 0 var(--lijn);background:#fff;width:42px;height:42px;right:10px;top:10px;transition:transform .12s,box-shadow .12s}
+.love:hover{transform:translateY(-1px) rotate(-6deg)}
+.love:active{transform:translateY(2px);box-shadow:0 1px 0 var(--lijn)}
+.love.on{background:#ffe1d8}
+.love.on svg{animation:hartPop .5s cubic-bezier(.3,1.9,.5,1)}
+@keyframes hartPop{0%{transform:scale(.3) rotate(-20deg)}100%{transform:none}}
+
+/* panelen, kaders en ballonnen */
+.variant,.lesson,.shopgroup{border:var(--pen) solid var(--lijn);border-radius:var(--blob2);background:#fffef9;box-shadow:0 4px 0 var(--lijn)}
+.variant{transition:transform .14s,box-shadow .14s,background .15s}
+.variant:hover{border-color:var(--lijn);transform:translateY(-2px);box-shadow:0 6px 0 var(--lijn)}
+.variant:active{transform:translateY(2px);box-shadow:0 2px 0 var(--lijn)}
+.variant[aria-pressed=true]{background:var(--pestoL);border-color:var(--lijn);box-shadow:0 4px 0 var(--lijn);transform:rotate(-.6deg)}
+.vcheck{border:var(--pen) solid var(--lijn);border-radius:8px;width:24px;height:24px;top:11px;right:11px}
+.variant[aria-pressed=true] .vcheck{background:var(--pestoD);border-color:var(--lijn);color:var(--green)}
+.variant[aria-pressed=true] .vcheck svg{animation:hartPop .35s cubic-bezier(.3,1.9,.5,1);stroke-width:3.2}
+.varNote{border:2px solid var(--lijn);background:var(--pestoL)}
+.lesson[open]{background:#fff}
+.lesson summary strong{font-size:1.3rem}
+.lesson summary svg{width:26px;height:26px;padding:3px;border:2px solid var(--lijn);border-radius:50%;background:var(--pestoL)}
+.uses{border-top:2px dashed #c5d3b4}
+.shopgroup{background:#fff}
+.ghead{border-bottom:2px dashed #c5d3b4}
+.kHome{background:var(--pestoL);border:var(--pen) solid var(--lijn);border-radius:var(--blob);box-shadow:6px 7px 0 var(--lijn)}
+.kStats{border-left:2px dashed #9cb98a}
+.tip{background:#ffe9b0;border:var(--pen) solid var(--lijn);border-radius:var(--blob);box-shadow:5px 6px 0 var(--lijn);transform:rotate(-.7deg)}
+.empty{background:#fff6dc;border:var(--pen) dashed var(--lijn);border-radius:var(--blob)}
+.bubble{border:var(--pen) solid var(--lijn);border-radius:22px 26px 22px 24px/24px 22px 26px 22px;box-shadow:0 4px 0 var(--lijn);background:#fff}
+.bubble:before{left:-11px;width:17px;height:17px;background:#fff;border-left:var(--pen) solid var(--lijn);border-bottom:var(--pen) solid var(--lijn)}
+.joint{border:var(--pen) solid var(--lijn);border-radius:var(--blob);box-shadow:5px 6px 0 var(--lijn)}
+dialog{border:3px solid var(--lijn);border-radius:var(--blob);box-shadow:8px 10px 0 #082419}
+.x{border:var(--pen) solid var(--lijn);border-radius:50%;background:#fff;box-shadow:0 3px 0 var(--lijn)}
+#toast{background:var(--yellow);color:var(--green);font-weight:800;border:var(--pen) solid var(--lijn);box-shadow:0 4px 0 var(--lijn)}
+#toast.show{animation:toastBoing .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes toastBoing{0%{transform:translate(-50%,24px) scale(.8)}100%{transform:translate(-50%,0)}}
+
+/* lijnen worden stippellijnen, als stiksel */
+.split{border-top:2.5px dashed #c5d3b4}
+aside{border-right:2.5px dashed #c5d3b4}
+.menublock{border-bottom:2.5px dashed #c5d3b4}
+
+/* recept */
+.pic .dishPhoto{border:3px solid var(--lijn);border-radius:var(--blob);box-shadow:7px 8px 0 var(--lijn);transform:rotate(1.2deg)}
+.dishPhoto span{border:2px solid var(--lijn);font-weight:800;box-shadow:0 3px 0 var(--lijn)}
+.photoPesto .bubble{box-shadow:0 4px 0 var(--lijn)}
+.tag{display:inline-block;text-transform:none;letter-spacing:0;font:700 1.4rem/1 var(--hand);color:var(--tomato);background:#ffe4d9;border:2px solid var(--tomato);padding:.3rem .85rem .2rem;border-radius:12px 15px 12px 17px;transform:rotate(-3deg)}
+.stepper{border:var(--pen) solid var(--lijn);box-shadow:0 3px 0 var(--lijn);background:#fff}
+.tick input{width:24px;height:24px;border:var(--pen) solid var(--lijn);border-radius:8px;background:#fff;margin:0}
+.tick input:checked{background:var(--pestoD);border-color:var(--lijn);animation:vinkPop .3s cubic-bezier(.3,1.9,.5,1)}
+.tick input:checked:after{width:6px;height:12px;border-color:var(--green);border-width:0 3px 3px 0;margin:1px auto}
+@keyframes vinkPop{0%{transform:scale(.6) rotate(-12deg)}100%{transform:none}}
+.how li b{background:var(--pesto);border:var(--pen) solid var(--lijn);border-radius:50% 44% 54% 46%/48% 56% 44% 52%;width:40px;height:40px;line-height:35px;box-shadow:0 3px 0 var(--lijn)}
+.how li:nth-child(even) b{transform:rotate(8deg)}
+.learn button{border:2px solid var(--lijn);background:var(--pestoL);font-weight:800;box-shadow:0 2px 0 var(--lijn)}
+.learn button:hover{background:var(--pesto)}
+.why{border-bottom:2.5px dotted #5fa443}
+.why:after{background:var(--pesto);border:1.5px solid var(--lijn);font-family:Nunito,sans-serif;font-weight:900}
+textarea,select,input[type=date],#extras input{border:var(--pen) solid var(--lijn);border-radius:18px;background:#fff}
+textarea:focus,select:focus,#extras input:focus{outline:none;box-shadow:0 0 0 5px #a3db8466}
+
+/* kookstand */
+.progress{gap:8px}
+.progress button:before{height:15px;border:2px solid var(--lijn);background:#fff;border-radius:10px}
+.progress button.active:before{background:var(--pestoD);box-shadow:inset 0 4px 0 #ffffff80}
+.cookcard h2{letter-spacing:-.03em}
+
+/* Pesto in de hoek */
+.kcBtn{border:3px solid var(--lijn);box-shadow:0 5px 0 var(--lijn);background:var(--pestoL)}
+.kcBtn:hover{transform:translateY(-2px) rotate(-4deg);box-shadow:0 7px 0 var(--lijn)}
+.kcLvl{background:var(--yellow);color:var(--green);border:2px solid var(--lijn);box-shadow:none;font-family:Nunito,sans-serif;font-weight:900;line-height:18px}
+.kcPanel{border:var(--pen) solid var(--lijn);box-shadow:6px 7px 0 var(--lijn);border-radius:var(--blob)}
+.meter,.kcBar{border:2px solid var(--lijn);height:15px;background:#fff}
+.meter i,.kcBar i{background:var(--pestoD);box-shadow:inset 0 4px 0 #ffffff70}
+
+/* voettekst met een golfrand */
+footer{position:relative;margin-top:22px}
+footer:before{content:'';position:absolute;left:0;right:0;top:-17px;height:18px;background:radial-gradient(circle at 50% 100%,var(--green) 12.5px,transparent 13.5px) 0 0/30px 18px repeat-x}
+
+@media(max-width:790px){
+ nav a{padding:.3rem .45rem;margin:0;border-radius:16px}
+ nav a:not(.letterlink)[aria-current]{transform:rotate(-1.5deg)}
+}
+@media(max-width:620px){
+ .kTalk .bubble:before{left:28px;top:-11px;border-left:var(--pen) solid var(--lijn);border-bottom:0;border-top:var(--pen) solid var(--lijn)}
+ .grid{gap:1.9rem 1rem}
+ .food{border-width:2.5px;box-shadow:4px 5px 0 var(--lijn)}
+}
+@media(prefers-reduced-motion:reduce){.food,.card a:hover .food,.love.on svg,.tick input:checked,#toast.show{animation:none!important;transition:none!important}}
+@media print{body{background-image:none}.food,.tip,.variant,.shopgroup{box-shadow:none!important;transform:none!important}}
+/* Inlogscherm: Pesto bewaakt de keukendeur, schermvullend */
+.gate{position:fixed;inset:0;z-index:40;background:var(--green) var(--krabbelsLicht);background-size:440px 440px;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;justify-items:center;padding:40px 5vw 74px;gap:2vw;color:var(--cream)}
+.gate:after{content:'';position:fixed;left:0;right:0;bottom:0;height:28px;background:repeating-conic-gradient(#2c604d 0 25%,var(--green) 0 50%) 50% 0/28px 28px;pointer-events:none}
+.gate.weg{animation:gateUit .45s ease-in forwards}
+@keyframes gateUit{to{opacity:0;transform:scale(1.06)}}
+.gateScene{position:relative;width:440px;height:490px;justify-self:end}
+.gateDeur{position:absolute;left:50%;top:64px;width:290px;height:auto;transform:translateX(-50%);overflow:visible}
+.gateDeur .deurPaneel{transform-box:fill-box;transform-origin:0 50%;transition:transform .7s cubic-bezier(.5,1.3,.5,1)}
+.gate.open .deurPaneel{transform:scaleX(.1)}
+.gateDeur .deurGloed{opacity:0;transition:opacity .5s .15s}
+.gate.open .deurGloed{opacity:1}
+.gateMat{position:absolute;left:50%;bottom:0;width:280px;height:56px;transform:translateX(-50%) perspective(300px) rotateX(28deg);background:#c98b4e;border:3.5px solid #082419;border-radius:16px;display:grid;place-items:center;font:700 1.5rem/1 var(--hand);color:#6b3f17;letter-spacing:.12em;box-shadow:0 6px 0 #082419}
+.gateMat:before{content:'';position:absolute;inset:6px;border:2px dashed #8a5525;border-radius:11px}
+.gatePesto{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 10px 10px #06180f55)}
+.gateSign{position:absolute;right:-6px;top:170px;width:122px;transform:rotate(7deg);transform-origin:50% 100%;animation:gateWiebel 3.4s ease-in-out infinite;z-index:1}
 .gateSign svg{display:block;width:100%;height:auto;overflow:visible}
-@keyframes gateWiebel{0%,100%{transform:rotate(7deg)}50%{transform:rotate(3deg)}}
+@keyframes gateWiebel{0%,100%{transform:rotate(7deg)}50%{transform:rotate(2deg)}}
 .gate .brows{animation:gateBrauw 1.6s ease-in-out infinite;transform-origin:120px 120px}
 @keyframes gateBrauw{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
-.gateHand{font:700 1.45rem var(--hand);color:var(--tomato);transform:rotate(-2deg);text-align:center}
-.gate h1{font-size:clamp(2.3rem,7vw,2.9rem);text-align:center;margin:.15rem 0 1rem}
-.gateSay{position:relative;background:var(--cream);border:1.5px solid var(--line);border-radius:16px;padding:.75rem 1rem;margin:0 0 1.3rem;font-weight:700;color:var(--green);text-align:center;min-height:3.2em;display:grid;place-items:center}
-.gateSay:before{content:'';position:absolute;left:50%;top:-9px;width:16px;height:16px;background:var(--cream);border:1.5px solid var(--line);border-right:0;border-bottom:0;transform:translateX(-50%) rotate(45deg)}
-.gate form{display:grid;gap:1rem}
-.gate label{display:grid;font-weight:700;font-size:.92rem;color:var(--green)}
-.gate input{padding:13px 16px;border:1px solid #c7caba;border-radius:14px;background:#fffefa;margin-top:6px;font-size:1rem;font-weight:400}
-.gate input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px #16483526}
-.gate .btn{width:100%;margin-top:.35rem;min-height:52px;font-size:1.05rem}
-.gate.wacht form{display:none}
-.gate.wacht .gateSay{margin-bottom:.6rem}
-.gateFoot{margin-top:1.1rem;text-align:center;font-size:.85rem;color:var(--muted)}
-.gate.wacht .gateFoot{display:none}
-.footOut{color:var(--cream);opacity:.85;font-weight:700;font-size:inherit}
+.gatePanel{width:min(420px,100%);justify-self:start}
+.gateSay{position:relative;background:#fff;color:var(--green);border:3px solid #082419;border-radius:22px 26px 22px 24px/24px 22px 26px 22px;box-shadow:0 5px 0 #082419;padding:.85rem 1.15rem;margin:0 0 1.6rem;font-weight:800;font-size:1.08rem;line-height:1.4;min-height:3.4em;display:flex;align-items:center;animation:gateZeg .35s cubic-bezier(.3,1.6,.5,1)}
+.gateSay:before{content:'';position:absolute;left:-12px;top:50%;width:19px;height:19px;margin-top:-10px;background:#fff;border-left:3px solid #082419;border-bottom:3px solid #082419;transform:rotate(45deg)}
+.gateSay.nieuw{animation:gateZeg .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gateZeg{0%{transform:scale(.92) rotate(-1deg)}100%{transform:none}}
+.gateHand{font:700 1.55rem var(--hand);color:var(--yellow);transform:rotate(-3deg);width:fit-content;margin-bottom:.1rem}
+.gate h1{color:var(--cream);font-size:clamp(2.8rem,5vw,4rem);line-height:1;margin:0 0 1.4rem}
+.gate h1 em{color:var(--yellow)}
+.gate form{display:grid;gap:1.1rem}
+.gate label{display:grid;font-weight:800;font-size:1rem;color:var(--cream)}
+.gate input{padding:14px 18px;border:3px solid #082419;border-radius:18px;background:#fffdf6;color:var(--ink);margin-top:7px;font-size:1.05rem;font-weight:600;box-shadow:0 4px 0 #082419}
+.gate input:focus{outline:none;box-shadow:0 4px 0 #082419,0 0 0 5px #ffc45599}
+.gateGo{min-height:60px;margin-top:.5rem;border-radius:999px;background:var(--yellow);color:var(--green);border:3px solid #082419;box-shadow:0 5px 0 #082419;font-size:1.2rem;font-weight:900;transition:transform .12s,box-shadow .12s,background .15s}
+.gateGo:hover{background:#ffd06e;transform:translateY(-1px);box-shadow:0 6px 0 #082419}
+.gateGo:active{transform:translateY(4px);box-shadow:0 1px 0 #082419}
+.gate.nee .gatePanel{animation:gateNee .42s}
+@keyframes gateNee{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.gateFoot{margin-top:1.2rem;font-size:.92rem;color:#fff6e2b3;font-weight:600}
+.gate.wacht form,.gate.wacht .gateFoot,.gate.wacht h1,.gate.wacht .gateHand{display:none}
+.footOut{color:var(--cream);opacity:.85;font-weight:800;font-size:inherit}
 .footOut:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.noodWacht{background:var(--cream);border-radius:14px;padding:.8rem 1rem;font-weight:700;color:var(--green)}
-@media (max-width:560px){.gate{padding-top:184px}.gatePesto{top:-174px}.gateCard{padding:84px 22px 24px}.gateSign{width:86px;right:4px;top:-74px}}
-@media (prefers-reduced-motion:reduce){.gateSign,.gate .brows{animation:none}}
+.noodWacht{background:var(--cream);border-radius:14px;padding:.8rem 1rem;font-weight:800;color:var(--green)}
 footer .wrap>div{padding-right:max(0px,calc(118px - (100vw - min(1200px,88vw))/2))}
-/* Rondleiding met Pesto */
-.pIntro{position:fixed;inset:0;z-index:45;background:var(--green);overflow:auto;display:grid;place-items:center;padding:28px 18px 46px}
-.pIntro:after{content:'';position:fixed;left:0;right:0;bottom:0;height:28px;background:repeating-conic-gradient(#2c604d 0 25%,var(--green) 0 50%) 50% 0/28px 28px;pointer-events:none}
-.pIntro.weg{animation:gateUit .45s ease-in forwards}
-.introBox{width:min(900px,100%);display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);background:var(--paper);border-radius:30px;overflow:hidden;box-shadow:0 26px 70px #06180f66;min-height:500px}
-.introStage{position:relative;background:var(--cream);display:grid;place-items:end center;padding:24px 18px 34px;border-right:1.5px solid var(--line);overflow:hidden}
-.introStage:before{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-conic-gradient(#f1e3c2 0 25%,var(--cream) 0 50%) 50% 0/22px 22px;opacity:.9}
-.introFig{position:relative;z-index:1;border-radius:24px;transform-origin:50% 100%}
-.introFig.pop{animation:introPop .55s cubic-bezier(.3,1.5,.5,1)}
-@keyframes introPop{0%{transform:scale(.6) translateY(20px);opacity:0}100%{transform:none;opacity:1}}
-.introBubble{position:absolute;left:18px;right:18px;top:20px;z-index:2;background:#fffdf6;border:1.5px solid var(--line);border-radius:16px;padding:.7rem .9rem;font-weight:700;color:var(--green);font-size:.95rem;line-height:1.35;box-shadow:0 8px 20px rgba(17,48,35,.12)}
-.introBubble:after{content:'';position:absolute;left:50%;bottom:-9px;width:16px;height:16px;background:#fffdf6;border:1.5px solid var(--line);border-left:0;border-top:0;transform:translateX(-50%) rotate(45deg)}
-.introBubble.pop{animation:pzBubble .35s ease-out}
-.introHint{position:absolute;left:0;right:0;top:34px;text-align:center;font:700 1.4rem var(--hand);color:var(--tomato);transform:rotate(-4deg);animation:introHint 1.6s ease-in-out infinite}
-.introHint:empty{display:none}
-@keyframes introHint{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(5px)}}
-.introMain{display:flex;flex-direction:column;padding:28px 36px 28px;min-width:0}
-.introTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6rem}
-.introDots{display:flex;gap:7px}
-.introDots i{width:9px;height:9px;border-radius:9px;background:#dcd6c2;transition:width .25s,background .25s}
-.introDots i.al{background:#9db8a5}
-.introDots i.on{width:28px;background:var(--green)}
-.introBody{animation:introIn .4s ease-out}
-.introBody h2{font-size:clamp(2rem,3.4vw,2.6rem);margin-bottom:.9rem;outline:none}
-.introBody p{margin-bottom:.8rem;font-size:1.05rem;max-width:34em}
-.introBody .why{font:inherit;font-weight:700}
-@keyframes introIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
-.introFoot{margin-top:auto;padding-top:1.4rem;display:flex;justify-content:space-between;gap:1rem}
-.introFoot .btn{min-width:150px}
-.introStages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:1.1rem 0 .4rem}
-.introStages div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:.55rem .2rem .6rem;border-radius:16px;background:#f6f1e2;border:1.5px solid transparent}
-.introStages div.nu{background:#fff3d3;border-color:var(--yellow)}
-.introStages div.al{opacity:.75}
-.introStages svg{width:62px;height:62px}
-.introStages strong{font-size:.82rem;color:var(--green);line-height:1.2;margin-top:.2rem}
-.introStages small{font-size:.74rem;color:var(--muted)}
-.introStages .nu small{color:var(--tomato);font-weight:700}
-.introDemo{border:1.5px solid var(--line);border-radius:18px;padding:1rem 1.1rem;background:#fffefa;max-width:420px;margin-top:.3rem}
-.introDemoHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
-.introDemoHead strong{font:700 1.25rem var(--serif);color:var(--green)}
-.introHeart{position:static;border:1.5px solid var(--line)}
-.introChips{display:flex;flex-wrap:wrap;gap:.5rem}
-.introChips button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 1rem 0 .7rem;border-radius:40px;border:1.5px solid #cccab9;color:var(--green);font-weight:700;background:var(--paper)}
-.introChips .vcheck{position:static;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;border:1.5px solid #b9c3a7;color:transparent;background:#fff}
-.introChips button[aria-pressed=true]{background:#eaf2df;border-color:var(--green)}
-.introChips button[aria-pressed=true] .vcheck{background:var(--green);border-color:var(--green);color:#fff}
-.introWhy{background:var(--cream);border-radius:14px;padding:.75rem 1rem;margin:0 0 .9rem;animation:introIn .3s ease-out}
-.introWhy strong{color:var(--green)}
-.introKeuze{display:grid;gap:.7rem;max-width:380px;margin-top:.6rem}
-.introKeuze .btn,.introKeuze .secondary{justify-content:flex-start;min-height:56px;padding:0 1.3rem;font-size:1.05rem}
-.introKeuze small{font-weight:400;opacity:.8;margin-left:auto;padding-left:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:720px){
- .pIntro{place-items:start center;padding:14px 12px 40px}
- .introBox{grid-template-columns:1fr;min-height:0;border-radius:24px}
- .introStage{border-right:0;border-bottom:1.5px solid var(--line);min-height:250px;padding:18px 12px 26px}
- .introMain{padding:20px 20px 22px}
- .introTop{margin-bottom:1rem}
- .introStages{grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem}
- .introStages svg{width:46px;height:46px}
- .introStages strong{font-size:.7rem}
- .introStages small{font-size:.64rem}
- .introFoot .btn{min-width:0;flex:1}
+@media (max-width:820px){
+ .gate{grid-template-columns:1fr;align-content:start;padding:18px 22px 60px;gap:0}
+ .gateScene{justify-self:center;width:300px;height:318px}
+ .gateDeur{width:196px;top:29px}
+ .gateMat{width:200px;height:42px;font-size:1.15rem;border-width:3px}
+ .gateSign{width:86px;right:-4px;top:108px}
+ .gatePanel{justify-self:center;margin-top:1.1rem}
+ .gateSay{margin-bottom:1.2rem;font-size:1rem}
+ .gateSay:before{left:50%;top:-12px;margin:0 0 0 -10px;transform:rotate(135deg)}
+ .gate h1{margin-bottom:1rem}
 }
-@media (prefers-reduced-motion:reduce){.introFig.pop,.introBody,.introHint,.introBubble.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.gateSign,.gate .brows,.gateSay{animation:none}.gateDeur .deurPaneel{transition:none}}
+/* Rondleiding met Pesto: schermvullend, per stap een eigen kleur */
+html.pzOpen{overflow:hidden}
+.pIntro{--bg:#cdeeb8;--ink:#164835;position:fixed;inset:0;z-index:45;background:var(--bg);overflow:auto;display:flex;flex-direction:column;transition:background-color .6s ease;color:var(--ink)}
+.pIntro[data-stap="1"]{--bg:#ffe39a}
+.pIntro[data-stap="2"]{--bg:#ffd2bd}
+.pIntro[data-stap="3"]{--bg:#ddd5fa}
+.pIntro[data-stap="4"]{--bg:#bfe5f2}
+.pIntro.weg{animation:pzUit .5s ease-in forwards}
+@keyframes pzUit{to{opacity:0;transform:scale(1.05)}}
+.pIntro:after{content:'';position:fixed;left:0;right:0;bottom:0;height:22px;background:radial-gradient(circle at 50% 100%,var(--green) 12.5px,transparent 13.5px) 0 4px/30px 18px repeat-x,linear-gradient(transparent 17px,var(--green) 17px);pointer-events:none;z-index:2}
+
+/* zwevende krabbels */
+.pzKrabbels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.pzKrabbels i{position:absolute;width:var(--s,44px);animation:pzZweef var(--t,7s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.pzKrabbels svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pzKrabbels .k0{left:5%;top:16%;--s:50px;--t:6s}
+.pzKrabbels .k1{left:9%;bottom:16%;--s:58px;--t:8s;--d:-2s}
+.pzKrabbels .k2{right:7%;top:22%;--s:40px;--t:7s;--d:-1s}
+.pzKrabbels .k3{right:5%;bottom:24%;--s:46px;--t:9s;--d:-3s}
+.pzKrabbels .k4{left:38%;top:10%;--s:64px;--t:8s;--d:-4s}
+.pzKrabbels .k5{right:30%;bottom:9%;--s:30px;--t:6s;--d:-2s}
+.pzKrabbels .k6{left:24%;bottom:7%;--s:26px;--t:7s;--d:-5s}
+.pzKrabbels .k7{right:16%;top:9%;--s:34px;--t:6.5s;--d:-1.5s}
+@keyframes pzZweef{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+
+/* balk bovenin */
+.pzTop{position:relative;z-index:1;display:flex;align-items:center;gap:1.1rem;width:min(980px,92%);margin:22px auto 0}
+.pzBack{width:48px;height:48px;border-radius:50%;background:#fff;border:3px solid var(--green);box-shadow:0 4px 0 var(--green);color:var(--green);flex-shrink:0}
+.pzBack:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green)}
+.pzBar{flex:1;height:22px;border-radius:99px;background:#ffffffb3;border:3px solid var(--green);overflow:hidden}
+.pzBar i{display:block;height:100%;width:20%;border-radius:99px;background:var(--pestoD,#79c254);box-shadow:inset 0 5px 0 #ffffff80;transition:width .6s cubic-bezier(.4,1.6,.5,1)}
+.pzSkip{font-weight:900;color:var(--green);padding:.6rem .4rem;font-size:1rem}
+.pzSkip:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* het toneel */
+.pzScene{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:"stage titel" "stage main";align-content:center;column-gap:4vw;width:min(1100px,92%);margin:0 auto;padding:2.2rem 0 1rem}
+.pzTitel{grid-area:titel;align-self:end;font-size:clamp(2.6rem,5vw,4.3rem);line-height:.98;letter-spacing:-.03em;color:var(--green);margin:0 0 1.2rem;outline:none;animation:pzTitel .5s cubic-bezier(.3,1.5,.5,1)}
+.pIntro:not(.terugGaan) .pzTitel{animation-name:pzTitel}
+@keyframes pzTitel{0%{opacity:0;transform:translateY(18px) rotate(-2deg)}100%{opacity:1;transform:none}}
+.pzStage{grid-area:stage;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:440px;align-self:center}
+.introFig{position:relative;z-index:2;border-radius:30px;transform-origin:50% 100%;margin-bottom:-30px}
+.introFig.pop{animation:pzPlof .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pzPlof{0%{transform:translateY(-60px) scale(.7);opacity:0}60%{transform:translateY(0) scale(1.08,.9);opacity:1}100%{transform:none}}
+.pzPad{display:block;width:min(340px,90%);height:auto;overflow:visible}
+.pzPad .water,.pzStage.water .pzPad .blad{display:none}
+.pzStage.water .pzPad .water{display:inline}
+.pzStage.water .introFig{margin-bottom:-80px}
+.pzHint{position:absolute;right:2%;top:14%;font:700 1.55rem/1.1 var(--hand);color:var(--tomato);transform:rotate(8deg);animation:pzHint 1.4s ease-in-out infinite;max-width:9em;text-align:center}
+.pzHint:empty{display:none}
+.pzHint:after{content:'';display:block;width:46px;height:34px;margin:4px auto 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 34'%3E%3Cpath d='M40 4C34 22 22 28 6 26m0 0 9-8M6 26l10 6' fill='none' stroke='%23ba4229' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+@keyframes pzHint{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(5deg) translateY(6px)}}
+.pzPop{position:absolute;z-index:3;left:50%;top:0;transform:translateX(-50%);width:max-content;max-width:min(300px,90%);background:#fff;border:3px solid var(--green);border-radius:20px 24px 20px 22px;box-shadow:0 4px 0 var(--green);padding:.6rem 1rem;font-weight:800;color:var(--green);text-align:center;line-height:1.35}
+.pzPop:after{content:'';position:absolute;left:50%;bottom:-11px;width:17px;height:17px;margin-left:-9px;background:#fff;border-right:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(45deg)}
+.pzPop.pop{animation:pzPop .4s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pzPop{0%{transform:translateX(-50%) scale(.6)}100%{transform:translateX(-50%)}}
+
+/* tekst en spullen */
+.pzMain{grid-area:main;align-self:start;min-width:0}
+.pzMain.in>*{animation:pzIn .45s cubic-bezier(.3,1.4,.5,1) both}
+.pzMain.in>*:nth-child(2){animation-delay:.08s}
+.pzMain.in>*:nth-child(3){animation-delay:.16s}
+.terugGaan .pzMain.in>*{animation-name:pzInTerug}
+@keyframes pzIn{0%{opacity:0;transform:translateX(30px)}100%{opacity:1;transform:none}}
+@keyframes pzInTerug{0%{opacity:0;transform:translateX(-30px)}100%{opacity:1;transform:none}}
+.pzSay{position:relative;background:#fff;border:3px solid var(--green);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:6px 7px 0 var(--green);padding:1.2rem 1.4rem;font-size:1.16rem;line-height:1.55;font-weight:600;max-width:560px}
+.pzSay:before{content:'';position:absolute;left:-14px;top:34px;width:22px;height:22px;background:#fff;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(45deg)}
+.pzSay b{font-weight:900}
+.pzSay .why{font-weight:900}
+.pzStages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin-top:1.6rem;max-width:560px}
+.pzStages div{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.6rem .2rem .65rem;border-radius:18px 14px 20px 16px;background:#fff;border:3px solid var(--green);box-shadow:0 4px 0 var(--green)}
+.pzStages div.nu{background:var(--yellow);transform:rotate(-4deg) scale(1.06);z-index:1}
+.pzStages div.al{background:#ffffffb0}
+.pzStages svg{width:64px;height:64px}
+.pzStages strong{font-size:.86rem;color:var(--green);line-height:1.15;margin-top:.15rem}
+.pzStages small{font-size:.72rem;color:var(--green);opacity:.75}
+.pzStages em{position:absolute;top:-1.35rem;left:50%;transform:translateX(-50%) rotate(-3deg);font:700 1.05rem/1 var(--hand);color:var(--tomato);white-space:nowrap;font-style:normal}
+.pzDemo{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1rem;align-items:center;margin-top:1.6rem;max-width:560px;background:#fff;border:3px solid var(--green);border-radius:24px 20px 26px 22px;box-shadow:6px 7px 0 var(--green);padding:.8rem;transform:rotate(-1deg)}
+.pzDemoFoto{position:relative;border-radius:16px;overflow:hidden;border:2.5px solid var(--green);aspect-ratio:1.1;background:var(--cream)}
+.pzDemoFoto img{width:100%;height:100%;object-fit:cover}
+.pzHart{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;background:#fff;border:2.5px solid var(--green);box-shadow:0 3px 0 var(--green);display:grid;place-items:center;color:var(--green)}
+.pzHart.on{background:#ffe1d8}
+.pzHart.on svg{fill:#df4f30;color:#df4f30;animation:hartPop .5s cubic-bezier(.3,1.9,.5,1)}
+.pzDemoTekst strong{display:block;font:700 1.45rem/1.1 var(--serif);color:var(--green);margin-bottom:.7rem}
+.pzChips{display:flex;flex-wrap:wrap;gap:.55rem}
+.pzChips button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 1rem 0 .65rem;border-radius:999px;border:2.5px solid var(--green);box-shadow:0 3px 0 var(--green);color:var(--green);font-weight:800;background:#fff;transition:transform .12s,box-shadow .12s}
+.pzChips button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--green)}
+.pzChips .vcheck{position:static;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;border:2.5px solid var(--green);color:transparent;background:#fff}
+.pzChips button[aria-pressed=true]{background:var(--pestoL,#e4f3d4);transform:rotate(-2deg)}
+.pzChips button[aria-pressed=true] .vcheck{background:var(--pestoD,#79c254);color:var(--green)}
+.pzBriefje{margin-top:1.4rem;max-width:520px;background:#fff6a8;border:3px solid var(--green);border-radius:6px 6px 18px 6px;box-shadow:5px 6px 0 var(--green);padding:1rem 1.2rem;transform:rotate(1.5deg);font-weight:600;animation:pzIn .45s cubic-bezier(.3,1.4,.5,1)}
+.pzBriefje strong{display:block;font:700 1.35rem/1.1 var(--serif);margin-bottom:.3rem}
+.pzNood{display:flex;align-items:center;gap:.9rem;margin-top:1.4rem;max-width:540px;font-weight:700}
+.pzNood svg{flex-shrink:0;width:48px;height:48px;padding:10px;border-radius:50%;background:var(--yellow);border:3px solid var(--green);box-shadow:0 3px 0 var(--green);color:var(--green)}
+.pzKeuze{display:grid;gap:.85rem;margin-top:1.6rem;max-width:480px}
+.pzKeuze button{display:flex;align-items:center;justify-content:flex-start;gap:1rem;text-align:left;padding:.8rem 1.2rem .8rem .85rem;background:#fff;border:3px solid var(--green);border-radius:22px 18px 24px 20px;box-shadow:0 5px 0 var(--green);color:var(--green);transition:transform .12s,box-shadow .12s,background .15s}
+.pzKeuze button:hover{background:#fffbea;transform:translateY(-2px) rotate(-.6deg);box-shadow:0 7px 0 var(--green)}
+.pzKeuze button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--green)}
+.pzKeuze strong{display:block;font-size:1.15rem;font-weight:900;line-height:1.2}
+.pzKeuze small{display:block;color:var(--green);opacity:.75;font-weight:700}
+.pzIc{display:grid;place-items:center;width:52px;height:52px;flex-shrink:0;border-radius:16px 14px 18px 12px;background:var(--bg);border:2.5px solid var(--green)}
+
+/* knop onderin */
+.pzBottom{position:sticky;bottom:0;z-index:3;display:flex;justify-content:flex-end;width:min(1100px,92%);margin:0 auto;padding:1rem 0 46px}
+.pzGo{min-height:62px;min-width:230px;padding:0 2.6rem;border-radius:999px;background:var(--green);color:var(--cream);border:3px solid #082419;box-shadow:0 6px 0 #082419;font-size:1.22rem;font-weight:900;letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .15s}
+.pzGo:hover{background:#1f5c43;transform:translateY(-2px);box-shadow:0 8px 0 #082419}
+.pzGo:active{transform:translateY(5px);box-shadow:0 1px 0 #082419}
+.pIntro .why{color:var(--green)}
+
+@media (max-width:820px){
+ .pzTop{margin-top:14px;gap:.7rem}
+ .pzBack{width:42px;height:42px}
+ .pzBar{height:18px}
+ .pzScene{grid-template-columns:1fr;grid-template-areas:"titel" "stage" "main";align-content:start;padding:1.2rem 0 .5rem}
+ .pzTitel{font-size:clamp(2.2rem,9.5vw,3rem);margin-bottom:.4rem;text-align:center;align-self:start}
+ .pzStage{min-height:0;margin-bottom:1.6rem}
+ .introFig{margin-bottom:-18px}
+ .pzStage.water .introFig{margin-bottom:-52px}
+ .pzPad{width:220px}
+ .pzHint{right:0;top:4%;font-size:1.25rem}
+ .pzHint:after{width:36px;height:26px}
+ .pzPop{font-size:.88rem;padding:.45rem .8rem;top:-4px}
+ .pzSay{font-size:1.04rem;padding:1rem 1.1rem;box-shadow:4px 5px 0 var(--green)}
+ .pzSay:before{left:50%;top:-14px;margin-left:-11px;transform:rotate(135deg)}
+ .pzStages{gap:.35rem;margin-top:2rem}
+ .pzStages div{padding:.45rem .1rem .5rem;border-radius:14px;border-width:2.5px}
+ .pzStages svg{width:44px;height:44px}
+ .pzStages strong{font-size:.68rem}
+ .pzStages small{font-size:.6rem}
+ .pzStages em{font-size:.9rem;top:-1.2rem}
+ .pzDemo{grid-template-columns:104px minmax(0,1fr);gap:.8rem}
+ .pzDemoTekst strong{font-size:1.2rem}
+ .pzChips button{min-height:40px;font-size:.92rem}
+ .pzKrabbels i{--s:30px!important;opacity:.7}
+ .pzKrabbels .k4,.pzKrabbels .k1{display:none}
+ .pzBottom{justify-content:stretch;padding:.8rem 0 36px;background:linear-gradient(transparent,var(--bg) 30%)}
+ .pzGo{width:100%;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.pzKrabbels i,.pzHint,.introFig.pop,.pzTitel,.pzMain.in>*,.pzPop.pop{animation:none!important}}
 </style>
 </head>
 <body>
 <div id="gate" class="gate wacht" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
- <div class="gateCard">
-  <div class="gatePesto" id="gatePesto" aria-hidden="true"></div>
-  <div class="gateSign" aria-hidden="true"><svg viewBox="0 0 120 118"><path d="M53 60 L67 60 L68 114 L52 114Z" fill="#C98B4E" stroke="#2F4A2B" stroke-width="4" stroke-linejoin="round"/><path d="M8 10 Q60 4 112 10 L110 60 Q60 66 10 60Z" fill="#FFFDF6" stroke="#2F4A2B" stroke-width="4" stroke-linejoin="round"/><text x="60" y="31" text-anchor="middle" font-family="Hand, cursive" font-weight="700" font-size="17" fill="#BA4229">ALLEEN</text><text x="60" y="52" text-anchor="middle" font-family="Hand, cursive" font-weight="700" font-size="17" fill="#BA4229">FAMILIE</text></svg></div>
+ <div class="gateScene" aria-hidden="true">
+  <svg class="gateDeur" viewBox="0 0 300 410"><path d="M20 410V150A130 130 0 0 1 280 150V410" fill="#0f3a2b" stroke="#082419" stroke-width="6" stroke-linejoin="round"/><path d="M44 410V152A106 106 0 0 1 256 152V410Z" fill="#ffd96b" stroke="#082419" stroke-width="5"/><g class="deurGloed" fill="none" stroke-linecap="round"><path d="M108 150c-12-16 12-26 0-46M150 138c-12-16 12-26 0-46M192 150c-12-16 12-26 0-46" stroke="#fff6e2" stroke-width="7"/><path d="M72 200l-12-6M228 200l12-6M74 240h-14M226 240h14" stroke="#e8a92c" stroke-width="5"/></g><g class="deurPaneel"><path d="M44 410V152A106 106 0 0 1 256 152V410Z" fill="#d9523a" stroke="#082419" stroke-width="6" stroke-linejoin="round"/><path d="M74 396V262h152v134Z" fill="none" stroke="#a83a24" stroke-width="5" stroke-linejoin="round"/><circle cx="150" cy="104" r="34" fill="#ffe9a8" stroke="#082419" stroke-width="6"/><path d="M150 72v64M118 104h64" stroke="#082419" stroke-width="5"/><path d="M130 90q7-9 18-11" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="98" y="148" width="104" height="32" rx="9" fill="#fff6e2" stroke="#082419" stroke-width="4.5"/><text x="150" y="171" text-anchor="middle" font-family="Hand, cursive" font-weight="700" font-size="21" fill="#164835">KEUKEN</text><circle cx="232" cy="318" r="11" fill="#ffc455" stroke="#082419" stroke-width="4.5"/></g></svg>
+  <div class="gateMat">WELKOM</div>
+  <div class="gatePesto" id="gatePesto"></div>
+  <div class="gateSign"><svg viewBox="0 0 120 118"><path d="M53 60 L67 60 L68 114 L52 114Z" fill="#C98B4E" stroke="#082419" stroke-width="4.5" stroke-linejoin="round"/><path d="M8 10 Q60 4 112 10 L110 60 Q60 66 10 60Z" fill="#FFFDF6" stroke="#082419" stroke-width="4.5" stroke-linejoin="round"/><text x="60" y="31" text-anchor="middle" font-family="Hand, cursive" font-weight="700" font-size="17" fill="#BA4229">ALLEEN</text><text x="60" y="52" text-anchor="middle" font-family="Hand, cursive" font-weight="700" font-size="17" fill="#BA4229">FAMILIE</text></svg></div>
+ </div>
+ <div class="gatePanel">
   <p class="gateSay" id="gateSay" role="status" aria-live="polite"></p>
   <p class="gateHand">Receptjes voor Jonas</p>
   <h1 id="gateTitle">Wie is <em>daar?</em></h1>
   <form id="gateForm" novalidate>
    <label>Naam<input id="gateName" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
    <label>Wachtwoord<input id="gatePass" name="password" type="password" autocomplete="current-password" required></label>
-   <button class="btn" id="gateGo" type="submit">Naar binnen</button>
+   <button class="gateGo" id="gateGo" type="submit">Naar binnen</button>
   </form>
   <p class="gateFoot">Wachtwoord kwijt? Vraag het Merijn.</p>
  </div>
@@ -2736,7 +2970,7 @@ const paths={
  send:'M22 2 11 13M22 2l-7 20-4-9-9-4Z',
  bulb:'M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-4 11.6c.8.7 1 1.5 1 2.4h6c0-.9.2-1.7 1-2.4A6.5 6.5 0 0 0 12 2.5Z',
 }
-const icon=(name,size=21)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'
+const icon=(name,size=21)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'
 const envelope='<svg viewBox="0 0 42 32" width="36" height="30" aria-hidden="true"><rect x="1" y="2" width="40" height="28" rx="3" fill="#fff5da"/><path d="M2 29 19 15M40 29 23 15M1 4 21 18 41 4" stroke="#b48b57" stroke-width="1.4" fill="none"/><path d="M21 24C6 14 17 9 21 14C26 9 35 15 21 24" fill="#ed4c2b"/></svg>'
 const esc=v=>String(v??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]))
 const norm=v=>v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,'')
@@ -3026,33 +3260,51 @@ window.addEventListener('hashchange',route)
 </script>
 <script src="js/firebase.js"></script>
 <script>"use strict";
-// Rondleiding met Pesto. Eén keer per account, daarna via "Uitleg van Pesto" onderaan.
-let introStap=0,introPorren=0,introTimer=0
+// Rondleiding met Pesto, schermvullend. Eén keer per account, daarna via "Uitleg van Pesto" onderaan.
+let introStap=0,introPorren=0,introTimer=0,introPopTimer=0
 const introDag=()=>{const day=Math.floor(Date.now()/864e5);return kinkerPick??all[(day*7)%all.length].id}
+const introPijl='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+const introKrabbels=[
+ '<svg viewBox="0 0 40 40"><path d="M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#ffc455"/></svg>',
+ '<svg viewBox="0 0 40 40"><path d="M8 32C6 16 18 6 34 8c2 16-10 26-26 24zM8 32l14-14" fill="#a3db84"/></svg>',
+ '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="#fff"/><circle cx="16" cy="16" r="3" fill="none"/></svg>',
+ '<svg viewBox="0 0 40 40"><path d="M20 33C6 24 4 14 10 9c4-3 8-1 10 3 2-4 6-6 10-3 6 5 4 15-10 24z" fill="#ff9b85"/></svg>',
+ '<svg viewBox="0 0 60 24"><path d="M4 14c6-8 10 8 16 0s10 8 16 0 10 8 16 0" fill="none"/></svg>',
+ '<svg viewBox="0 0 40 40"><path d="M20 6v28M6 20h28" fill="none"/></svg>',
+ '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#ffc455"/></svg>',
+ '<svg viewBox="0 0 40 40"><path d="M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#fff"/></svg>'
+]
 const introStappen=[
  {mood:'wave',stage:()=>3,titel:()=>'Hoi '+spelerNaam()+'!',
-  tekst:()=>'<p>Sorry dat ik net zo boos deed. Iemand moet de keukendeur bewaken.</p><p>Ik ben Pesto. Een kinker, geen kikker. Met een n. Merijn heeft me hier neergezet om met je mee te koken.</p>',
-  hint:'Tik eens op me'},
+  tekst:()=>'Sorry dat ik net zo boos deed. Iemand moet de keukendeur bewaken.<br><br>Ik ben <b>Pesto</b>. Een kinker, geen kikker. Met een n. Merijn heeft me hier neergezet om met je mee te koken.',
+  hint:'Tik eens op me!'},
  {mood:'shy',stage:()=>3,titel:()=>kStage().i>=3?'Deze muts is echt':'Eerlijk is eerlijk',
-  tekst:()=>{const st=kStage();return '<p>'+(st.i>=3?'Die koksmuts heb ik zelf verdiend. Met jouw kookkunst.':'Die koksmuts was geleend. Ik ben nu nog maar een '+st.cur.name.toLowerCase()+'.')+'</p><p>Maak je een recept af in de kookstand? Dan eet ik mee en groei ik. Na vijftien keer koken ben ik meesterchef. Met snor.</p>'},
-  extra:()=>{const st=kStage();return '<div class="introStages">'+stages.map((s,i)=>'<div class="'+(i===st.i?'nu':i<st.i?'al':'')+'">'+kinker('blij',62,i)+'<strong>'+s.name.replace('Meesterchef','Meester')+'</strong><small>'+(i===st.i?'Jij bent hier':s.min?'na '+s.min+'x':'start')+'</small></div>').join('')+'</div>'},
-  na:sv=>{introTimer=setTimeout(()=>{const k=kStage().i;$('#introFig').innerHTML=kinker(k===0?'wow':'jump',introMaat(k),k);$('#introFig').classList.add('pop')},1500)}},
+  tekst:()=>{const st=kStage();return (st.i>=3?'Die koksmuts heb ik zelf verdiend. Met jouw kookkunst.':'Die koksmuts was geleend. Ik ben nog maar een <b>'+st.cur.name.toLowerCase()+'</b>.')+'<br><br>Maak je een recept af in de kookstand? Dan eet ik mee en groei ik. Na vijftien keer ben ik meesterchef. Met snor.'},
+  extra:()=>{const st=kStage();return '<div class="pzStages">'+stages.map((s,i)=>'<div class="'+(i===st.i?'nu':i<st.i?'al':'')+'">'+(i===st.i?'<em>Jij bent hier</em>':'')+kinker('blij',70,i)+'<strong>'+s.name.replace('Meesterchef','Meester')+'</strong><small>'+(s.min?'na '+s.min+'x koken':'start')+'</small></div>').join('')+'</div>'},
+  na:()=>{introTimer=setTimeout(()=>{const k=kStage().i;introTeken(k===0?'wow':'jump',k)},1600)}},
  {mood:'idea',titel:()=>'Elk recept op jouw manier',
-  tekst:()=>'<p>Onder elk recept staat <b>Net even anders</b>. Kies een variant en de ingrediënten passen zich aan. Je boodschappenlijst ook.</p><p>Met het hartje bewaar je een recept bij je favorieten. Probeer maar:</p>',
-  extra:()=>'<div class="introDemo"><div class="introDemoHead"><strong>Chocoladebabka</strong><button class="love introHeart" data-intro="hart" aria-label="Bewaar bij favorieten" aria-pressed="false">'+icon('heart',21)+'</button></div><div class="introChips"><button data-intro="chip" aria-pressed="false"><span class="vcheck">'+icon('check',14)+'</span>Met pistache</button><button data-intro="chip" aria-pressed="false"><span class="vcheck">'+icon('check',14)+'</span>Extra chocola</button></div></div>'},
+  tekst:()=>'Onder elk recept staat <b>Net even anders</b>. Kies een variant en het recept past zich aan. Je boodschappenlijst ook.<br><br>Met het hartje bewaar je een recept bij je favorieten. Probeer maar!',
+  extra:()=>{const r=byId(25),f=photoFor(r),v=(VAR[25]||[]).slice(0,2);return '<div class="pzDemo"><div class="pzDemoFoto">'+(f?'<img src="'+photoSrc(f)+'" alt="">':'')+'<button class="pzHart" data-intro="hart" aria-label="Bewaar bij favorieten" aria-pressed="false">'+icon('heart',22)+'</button></div><div class="pzDemoTekst"><strong>'+esc(r.title)+'</strong><div class="pzChips">'+v.map(x=>'<button data-intro="chip" aria-pressed="false"><span class="vcheck">'+icon('check',14)+'</span>'+esc(x.t)+'</button>').join('')+'</div></div></div>'}},
  {mood:'think',titel:()=>'Snap je iets niet?',
-  tekst:()=>'<p>Achter sommige woorden in een recept staat een vraagteken. Tik erop en ik leg uit waarom het zo moet. Probeer maar: <button class="why" data-intro="why">aquafaba</button></p><div class="introWhy" id="introWhy" hidden></div><p>Kom je er echt niet uit? Druk op <b>Noodlijn</b>. Dan krijgt Merijn een berichtje, met het recept en de stap erbij.</p>'},
+  tekst:()=>'Achter sommige woorden in een recept staat een vraagteken. Tik erop en ik leg uit waarom het zo moet. Probeer maar: <button class="why" data-intro="why">aquafaba</button>',
+  extra:()=>'<div class="pzBriefje" id="introWhy" hidden></div><div class="pzNood">'+icon('phone',22)+'<p>Kom je er echt niet uit? Druk op <b>Noodlijn</b>. Dan krijgt Merijn een berichtje, met het recept en de stap erbij.</p></div>'},
  {mood:'lick',titel:()=>'Waar heb je zin in?',
-  tekst:()=>'<p>Kies maar. Deze uitleg vind je later terug onderaan de pagina, bij <b>Uitleg van Pesto</b>.</p>',
-  extra:()=>{const r=byId(introDag());return '<div class="introKeuze"><button class="btn" data-intro="cat" data-id="4">Iets zoets</button><button class="btn" data-intro="cat" data-id="3">Een hoofdgerecht</button><button class="secondary" data-intro="pick">Kies jij maar, Pesto<small>'+r.title+'</small></button></div>'},
+  tekst:()=>'Kies maar. Deze uitleg vind je later terug onderaan de pagina, bij <b>Uitleg van Pesto</b>.',
+  extra:()=>{const r=byId(introDag());return '<div class="pzKeuze"><button data-intro="cat" data-id="4"><span class="pzIc">'+icon('heart',24)+'</span><span><strong>Iets zoets</strong><small>Taart, cake en toetjes</small></span></button><button data-intro="cat" data-id="3"><span class="pzIc">'+icon('cook',24)+'</span><span><strong>Een hoofdgerecht</strong><small>Voor aan tafel</small></span></button><button data-intro="pick"><span class="pzIc">'+icon('dice',24)+'</span><span><strong>Kies jij maar, Pesto</strong><small>'+esc(r.title)+'</small></span></button></div>'},
   laatste:true}
 ]
-const introMaat=st=>innerWidth<720?(st===0?200:236):(st===0?270:320)
+const introMaat=st=>innerWidth<820?(st===0?190:214):(st===0?300:340)
+function introTeken(mood,stage){
+ const fig=$('#introFig');fig.classList.remove('pop');void fig.offsetWidth
+ fig.innerHTML=kinker(mood,introMaat(stage),stage);fig.classList.add('pop')
+ $('#intro .pzStage').classList.toggle('water',stage===0)
+}
 function pestoIntro(){
  introStap=0;introPorren=0
  $('#intro')?.remove()
- document.body.insertAdjacentHTML('beforeend','<div id="intro" class="pIntro" role="dialog" aria-modal="true" aria-labelledby="introTitel"><div class="introBox"><div class="introStage"><button class="introFig" id="introFig" aria-label="Por Pesto"></button><div class="introBubble" id="introBubble" hidden></div><p class="introHint" id="introHint"></p></div><div class="introMain"><div class="introTop"><div class="introDots" aria-hidden="true">'+introStappen.map(()=>'<i></i>').join('')+'</div><button class="textbtn" data-intro="skip">Overslaan</button></div><div class="introBody" id="introBody"></div><div class="introFoot"><button class="secondary" data-intro="terug">Terug</button><button class="btn" data-intro="verder">Volgende</button></div></div></div></div>')
+ document.body.insertAdjacentHTML('beforeend','<div id="intro" class="pIntro" data-stap="0" role="dialog" aria-modal="true" aria-labelledby="introTitel"><div class="pzKrabbels" aria-hidden="true">'+introKrabbels.map((k,i)=>'<i class="k'+i+'">'+k+'</i>').join('')+'</div><div class="pzTop"><button class="pzBack" data-intro="terug" aria-label="Terug">'+introPijl+'</button><div class="pzBar" role="progressbar" aria-label="Voortgang" aria-valuemin="1" aria-valuemax="'+introStappen.length+'"><i></i></div><button class="pzSkip" data-intro="skip">Overslaan</button></div><div class="pzScene"><h2 class="pzTitel" id="introTitel" tabindex="-1"></h2><div class="pzStage"><div class="pzPop" id="introBubble" hidden></div><button class="introFig" id="introFig" aria-label="Por Pesto"></button><svg class="pzPad" viewBox="0 0 340 86" aria-hidden="true"><g class="blad"><path d="M170 48 L275 74 A164 34 0 1 0 212 81 Z" fill="#164835"/><path d="M170 40 L275 66 A164 34 0 1 0 212 73 Z" fill="#79c254" stroke="#164835" stroke-width="3.5" stroke-linejoin="round"/><path d="M170 40 L84 54M170 40 L246 24M170 40 L118 16" stroke="#5a9e3c" stroke-width="3" stroke-linecap="round"/><path d="M96 26q30-12 62-12" stroke="#ffffff90" stroke-width="7" stroke-linecap="round" fill="none"/></g><g class="water"><ellipse cx="170" cy="48" rx="164" ry="34" fill="#164835"/><ellipse cx="170" cy="40" rx="164" ry="34" fill="#8fd4ea" stroke="#164835" stroke-width="3.5"/><path d="M70 42q12-8 24 0t24 0M222 54q12-8 24 0t24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg><p class="pzHint" id="introHint"></p></div><div class="pzMain" id="introBody"></div></div><div class="pzBottom"><button class="pzGo" data-intro="verder">Verder</button></div></div>')
  document.querySelectorAll('header,main,footer,#kcorner').forEach(n=>n.inert=true)
+ document.documentElement.classList.add('pzOpen')
  const el=$('#intro')
  el.addEventListener('click',introKlik)
  el.addEventListener('keydown',e=>{
@@ -3064,20 +3316,28 @@ function pestoIntro(){
 }
 function introGa(i){
  clearTimeout(introTimer)
+ const vooruit=i>=introStap
  introStap=i
- const s=introStappen[i],stage=s.stage?s.stage():kStage().i
- const fig=$('#introFig');fig.classList.remove('pop');void fig.offsetWidth
- fig.innerHTML=kinker(s.mood,introMaat(stage),stage);fig.classList.add('pop')
+ const s=introStappen[i],stage=s.stage?s.stage():kStage().i,el=$('#intro')
+ el.dataset.stap=i
+ el.classList.toggle('terugGaan',!vooruit)
+ introTeken(s.mood,stage)
  $('#introBubble').hidden=true
  $('#introHint').textContent=s.hint||''
- $('#introBody').innerHTML='<h2 id="introTitel" tabindex="-1">'+s.titel()+'</h2>'+s.tekst()+(s.extra?s.extra():'')
- $$('.introDots i').forEach((d,k)=>d.className=k===i?'on':k<i?'al':'')
- $('[data-intro=terug]').style.visibility=i?'visible':'hidden'
- $('[data-intro=verder]').hidden=!!s.laatste
+ const tt=$('#introTitel');tt.textContent=s.titel();tt.style.animation='none';void tt.offsetWidth;tt.style.animation=''
+ const body=$('#introBody');body.classList.remove('in');void body.offsetWidth
+ body.innerHTML='<div class="pzSay">'+s.tekst()+'</div>'+(s.extra?s.extra():'');body.classList.add('in')
+ const bar=$('.pzBar');bar.setAttribute('aria-valuenow',i+1);bar.querySelector('i').style.width=((i+1)/introStappen.length*100)+'%'
+ $('.pzBack').style.visibility=i?'visible':'hidden'
+ $('.pzBottom').hidden=!!s.laatste
  $('#introTitel').focus({preventScroll:true})
- if(s.na)s.na(fig.querySelector('svg'))
+ el.scrollTop=0
+ if(s.na)s.na()
 }
-function introZeg(t){const b=$('#introBubble');b.textContent=t;b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function introZeg(t){
+ const b=$('#introBubble');b.textContent=t;b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')
+ clearTimeout(introPopTimer);introPopTimer=setTimeout(()=>b.hidden=true,2800)
+}
 function introKlik(e){
  const b=e.target.closest('[data-intro],#introFig');if(!b)return
  const sv=$('#introFig svg'),act=b.id==='introFig'?'por':b.dataset.intro
@@ -3088,7 +3348,7 @@ function introKlik(e){
   case 'skip':introKlaar();break
   case 'hart':{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);pestoDo(sv,on?'love':'flat');introZeg(on?'Bewaard! Die staat nu bij je favorieten.':'Toch niet? Ook goed.');break}
   case 'chip':{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);pestoDo(sv,on?'yes':'nope',1800);introZeg(on?b.textContent+'? Goed plan. Ik pas het recept aan.':'Weer weggehaald.');break}
-  case 'why':{const c=conceptById.aquafaba,w=$('#introWhy');w.innerHTML='<strong>'+(c?c.title:'Aquafaba')+'</strong> '+(c?c.short:'Het vocht uit een blik kikkererwten.');w.hidden=false;pestoDo(sv,'idea',3000);introZeg('Zie je? Zo werkt dat.');break}
+  case 'why':{const c=conceptById.aquafaba,w=$('#introWhy');w.innerHTML='<strong>'+(c?c.title:'Aquafaba')+'</strong>'+(c?c.short:'Het vocht uit een blik kikkererwten.');w.hidden=false;pestoDo(sv,'idea',3000);introZeg('Zie je? Zo werkt dat.');break}
   case 'cat':category=+b.dataset.id;introKlaar('#recepten');break
   case 'pick':introKlaar(fname(byId(introDag())));break
  }
@@ -3101,10 +3361,11 @@ function introKlaar(naar){
  el.classList.add('weg')
  setTimeout(()=>{
   el.remove()
+  document.documentElement.classList.remove('pzOpen')
   document.querySelectorAll('header,main,footer,#kcorner').forEach(n=>n.inert=false)
   if(naar){if(location.hash===naar)route();else location.hash=naar}
   else route()
- },naar?520:420)
+ },naar?560:460)
 }
 $('#introAgain').addEventListener('click',pestoIntro)
 </script>
@@ -3169,24 +3430,24 @@ const gate=$('#gate')
 const gateWenkbrauwen='<g class="brows" fill="none" stroke="#2F4A2B" stroke-linecap="round" stroke-width="9.5"><path d="M48 108 Q74 106 100 127"/><path d="M192 108 Q166 106 140 127"/></g>'
 let gateBoos=true,gateTyp=0,gatePogingen=0,gateTerug=0,wolkFormulier=false
 function gatePesto(mood,boos=gateBoos){
- let svg=kinker(mood,innerWidth<560?224:300,3)
+ let svg=kinker(mood,innerWidth<820?200:290,3)
  if(boos)svg=svg.replace('<g class="joy"',gateWenkbrauwen+'<g class="joy"')
  $('#gatePesto').innerHTML=svg
 }
 function gateZeg(tekst,mood='boos',boos=true){
  gateBoos=boos;clearTimeout(gateTerug)
- $('#gateSay').textContent=tekst
+ const b=$('#gateSay');b.textContent=tekst;b.classList.remove('nieuw');void b.offsetWidth;b.classList.add('nieuw')
  gatePesto(mood,boos)
 }
 // Na een reactie weer terug naar boos kijken
 function gateStraks(ms=2600){clearTimeout(gateTerug);gateTerug=setTimeout(()=>gatePesto('boos',true),ms)}
 function gateToon(wacht){
- gate.hidden=false;gate.classList.remove('weg');gate.classList.toggle('wacht',!!wacht)
+ gate.hidden=false;gate.classList.remove('weg','open','nee');gate.classList.toggle('wacht',!!wacht)
  document.querySelectorAll('header,main,footer,#kcorner').forEach(n=>n.inert=true)
  $('#kcorner').hidden=true
 }
 function gateWeg(){
- gate.hidden=true;gate.classList.remove('weg')
+ gate.hidden=true;gate.classList.remove('weg','open','nee')
  document.querySelectorAll('header,main,footer,#kcorner').forEach(n=>n.inert=false)
 }
 $('#gateName').addEventListener('input',()=>{
@@ -3218,16 +3479,16 @@ $('#gateForm').addEventListener('submit',async e=>{
   else if(c==='auth/network-request-failed'){gateZeg('Ik kan het internet niet bereiken. Staat je wifi aan?','dizzy',false);gateStraks(3200)}
   else if(fout){gateZeg(zinnen[Math.min(gatePogingen,3)-1],gatePogingen>=3?'dizzy':'nope');gateStraks()}
   else{gateZeg('Er ging iets mis ('+(c||'onbekend')+'). Probeer het nog eens of vraag het Merijn.','sob',false);gateStraks(3200)}
-  const card=$('.gateCard');card.classList.remove('nee');void card.offsetWidth;card.classList.add('nee')
+  gate.classList.remove('nee');void gate.offsetWidth;gate.classList.add('nee')
   $('#gatePass').select()
  }finally{knop.disabled=false}
 })
 // Na het inloggen: salueren, springen, deur open
 function gateWelkom(){
  gateZeg('Aye chef! Kom binnen, '+spelerNaam()+'.','salute',false)
- setTimeout(()=>gatePesto('jump',false),800)
- setTimeout(()=>gate.classList.add('weg'),1350)
- return new Promise(r=>setTimeout(r,1750))
+ setTimeout(()=>{gatePesto('jump',false);gate.classList.add('open')},750)
+ setTimeout(()=>gate.classList.add('weg'),1550)
+ return new Promise(r=>setTimeout(r,1950))
 }
 $('#logout').addEventListener('click',async()=>{
  await wolkDuw()
@@ -3264,7 +3525,7 @@ async function wolkBinnen(user){
 function wolkBuiten(){
  wolkSpeler=null;key=wolkBasis;prefs=wolkLeeg();NOOD_TEL='';NOOD_HOOK=''
  if(modal.open)modal.close()
- $('#intro')?.remove()
+ $('#intro')?.remove();document.documentElement.classList.remove('pzOpen')
  app.innerHTML=''
  $('#gateForm').reset()
  gatePogingen=0
