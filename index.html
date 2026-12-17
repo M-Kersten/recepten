@@ -1175,6 +1175,20 @@ aside{border-right:2.5px dashed #c5d3b4}
 textarea,select,input[type=date],#extras input{border:var(--pen) solid var(--lijn);border-radius:18px;background:#fff}
 textarea:focus,select:focus,#extras input:focus{outline:none;box-shadow:0 0 0 5px #a3db8466}
 
+/* homepage: uitleg en waarom ik kook */
+.homeIntro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.6rem;align-items:start}
+.homeIntro>*{max-width:none}
+.hiWaarom{position:relative;background:#fff3cf;border:var(--pen) solid var(--lijn);border-radius:6px 10px 28px 8px;box-shadow:6px 8px 0 var(--lijn);padding:2.1rem 2.1rem 1.5rem;transform:rotate(.7deg);margin-top:.5rem}
+.hiTape{position:absolute;left:50%;top:-17px;width:118px;height:30px;background:#a3db84d9;border:2px solid var(--lijn);border-radius:3px;transform:translateX(-50%) rotate(-4deg)}
+.hiWaarom h2{margin-bottom:.9rem}
+.hiWaarom p{font-size:1.05rem;line-height:1.65}
+.hiWaarom .hiSign{display:flex;align-items:center;gap:.5rem;margin-top:.7rem}
+.hiHart{width:30px;height:30px;fill:#df4f30;stroke:var(--lijn);stroke-width:1.8;transform:rotate(12deg);animation:hiKlop 1.8s ease-in-out infinite}
+@keyframes hiKlop{0%,100%{transform:rotate(12deg) scale(1)}12%{transform:rotate(12deg) scale(1.18)}24%{transform:rotate(12deg) scale(1)}36%{transform:rotate(12deg) scale(1.12)}}
+@media(max-width:900px){.homeIntro{grid-template-columns:1fr;gap:2.8rem}.hiWaarom{transform:rotate(.6deg)}}
+@media(max-width:560px){.hiWaarom{padding:1.7rem 1.3rem 1.3rem;box-shadow:4px 5px 0 var(--lijn)}}
+@media(prefers-reduced-motion:reduce){.hiHart{animation:none}}
+
 /* gereedschapskist */
 .kistLink{display:inline-flex;align-items:center;gap:8px;margin-top:1.1rem;font-weight:800;color:var(--green);padding:.45rem 1rem;border-radius:999px;background:#ffe9b0;border:var(--pen) solid var(--lijn);box-shadow:0 3px 0 var(--lijn);transform:rotate(-1.5deg)}
 .kistLink:hover{background:var(--yellow)}
@@ -2914,7 +2928,7 @@ async function sendDiscord(b){
 }
 
 function homeIntro(){
- return '<section class="wrap homeIntro"><h2>Zo werkt <em>deze site</em></h2><p>Hier staan de gerechten die ik het vaakst maak. De meeste heb je al eens bij mij gegeten, nu kun je ze zelf maken.</p><p>Koken heb ik vooral geleerd door het te verpesten. Mijn eerste kersttulband bleef vanbinnen plakkerig, en aan de babka sleutel ik na vijf keer nog steeds. Daarom staat bij de recepten ook waarom je iets op een bepaalde manier doet. Kom je er toch niet uit, app me dan.</p><p>En Pesto kijkt mee. Hij is een kinker, geen kikker.</p><p class="hiSign">Merijn</p></section>'
+ return '<section class="wrap homeIntro"><div class="hiUitleg"><h2>Zo werkt <em>deze site</em></h2><p>Hier staan de gerechten die ik het vaakst maak. De meeste heb je al eens bij mij gegeten, nu kun je ze zelf maken.</p><p>Koken heb ik vooral geleerd door het te verpesten. Mijn eerste kersttulband bleef vanbinnen plakkerig, en aan de babka sleutel ik na vijf keer nog steeds. Daarom staat bij de recepten ook waarom je iets op een bepaalde manier doet. Kom je er toch niet uit, app me dan.</p><p>En Pesto kijkt mee. Hij is een kinker, geen kikker.</p></div><div class="hiWaarom"><span class="hiTape" aria-hidden="true"></span><h2>Waarom ik <em>kook</em></h2><p>Koken haalt me uit mijn hoofd. Met mijn handen in het deeg denk ik even nergens anders aan, en ik kan er eindeloos mee spelen.</p><p>Soms duurt het lang. Een babka kost een hele middag en de mokkataart nog meer. Aan het eind ben ik altijd blij, want dan heb ik iets gemaakt waar een ander van kan genieten.</p><p>Koken heeft me ook geholpen om contact te maken. Met een taart onder je arm loop je makkelijker een feestje binnen. Mensen uitnodigen voor echt lekker eten voelt altijd goed. Het is mijn manier om te laten zien dat ik van ze houd.</p><p>En uitleggen dat je veganist bent, gaat een stuk makkelijker als iemand net voor de tweede keer opschept.</p><p>Als je straks naar het buitenland verhuist, hoop ik dat je daar ook mensen over de vloer haalt. Bak een taart voor je nieuwe buren. Nodig je collega’s uit voor de bourguignon. Ik ben benieuwd wie er als eerste bij jou aan tafel zit.</p><p class="hiSign">Merijn<svg class="hiHart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C4.5 15.6 2.5 11.6 3.6 8.4 4.7 5.3 9 4.6 12 8c3-3.4 7.3-2.7 8.4.4 1.1 3.2-.9 7.2-8.4 12.1z"/></svg></p></div></section>'
 }
 
 // Variaties: kies er een of meer, en ingrediënten, stappen en boodschappen passen zich aan.
