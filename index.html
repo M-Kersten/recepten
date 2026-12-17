@@ -1175,6 +1175,31 @@ aside{border-right:2.5px dashed #c5d3b4}
 textarea,select,input[type=date],#extras input{border:var(--pen) solid var(--lijn);border-radius:18px;background:#fff}
 textarea:focus,select:focus,#extras input:focus{outline:none;box-shadow:0 0 0 5px #a3db8466}
 
+/* gereedschapskist */
+.kistLink{display:inline-flex;align-items:center;gap:8px;margin-top:1.1rem;font-weight:800;color:var(--green);padding:.45rem 1rem;border-radius:999px;background:#ffe9b0;border:var(--pen) solid var(--lijn);box-shadow:0 3px 0 var(--lijn);transform:rotate(-1.5deg)}
+.kistLink:hover{background:var(--yellow)}
+.kistIntro{max-width:640px;margin:-.4rem 0 1.5rem;font-size:1.05rem}
+.kist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 1.25rem;align-items:start}
+.tool{position:relative;display:flex;flex-direction:column;gap:.55rem;background:#fff;border:var(--pen) solid var(--lijn);border-radius:var(--blob2);box-shadow:0 5px 0 var(--lijn);padding:1.15rem 1.25rem 1.2rem;scroll-margin-top:20px}
+.tool:nth-child(3n+1){transform:rotate(-.6deg)}
+.tool:nth-child(3n+2){transform:rotate(.5deg)}
+.toolIc{width:78px;height:78px;display:grid;place-items:center;border-radius:50% 44% 54% 46%/48% 56% 44% 52%;background:var(--pestoL);border:var(--pen) solid var(--lijn);margin-bottom:.15rem}
+.tool:nth-child(4n+2) .toolIc{background:#ffe9b0}
+.tool:nth-child(4n+3) .toolIc{background:#ffe1d8}
+.tool:nth-child(4n) .toolIc{background:#e2dcf7}
+.toolIc svg{width:56px;height:56px;overflow:visible}
+.tool h3{font-size:1.35rem;margin:0}
+.tool p{font-size:.95rem;line-height:1.55;margin:0}
+.tool .toolGeen{font:700 1.2rem/1.25 var(--hand);color:var(--tomato)}
+.tool .toolNodig{font-weight:800;color:var(--green);font-size:.88rem;padding-top:.5rem;border-top:2px dashed #c5d3b4}
+.toolUses{display:flex;flex-wrap:wrap;gap:.35rem .4rem;padding-top:.6rem;border-top:2px dashed #c5d3b4}
+.toolUses a{font-size:.82rem;font-weight:800;color:var(--green);background:var(--pestoL);border:2px solid var(--lijn);border-radius:999px;padding:.1rem .6rem}
+.toolUses a:hover{background:var(--pesto)}
+.toolLes{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:800;color:var(--green);padding:.3rem .75rem;border-radius:999px;background:#ffe9b0;border:2px solid var(--lijn);box-shadow:0 2px 0 var(--lijn)}
+.toolLes:active{transform:translateY(2px);box-shadow:none}
+@media(max-width:900px){.kist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.kist{grid-template-columns:1fr;gap:1.1rem}.tool{transform:none!important;display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:.9rem;row-gap:.45rem;padding:1rem}.tool>*:not(.toolIc){grid-column:2}.toolIc{grid-row:1/span 2;width:58px;height:58px}.toolIc svg{width:42px;height:42px}.tool h3{align-self:center}}
+
 /* kookstand */
 .progress{gap:8px}
 .progress button:before{height:15px;border:2px solid var(--lijn);background:#fff;border-radius:10px}
@@ -2665,10 +2690,50 @@ const concepts=[
  {id:'proeven',group:'Koken',title:'Proeven en op smaak brengen',short:'Zout, zuur en zoet in balans. Proef aan het eind en stuur bij.',re:/[Pp]roef/,body:[
   'Smaakt iets vlak, dan mist er meestal zout of zuur. Zout maakt alle smaken sterker, ook in zoet: een snuf zout in koekjes of karamel maakt ze lekkerder. Zuur, zoals een kneepje citroen of een scheutje azijn, maakt een zware soep of saus frisser.',
   'Proef aan het eind van het koken. Tijdens het inkoken wordt alles zouter en kruiden worden zachter. Voeg kleine beetjes toe en proef opnieuw.',
-  'Te zout? Doe er een beetje zuur of zoet bij, of maak de pan voller met extra groente of bouillon.']}
+  'Te zout? Doe er een beetje zuur of zoet bij, of maak de pan voller met extra groente of bouillon.']},
+ {id:'plantmelk',group:'Ingrediënten',title:'Plantaardige melk en room',short:'Elke soort gedraagt zich anders. Kies de soort op wat je ermee gaat doen.',re:/haver- of sojamelk|soja- of amandelmelk|sojamelk|havermelk|amandelmelk|haverroom|kokosroom|kokosmelk|plantaardige (melk|room|kookroom|slagroom)/,body:[
+  '<b>Sojamelk</b> heeft de meeste eiwitten, net als koemelk. Daarom schift hij mooi met een scheutje azijn tot vegan karnemelk, en geeft hij body aan banketbakkersroom. Voor bakken is soja bijna altijd de veiligste keus.',
+  '<b>Havermelk</b> is zoeter en romig. Lekker in pap, koffie en hartige sauzen. <b>Haverroom</b> kun je laten koken zonder dat hij schift. Daarom staat hij in de pompoensoep en bij de gnocchi.',
+  '<b>Amandelmelk</b> is dun en mild. Prima in cake, alleen wordt hij niet dik als je hem verwarmt. <b>Kokosmelk</b> is vol en vet en je proeft de kokos. Dat past juist in de linzensoep en de zoete-aardappelsoep.',
+  'Wil je iets opkloppen? Gebruik plantaardige slagroom, of het dikke deel van een blik kokosroom dat een nacht in de koelkast heeft gestaan. Gewone plantaardige melk of kookroom wordt nooit stijf.',
+  'Vuistregel: koop ongezoete melk zonder smaakje. Vanille of suiker in je melk proef je anders terug in je soep.']},
+ {id:'karamel',group:'Koken',title:'Karamel en toffee',short:'Suiker die smelt en bruin wordt. Let op de kleur, niet op de klok.',re:/op flink vuur smelten tot het bubbelt/,body:[
+  'Karamel is suiker die zo heet wordt dat hij smelt en bruin kleurt. Daarbij ontstaan nieuwe smaken: een beetje bitter, nootachtig en diep zoet. Doe je er boter en room bij, dan heb je toffeesaus.',
+  'Bij de sticky toffee pudding is het makkelijk. Bruine suiker, siroop en boter smelten samen tot het bubbelt. Haal de pan van het vuur en roer dan pas de kokosroom erdoor. Dat sist en spettert, dus houd je hand en gezicht een beetje weg.',
+  'Maak je karamel van alleen witte suiker, roer dan niet. Zwenk de pan zachtjes heen en weer. Eén korreltje suiker dat tegen de rand blijft plakken, kan alles laten kristalliseren. Dan wordt je karamel weer zanderig.',
+  'Van goudbruin naar zwart en bitter gaat in een paar seconden. Haal de pan van het vuur zodra de kleur op een stroopwafel lijkt. Proef nooit van de lepel: karamel is veel heter dan kokend water.',
+  'Uien kunnen ook karamelliseren. Daarom wordt de Franse uiensoep zo zoet als je de uien een halfuur zacht laat bakken.']},
+ {id:'kneden',group:'Bakken',title:'Kneden',short:'Lang kneden maakt brooddeeg soepel en sterk. Kort kneden houdt een koekbodem bros.',re:/[Kk]need(?= \d| kort)|kneden/,body:[
+  'In bloem zitten eiwitten die samen <b>gluten</b> vormen als je ze nat maakt en bewerkt. Hoe langer je kneedt, hoe sterker dat netwerk wordt. Het werkt als een ballon: het houdt de lucht van de gist vast, zodat je deeg kan rijzen.',
+  '<b>Brooddeeg</b> zoals voor de babka kneed je 6 tot 8 minuten. Duw het deeg met de muis van je hand van je af, vouw het terug, draai het een kwartslag en begin opnieuw. Eerst plakt het, daarna wordt het steeds gladder. Doe er niet te snel extra bloem bij, anders wordt je brood droog.',
+  'Klaar? Doe de <b>vliestest</b>. Trek een stukje deeg voorzichtig uit elkaar. Kun je het zo dun maken dat er licht doorheen schijnt zonder dat het scheurt, dan is het goed.',
+  '<b>Kruimeldeeg</b>, zoals de bodem van de cheesecake, wil juist zo weinig mogelijk gluten. Daar kneed je heel kort, tot het net samenkomt. Te lang kneden maakt het taai.']},
+ {id:'bladerdeeg',group:'Bakken',title:'Bladerdeeg koud houden',short:'Koud bladerdeeg wordt luchtig en knapperig. Warm bladerdeeg zakt in.',re:/bladerdeeg/,body:[
+  'Bladerdeeg bestaat uit honderden dunne laagjes deeg met vet ertussen. In de hete oven verdampt het water in het deeg. Die stoom duwt de laagjes uit elkaar, en zo krijg je de luchtige blaadjes.',
+  'Dat lukt alleen als het vet nog vast is. Wordt het deeg warm, dan smelt het vet erin en plakken de laagjes aan elkaar. Dan wordt het plat en vettig.',
+  'Haal het pas uit de koelkast als je het nodig hebt en werk vlot. Wordt het slap of plakkerig, leg het dan tien minuten terug in de koelkast. Diepvriesplakjes laat je ontdooien tot je ze net kunt buigen.',
+  'Zet het altijd in een goed voorverwarmde oven. Snijd met een scherp mes in één keer door, zonder te zagen. Dan blijven de laagjes aan de rand los en rijst het overal.',
+  'Vegan bladerdeeg is makkelijk te vinden. Kijk wel even op het etiket, want sommige merken gebruiken roomboter.']},
+ {id:'misenplace',group:'Keukenbasis',title:'Mise en place',short:'Alles klaarzetten voor je begint. Dan hoef je tijdens het koken nergens naar te zoeken.',re:/(?!)/,usesLabel:'Handig bij',body:[
+  'Mise en place is Frans voor "alles op zijn plek". Koks in een restaurant doen het voor elke dienst: groenten gesneden, kruiden afgewogen, pannen klaar.',
+  'Lees eerst het hele recept door. Pak daarna alle ingrediënten en weeg ze af in kommetjes. Snijd wat gesneden moet worden en zet de pannen en vormen klaar.',
+  'Zo merk je meteen of je iets mist, en niet pas als de uien al bruin worden. Het scheelt vooral stress bij recepten waarbij het snel gaat, zoals de toffeesaus of de gnocchi.',
+  'Ruim tussendoor op wat je niet meer nodig hebt. Een leeg aanrecht geeft een rustig hoofd.']},
+ {id:'ovenstand',group:'Keukenbasis',title:'Je oven kennen',short:'Hetelucht is heter dan je denkt. Zet hem ongeveer 20 graden lager.',re:/hetelucht|midden in de oven/,body:[
+  'De meeste ovens hebben twee standen. Bij <b>boven- en onderwarmte</b> gloeien de elementen boven en onder in de oven. Bij <b>hetelucht</b> blaast een ventilator de warme lucht rond.',
+  'Bewegende lucht geeft sneller warmte af. Daarom zet je hetelucht ongeveer 20 graden lager dan boven- en onderwarmte. Staat er in een recept alleen een temperatuur, dan is die meestal voor boven- en onderwarmte.',
+  'Met hetelucht kun je twee bakplaten tegelijk bakken. Met boven- en onderwarmte bak je het best op één rooster, midden in de oven.',
+  'Elke oven is anders. Veel ovens zijn 10 tot 20 graden te warm of te koud. Een losse oventhermometer kost een paar euro en laat precies zien hoe heet het is. Kijk ook altijd zelf of iets goudbruin is, en gebruik een prikker.',
+  'Doe de ovendeur niet te vaak open. Elke keer ontsnapt er hitte, en een cake kan inzakken als hij halverwege koude lucht krijgt.']},
+ {id:'invriezen',group:'Keukenbasis',title:'Invriezen',short:'Je vriezer is een voorraadkast. Maak een dubbele portie en vries de helft in.',re:/(?!)/,ids:[6,7,8,9,10,15,16,17,20,21,22,25,27,30,33],usesLabel:'Kan goed in de vriezer',body:[
+  'De meeste recepten zijn voor meer mensen dan jij. Vries de rest in porties in. Dan heb je op een drukke dag binnen tien minuten een warme maaltijd.',
+  'Laat eten eerst afkoelen, het liefst binnen twee uur, en zet het dan in de vriezer. Gebruik bakjes of zakjes met zo weinig mogelijk lucht erin. Schrijf er met een stift op wat het is en de datum. Over drie weken weet je echt niet meer welk oranje bakje welke soep is.',
+  '<b>Goed in de vriezer:</b> soepen, stoofpotten, de shepherd’s pie, cannelloni en cake. Vries cake in plakken in, dan pak je er steeds één uit. Koekjesdeeg kun je in bolletjes invriezen en zo uit de vriezer bakken. Reken dan op een paar minuten langer.',
+  '<b>Minder goed:</b> salades, gebakken groenten en gebakken bladerdeeg. Die worden zacht en slap. Een saus met room kan na het ontdooien schiften. Goed doorroeren tijdens het opwarmen helpt.',
+  'Ontdooi in de koelkast, of warm soep en stoofpot meteen op in een pan. Wat ontdooid is, vries je niet opnieuw in. Eet het binnen drie maanden op. Daarna is het nog veilig, maar het smaakt minder.']},
 ];
 const conceptById=Object.fromEntries(concepts.map(c=>[c.id,c]));
-const conceptGroups=['Ingrediënten','Bakken','Koken'];
+const conceptGroups=['Keukenbasis','Ingrediënten','Bakken','Koken'];
 
 const pitches={4:'Fris, knapperig en klaar voor je de tafel hebt gedekt. En je houdt aquafaba over!',5:'Zoet, zout en een beetje plakkerig. Ik eet ze zo van de bakplaat.',6:'Zo oranje als een zonsondergang boven de sloot. Vergeet de krokante salie niet!',7:'Bruin bakken is hier het geheim. Daarna ruikt je hele huis naar bos.',8:'Rode linzen koken vanzelf stuk tot een romige soep. Makkelijker wordt het niet.',9:'Een halfuur roeren in de uien. Daar word je rustig van, en de soep wordt diep zoet.',10:'Er gaat een zak friet in. Echt waar. Kwinker!',11:'Een hele plak bloemkool als steak. Dat maakt indruk op een bord.',12:'Roeren, scheppen, roeren. Twintig minuten aandacht en je krijgt iets heel romigs terug.',13:'Pasta die eruitziet als rijst, met een saus vol umami. Klaar in 25 minuten.',14:'Krokante gnocchi en salieboter. Snel, en het voelt alsof je uit eten bent.',15:'Buisjes vullen is een beetje priegelen. Het resultaat is het waard.',16:'Trek strepen met je vork. Meer strepen is meer krokante randjes.',17:'Het meest chique gerecht van het boek. Merijn maakte hem voor Valentijn.',32:'Een feestgerecht in een jasje van bladerdeeg. Jij kent hem van kerst!',19:'Warme peren, krokante kruimels en koud ijs. Wat wil je nog meer?',20:'Knapperig randje, zacht midden. Probeer er maar eens één te eten.',21:'Een staaf spijs in het midden. Elke plak heeft een verrassing.',22:'Drie keer amandel en dikke rozijnen. Merijns kerstfavoriet.',23:'Maak hem een dag van tevoren. Dan hoef jij morgen alleen te genieten.',24:'Hij is groen, net als ik. Ik vind hem dus de mooiste.',25:'Kneden, rijzen, vlechten. Daarna snijd je een plak vol chocoladelaagjes.',26:'Ze zien eruit alsof ze uit een bakkerij komen. Geduld met de appeltjes!',27:'Een Engels toetje dat in toffeesaus zwemt. Ik zwem graag mee.',28:'Rechtstreeks van de Camino. En makkelijker dan hij eruitziet.',29:'De baas van het boek. Zeven lagen! Neem er een rustige middag voor.',30:'Een simpele cake met een geheim: rozemarijn. Ruik maar.',31:'Speculaas in een taart van pompoen. Herfst op een bordje.',33:'Twee smaken in één cake. Elke plak is anders gemarmerd.'};
 
@@ -2759,7 +2824,7 @@ function whyMap(r){
  concepts.forEach(c=>{const hit=items.find(([k,i,t])=>t[0]!=='@'&&c.re.test(t));if(hit)(m[hit[0]][hit[1]]??=[]).push(c.id)})
  return r._why=m
 }
-const recipeConcepts=r=>{const m=whyMap(r);return concepts.filter(c=>[...Object.values(m.ing),...Object.values(m.step)].flat().includes(c.id))}
+const recipeConcepts=r=>{const m=whyMap(r);return concepts.filter(c=>[...Object.values(m.ing),...Object.values(m.step)].flat().includes(c.id)||c.ids?.includes(r.id))}
 function linkify(text,ids){
  if(!ids||!ids.length)return text
  const hits=[]
@@ -2775,7 +2840,7 @@ const kPitch=r=>''
 const photoPesto=r=>pitches[r.id]?'<div class="photoPesto"><button class="kFig" data-act="poke" aria-label="Por Pesto">'+kinker('blij',180)+'</button><div class="bubble" id="kTalk">'+pitches[r.id]+'</div></div>':''
 function cookKinker(r,i){
  const n=r.steps.length,cs=concepts.filter(c=>c.re.test(r.steps[i]))
- let t=i===0?'Lees eerst alle stappen even door. Dan word je nergens door verrast.':i===n-1?'Laatste stap! Ik ruik het al.':cookCheer[(r.id+i)%cookCheer.length]
+ let t=i===0?'Lees eerst alle stappen even door en zet alles klaar. Koks noemen dat <button class="why" data-act="why" data-id="misenplace">mise en place</button>.':i===n-1?'Laatste stap! Ik ruik het al.':cookCheer[(r.id+i)%cookCheer.length]
  let mood=i===0?'salute':i===n-1?'lick':i%3===2?'yes':'koken'
  if(cs.length&&i>0){t='Weet je waarom we dit zo doen? Tik op <button class="why" data-act="why" data-id="'+cs[0].id+'">'+cs[0].title.toLowerCase()+'</button>.';mood='idea'}
  return '<div class="cookKinker"><button class="kFig" data-act="poke" aria-label="Por Pesto">'+kinker(mood,210)+'</button><div class="bubble" id="kTalk">'+t+'</div></div>'
@@ -2784,12 +2849,50 @@ function whyPopup(id){
  const c=conceptById[id];if(!c)return
  popup('<div class="whyHead">'+kinker('idea',64)+'<div><small>Keukenschool</small><h2>'+c.title+'</h2></div></div><p class="lead">'+c.short+'</p>'+c.body.map(p=>'<p>'+p+'</p>').join('')+'<a class="secondary" href="#school/'+c.id+'">Naar de keukenschool</a>')
 }
+// Gereedschapskist in de keukenschool
+const kistIc=p=>'<svg viewBox="0 0 64 64" fill="none" stroke="#164835" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'
+const tools=[
+ {id:'weegschaal',naam:'Keukenweegschaal',nodig:'Bij alle bakrecepten',ic:'<path d="M10 28h44a22 11 0 0 1-44 0z" fill="#ffc455"/><path d="M27 39h10v4H27z" fill="#fff"/><rect x="8" y="43" width="48" height="15" rx="6" fill="#fff"/><rect x="20" y="47" width="24" height="7" rx="2" fill="#a3db84"/>',
+  wat:'Bakken is precies werk. Een paar gram bloem te veel en je cake wordt droog. Weeg ook vloeistof: 100 ml water weegt 100 gram.',geen:'Geen weegschaal? Een maatbeker voor vloeistof. Bij bloem en suiker blijft het gokken.'},
+ {id:'maatlepels',naam:'Maatlepels',nodig:'Bij bijna elk recept',ic:'<path d="M27 26l22 28" stroke-width="5"/><ellipse cx="19" cy="18" rx="11" ry="8" fill="#ffc455" transform="rotate(35 19 18)"/><path d="M42 22l12 30" stroke-width="5"/><ellipse cx="38" cy="14" rx="7" ry="5.5" fill="#ff9b85" transform="rotate(50 38 14)"/>',
+  wat:'Een eetlepel in een recept is precies 15 ml en een theelepel 5 ml. De lepels in je la zijn vaak groter of kleiner. Bij bakpoeder en zout maakt dat echt uit.',geen:'Geen maatlepels? Neem een theelepel en strijk hem vlak af met een mes.'},
+ {id:'garde',naam:'Garde',re:/garde|[Kk]lop/,ic:'<rect x="28" y="40" width="8" height="19" rx="4" fill="#ffc455"/><path d="M32 40C16 30 18 7 32 5c14 2 16 25 0 35"/><path d="M32 40c-7-10-6-31 0-35 6 4 7 25 0 35"/>',
+  wat:'Klopt lucht in beslag en haalt klontjes uit sauzen. Houd de kom schuin en klop vanuit je pols.',geen:'Geen garde? Twee vorken tegen elkaar. Het duurt alleen langer.'},
+ {id:'mixer',naam:'Handmixer',re:/\bmixer\b|op lage stand/,les:'aquafaba',ic:'<path d="M8 16h36a11 11 0 0 1 11 11v2a6 6 0 0 1-6 6H22l-5 9H9z" fill="#a3db84"/><path d="M28 35v14M38 35v14"/><path d="M24 50c0 6 8 6 8 0M34 50c0 6 8 6 8 0"/><circle cx="40" cy="25" r="3" fill="#ffc455"/>',
+  wat:'Voor alles wat lang geklopt moet worden, zoals aquafaba tot stijve pieken of de room voor de pantxineta. Begin op de laagste stand, anders spat alles over het aanrecht.',geen:'Geen mixer? Een garde en sterke armen. Wissel af met iemand.'},
+ {id:'staafmixer',naam:'Staafmixer',re:/staafmixer|[Pp]ureer|blender/,ic:'<path d="M24 5h16v30l-3 6H27l-3-6z" fill="#a3db84"/><path d="M29 41h6v9h-6z" fill="#fff"/><path d="M21 50h22l-4 9H25z" fill="#e6e6e6"/><circle cx="32" cy="16" r="3.5" fill="#ffc455"/>',
+  wat:'Maakt soep in een paar tellen glad, gewoon in de pan. Houd hem onder de soep voor je hem aanzet. Anders zit de soep straks op het plafond.',geen:'Geen staafmixer? Een blender. Laat de soep eerst wat afkoelen en vul hem maar half.'},
+ {id:'pannenlikker',naam:'Pannenlikker',re:/spatel|[Ss]chep .{0,40}(erbij|erdoor)|schraap/,les:'mengen',ic:'<path d="M32 33v25" stroke-width="6"/><path d="M19 6h26v19a8 8 0 0 1-8 8H27a8 8 0 0 1-8-8z" fill="#ff9b85"/>',
+  wat:'Schraapt de kom helemaal leeg en schept luchtig beslag om zonder dat de lucht eruit gaat.',geen:'Geen pannenlikker? Een grote lepel. Er blijft dan wel meer in de kom achter.'},
+ {id:'zeef',naam:'Zeef',re:/[Zz]eef/,les:'zeven',ic:'<path d="M8 26a22 20 0 0 0 44 0z" fill="#fff"/><path d="M4 26h52M52 26h9"/><path d="M15 34h30M19 41h22M22 27v16M30 27v19M38 27v16" stroke-width="2"/>',
+  wat:'Maakt bloem en cacao luchtig en zonder klontjes, en je spoelt er linzen mee af. Een fijne zeef met een handvat is het handigst.',geen:'Geen zeef? Klop de bloem even los met een garde.'},
+ {id:'rasp',naam:'Fijne rasp',re:/citroenrasp|rasp van|geraspte|[Rr]asp de|het rasp/,ic:'<path d="M18 13h28l6 44H12z" fill="#e9eef0"/><path d="M26 13V6h12v7" fill="#a3db84"/><path d="M21 24h5M30 24h5M39 24h4M19 33h5M28 33h5M37 33h6M18 42h5M27 42h5M36 42h7" stroke-width="2.5"/>',
+  wat:'Voor citroenrasp, gember en knoflook. Rasp alleen het gele van de citroen. Het witte eronder is bitter.',geen:'Geen fijne rasp? Schil heel dun met een dunschiller en hak het fijn.'},
+ {id:'deegroller',naam:'Deegroller',re:/[Rr]ol .{0,25}uit/,les:'bladerdeeg',ic:'<rect x="15" y="23" width="34" height="18" rx="9" fill="#e6b47a"/><rect x="3" y="28" width="12" height="8" rx="4" fill="#ffc455"/><rect x="49" y="28" width="12" height="8" rx="4" fill="#ffc455"/>',
+  wat:'Rol vanuit het midden naar buiten en draai het deeg steeds een kwartslag. Dan wordt het overal even dik en plakt het niet vast.',geen:'Geen deegroller? Een schone wijnfles werkt prima.'},
+ {id:'kwast',naam:'Bakkwast',re:/kwast|[Bb]estrijk/,ic:'<rect x="28" y="4" width="8" height="27" rx="4" fill="#e6b47a"/><path d="M25 31h14v6H25z" fill="#e6e6e6"/><path d="M24 37h16l3 20H21z" fill="#ffc455"/><path d="M28 42v12M32 42v13M36 42v12" stroke-width="2"/>',
+  wat:'Om melk, jam of siroop dun over deeg en cake te smeren. Een siliconen kwast verliest geen haren en kan in de vaatwasser.',geen:'Geen kwast? De achterkant van een lepel, of je vingers.'},
+ {id:'schaaf',naam:'Kaasschaaf of mandoline',re:/mandoline|kaasschaaf/,ic:'<path d="M14 7h36l-6 26H20z" fill="#e9eef0"/><path d="M22 21h20"/><rect x="27" y="33" width="10" height="25" rx="5" fill="#a3db84"/>',
+  wat:'Voor heel dunne plakjes die allemaal even dik zijn, zoals de appel voor de appelroosjes. Pas op je vingers. Het laatste stukje prik je op een vork.',geen:'Geen schaaf? Een scherp mes en geduld.'},
+ {id:'springvorm',naam:'Springvorm',re:/springvorm/,ic:'<path d="M8 24v20a24 8 0 0 0 48 0V24" fill="#fff"/><ellipse cx="32" cy="24" rx="24" ry="8" fill="#ffe3b0"/><rect x="53" y="30" width="7" height="10" rx="2" fill="#ffc455"/>',
+  wat:'Een taartvorm met een rand die je los kunt klikken. Zo krijg je een cheesecake heel uit de vorm. Leg bakpapier op de bodem voor je de rand vastklikt.',geen:'Geen springvorm? Bekleed een gewone taartvorm met bakpapier dat over de rand hangt. Daaraan til je de taart eruit.'},
+ {id:'tulbandvorm',naam:'Tulbandvorm',re:/tulbandvorm/,ic:'<path d="M6 26v12a26 10 0 0 0 52 0V26" fill="#e8a23a"/><ellipse cx="32" cy="26" rx="26" ry="10" fill="#ffc455"/><ellipse cx="32" cy="26" rx="7" ry="3.5" fill="#164835"/><path d="M14 36v8M24 38v9M40 38v9M50 36v8" stroke-width="2.5"/>',
+  wat:'Door het gat in het midden wordt een grote cake ook vanbinnen goed gaar. Vet hem heel goed in, ook in alle ribbels, en bestrooi hem met bloem.',geen:'Geen tulbandvorm? Een cakevorm kan ook. Reken op een iets langere baktijd.'},
+ {id:'cakevorm',naam:'Cakevorm',re:/cakevorm/,ic:'<path d="M9 22h46l-6 30H15z" fill="#e9eef0"/><path d="M4 22h56"/><path d="M14 30h36" stroke-width="2"/><path d="M18 22c2-8 26-8 28 0" fill="#ffc455"/>',
+  wat:'Een lange rechthoekige vorm voor cake, en voor brood zoals de babka. Bekleed hem met een strook bakpapier die over de lange kanten hangt. Daarmee til je de cake er zo uit.',geen:'Geen cakevorm? Een kleine ovenschaal. Je cake wordt dan platter en is sneller gaar.'},
+ {id:'prikker',naam:'Satéprikker',re:/prikker/,les:'gaar',ic:'<rect x="7" y="34" width="40" height="22" rx="5" fill="#ffc455"/><path d="M12 42h30" stroke-width="2"/><path d="M33 42L56 7" stroke="#c98b4e" stroke-width="5"/><path d="M33 42L56 7" stroke-width="1.5"/>',
+  wat:'Steek hem in het midden van je cake. Komt hij er schoon uit, dan is de cake gaar. Hangt er nat beslag aan, dan moet hij nog even.',geen:'Geen prikker? Een ongekookte sliert spaghetti doet hetzelfde.'}
+]
+function gereedschap(){
+ const nodig=t=>t.nodig?'<p class="toolNodig">'+t.nodig+'</p>':(()=>{const u=all.filter(r=>t.re.test(r.ingredients.join(' ')+' '+r.steps.join(' ')));return u.length?'<div class="toolUses">'+u.map(r=>'<a href="'+fname(r)+'">'+r.title+'</a>').join('')+'</div>':''})()
+ return '<h2 class="schoolGroup" id="kist">Gereedschapskist</h2><p class="kistIntro">Dit pak je het vaakst. Heb je iets niet? Bij elk ding staat wat je in plaats ervan kunt gebruiken.</p><div class="kist">'+tools.map((t,i)=>'<article class="tool" id="tool-'+t.id+'"><div class="toolIc">'+kistIc(t.ic)+'</div><h3>'+t.naam+'</h3><p>'+t.wat+'</p><p class="toolGeen">'+t.geen+'</p>'+nodig(t)+(t.les?'<button class="toolLes" data-act="why" data-id="'+t.les+'">'+icon('bulb',16)+'Les: '+conceptById[t.les].title+'</button>':'')+'</article>').join('')+'</div>'
+}
 function school(slug){
  const uses=c=>all.filter(r=>recipeConcepts(r).includes(c))
- const card=c=>{const u=uses(c);return '<details class="lesson" id="les-'+c.id+'" '+(slug===c.id?'open':'')+'><summary><span><strong>'+c.title+'</strong><small>'+c.short+'</small></span>'+icon('plus',18)+'</summary><div class="lessonBody">'+c.body.map(p=>'<p>'+p+'</p>').join('')+(u.length?'<div class="uses"><small>Kom je tegen in</small>'+u.map(r=>'<a href="'+fname(r)+'">'+r.title+'</a>').join('')+'</div>':'')+'</div></details>'}
- app.innerHTML='<section class="wrap section school"><div class="schoolHead"><div><h1>Keuken<em>school</em>'+rays+'</h1><p class="schoolIntro">Waarom zeef je bloem? Waarom moet de oven al heet zijn? Als je weet waarom, kun je straks ook zonder recept koken.</p></div><div class="kSay">'+kinker('idea',104)+'<div class="bubble">Zie je in een recept een woord met een <span class="whyDot">?</span> erachter? Tik erop en ik leg uit waarom.</div></div></div>'+conceptGroups.map(g=>'<h2 class="schoolGroup">'+g+'</h2><div class="schoolGrid">'+concepts.filter(c=>c.group===g).map(card).join('')+'</div>').join('')+'</section>'
+ const card=c=>{const u=uses(c);return '<details class="lesson" id="les-'+c.id+'" '+(slug===c.id?'open':'')+'><summary><span><strong>'+c.title+'</strong><small>'+c.short+'</small></span>'+icon('plus',18)+'</summary><div class="lessonBody">'+c.body.map(p=>'<p>'+p+'</p>').join('')+(u.length?'<div class="uses"><small>'+(c.usesLabel||'Kom je tegen in')+'</small>'+u.map(r=>'<a href="'+fname(r)+'">'+r.title+'</a>').join('')+'</div>':'')+'</div></details>'}
+ app.innerHTML='<section class="wrap section school"><div class="schoolHead"><div><h1>Keuken<em>school</em>'+rays+'</h1><p class="schoolIntro">Waarom zeef je bloem? Waarom moet de oven al heet zijn? Als je weet waarom, kun je straks ook zonder recept koken.</p><a class="kistLink" href="#school/kist">'+icon('cook',18)+'Naar de gereedschapskist</a></div><div class="kSay">'+kinker('idea',104)+'<div class="bubble">Zie je in een recept een woord met een <span class="whyDot">?</span> erachter? Tik erop en ik leg uit waarom.</div></div></div>'+conceptGroups.map(g=>'<h2 class="schoolGroup">'+g+'</h2><div class="schoolGrid">'+concepts.filter(c=>c.group===g).map(card).join('')+'</div>').join('')+gereedschap()+'</section>'
  document.title='Keukenschool · Receptjes voor Jonas'
- if(slug)setTimeout(()=>document.getElementById('les-'+slug)?.scrollIntoView({block:'start',behavior:'smooth'}),60)
+ if(slug)setTimeout(()=>document.getElementById(slug==='kist'?'kist':'les-'+slug)?.scrollIntoView({block:'start',behavior:'smooth'}),60)
 }
 function nood(r,step){
  const ctx=r?' Ik ben bezig met '+r.title+(step!=null&&step<r.steps.length?', stap '+(step+1)+' van '+r.steps.length:'')+'.':''
