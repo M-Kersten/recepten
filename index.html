@@ -1243,6 +1243,89 @@ footer:before{content:'';position:absolute;left:0;right:0;top:-17px;height:18px;
 }
 @media(prefers-reduced-motion:reduce){.food,.card a:hover .food,.love.on svg,.tick input:checked,#toast.show{animation:none!important;transition:none!important}}
 @media print{body{background-image:none}.food,.tip,.variant,.shopgroup{box-shadow:none!important;transform:none!important}}
+
+/* ===== Kookstand: hoeveelheden, paneel en timers ===== */
+.cooking .rtools{gap:.4rem}
+.cooking .rtools button{gap:.45rem}
+.stapIng{margin-top:1.7rem;padding:1rem 1.3rem 1.15rem;border:2.5px dashed #a9c98c;border-radius:20px;background:#f3f8e6;max-width:680px;transform:rotate(-.4deg)}
+.stapIng h3{font:700 1.45rem/1 var(--hand);color:var(--tomato);letter-spacing:0;margin:0 0 .5rem}
+.stapIng ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.15rem 1.4rem}
+.stapIng li{font-size:1.1rem;line-height:1.4;padding:.25rem 0 .25rem 1.1rem;position:relative}
+.stapIng li:before{content:'';position:absolute;left:0;top:.8em;width:7px;height:7px;border-radius:50%;background:#79c257;box-shadow:0 0 0 1.5px var(--green)}
+.stapIng li b{color:var(--green);font-weight:800}
+
+.tijd{display:inline-flex;align-items:center;gap:.22em;font:inherit;letter-spacing:inherit;color:var(--green);background:#ffe39a;border:2.5px solid var(--green);border-radius:999px;padding:0 .42em .03em .32em;margin:.05em .04em;box-shadow:0 3px 0 var(--green);cursor:pointer;line-height:1.2;vertical-align:baseline;transform:rotate(-1deg);transition:transform .15s,background .15s}
+.tijd svg{width:.78em;height:.78em;flex-shrink:0}
+.tijd:hover{background:#ffd56a;transform:rotate(1deg) scale(1.03)}
+.tijd:active{transform:translateY(2px);box-shadow:0 1px 0 var(--green)}
+.tijd.loopt{background:#cfeab9}
+
+.cookPanel{position:fixed;top:0;right:0;bottom:0;width:min(370px,92vw);z-index:5;background:#fffef8;border-left:3px solid var(--green);box-shadow:-12px 0 34px rgba(17,48,35,.13);display:flex;flex-direction:column;transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s}
+.cpOpen .cookPanel{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.3,1.25,.5,1),visibility 0s}
+.cpHead{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.4rem 1.3rem .9rem 1.5rem;border-bottom:2.5px dashed #dad9c3}
+.cpHead h2{font-size:1.75rem;margin:0 0 .2rem}
+.cpHead small{display:block;color:var(--muted);font-size:.86rem;line-height:1.35}
+.cpX{flex-shrink:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0;background:#eef1e0;color:var(--green)}
+.cpBody{flex:1;overflow:auto;padding:.4rem 1.5rem 1.6rem;overscroll-behavior:contain}
+.cookPanel .tick{border-radius:12px;margin:2px -.65rem;padding:8px .65rem;transition:background .2s}
+.cookPanel .tick.nu{background:#e3f1d2;box-shadow:inset 0 0 0 2px #8fc46f}
+.cookPanel .tick.nu span{font-weight:700;color:var(--green)}
+.cookPanel .tick.nu input:checked+span{font-weight:400;color:#626f64}
+@media(min-width:900px){
+ .cooking{transition:padding .3s ease}
+ .cooking.cpOpen{padding-right:max(0px,calc(400px - (100vw - min(1080px,88vw)) / 2))}
+}
+@media(max-width:899px){
+ .cookPanel{top:auto;left:0;right:0;width:auto;height:min(50vh,440px);border-left:0;border-top:3px solid var(--green);border-radius:26px 26px 0 0;transform:translateY(105%);box-shadow:0 -12px 34px rgba(17,48,35,.15)}
+ .cpHead{padding:1.25rem 1rem .7rem 1.3rem}
+ .cpHead:before{content:'';position:absolute;top:8px;left:50%;width:46px;height:5px;border-radius:5px;background:#cfd4bd;transform:translateX(-50%)}
+ .cpHead h2{font-size:1.4rem}
+ .cpBody{padding:.3rem 1.3rem 1.4rem}
+ .cooking.cpOpen{padding-bottom:calc(min(50vh,440px) + 18px)}
+}
+
+#tdSlot{position:sticky;top:0;z-index:4;display:flex;gap:.6rem;flex-wrap:wrap;padding:.7rem 0 .9rem;background:linear-gradient(var(--paper) 78%,#fffaf000)}
+#tdSlot:empty{display:none}
+#tdFloat{position:fixed;left:16px;bottom:16px;z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;max-width:calc(100vw - 120px)}
+#tdFloat:empty{display:none}
+body[data-view=koken] #tdFloat{display:none}
+.tChip{display:flex;align-items:center;gap:.35rem;background:#fffef8;border:2.5px solid var(--green);border-radius:18px;padding:.35rem .4rem .35rem .75rem;box-shadow:0 4px 0 var(--green);min-width:0;max-width:100%}
+.tMain{display:flex;align-items:center;gap:.65rem;color:var(--green);min-width:0;text-decoration:none;margin-right:.2rem}
+.tTijd{font:700 1.4rem/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:3.1ch}
+.tNaam{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.tNaam b{font-size:.9rem}
+.tNaam small{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+.tKnop{flex-shrink:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0;background:#eef1e0;color:var(--green);min-height:0}
+.tKnop.tTekst{width:auto;padding:0 .75rem;border-radius:999px;font-weight:800;font-size:.85rem}
+.tChip.pauze .tTijd{opacity:.45}
+.tChip.af{background:var(--tomato);border-color:#6d2414;box-shadow:0 4px 0 #6d2414;animation:tPuls 1.2s ease-out infinite}
+.tChip.af .tTijd{display:inline-block;animation:tWiebel .4s ease-in-out infinite alternate}
+.tChip.af .tMain,.tChip.af .tNaam small{color:#fff}
+.tChip.af .tKnop{background:#fff;color:var(--tomato)}
+@keyframes tWiebel{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes tPuls{0%{box-shadow:0 4px 0 #6d2414,0 0 0 0 rgba(186,66,41,.5)}100%{box-shadow:0 4px 0 #6d2414,0 0 0 14px rgba(186,66,41,0)}}
+@media(prefers-reduced-motion:reduce){.tChip.af,.tChip.af .tTijd{animation:none}}
+
+.tForm{display:grid;gap:1rem;margin-top:1.2rem}
+.tForm label{display:grid;gap:.35rem;font-weight:700;color:var(--green)}
+.tForm input{margin:0}
+.tPresets{display:flex;flex-wrap:wrap;gap:.5rem}
+.tPresets .secondary{min-height:42px;padding:0 1rem}
+
+@media(max-width:620px){
+ .cooking .rtools .lbl{display:none}
+ .cooking .rhead .back span{font-size:.86rem}
+ .stapIng{margin-top:1.2rem;padding:.85rem 1rem 1rem}
+ .stapIng h3{font-size:1.25rem}
+ .stapIng li{font-size:1rem}
+ #tdSlot{flex-wrap:nowrap;overflow-x:auto;margin-inline:-6%;padding-inline:6%;scrollbar-width:none}
+ #tdSlot .tChip{flex-shrink:0}
+ .tNaam small{max-width:150px}
+ #tdFloat{left:12px;bottom:12px}
+}
+@media print{#tdFloat,#tdSlot,.cookPanel{display:none!important}}
+body:has(#tdFloat .tChip) #toast{bottom:5.6rem}
+@media(max-width:899px){body:has(.cooking.cpOpen) #toast{bottom:calc(min(50vh,440px) + 1.2rem)}}
 /* Inlogscherm: Pesto bewaakt de keukendeur, schermvullend */
 .gate{position:fixed;inset:0;z-index:40;background:var(--green) var(--krabbelsLicht);background-size:440px 440px;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;justify-items:center;padding:40px 5vw 74px;gap:2vw;color:var(--cream)}
 .gate:after{content:'';position:fixed;left:0;right:0;bottom:0;height:28px;background:repeating-conic-gradient(#2c604d 0 25%,var(--green) 0 50%) 50% 0/28px 28px;pointer-events:none}
@@ -2905,6 +2988,7 @@ function cookKinker(r,i){
  const n=r.steps.length,cs=concepts.filter(c=>c.re.test(r.steps[i]))
  let t=i===0?'Lees eerst alle stappen even door en zet alles klaar. Koks noemen dat <button class="why" data-act="why" data-id="misenplace">mise en place</button>.':i===n-1?'Laatste stap! Ik ruik het al.':cookCheer[(r.id+i)%cookCheer.length]
  let mood=i===0?'salute':i===n-1?'lick':i%3===2?'yes':'koken'
+ if(!cs.length&&i>0&&heeftTijd(r.steps[i])){t='Tik op de tijd, dan houd ik hem voor je bij. Je mag gerust al verder naar de volgende stap.';mood='idea'}
  if(cs.length&&i>0){t='Weet je waarom we dit zo doen? Tik op <button class="why" data-act="why" data-id="'+cs[0].id+'">'+cs[0].title.toLowerCase()+'</button>.';mood='idea'}
  return '<div class="cookKinker"><button class="kFig" data-act="poke" aria-label="Por Pesto">'+kinker(mood,210)+'</button><div class="bubble" id="kTalk">'+t+'</div></div>'
 }
@@ -3083,20 +3167,21 @@ const VAR={
 function applyVars(r){
  r.base_ing??=r.ingredients.slice();r.base_steps??=r.steps.slice()
  const list=VAR[r.id]||[], sel=((prefs.vars||{})[r.id]||[]).filter(k=>list[k])
- let ing=r.base_ing.map((t,b)=>({t,b,m:0})), st=r.base_steps.map(t=>({t,m:0})), miss=[]
+ let ing=r.base_ing.map((t,b)=>({t,b,m:0})), st=r.base_steps.map((t,b)=>({t,m:0,b})), miss=[]
  const find=q=>typeof q==='number'?ing.findIndex(x=>x.b===q):ing.findIndex(x=>x.t.includes(q)&&(q[0]==='@'||x.t[0]!=='@'))
  sel.forEach(k=>{
   const v=list[k],o=v.o,M=q=>miss.push(v.t+': '+q)
   ;(o.rm||[]).forEach(q=>{const i=find(q);i<0?M(q):ing.splice(i,1)})
-  ;(o.sw||[]).forEach(([q,n])=>{const i=find(q);i<0?M(q):(ing[i]={t:n,b:-1,m:1})})
+  ;(o.sw||[]).forEach(([q,n])=>{const i=find(q);i<0?M(q):(ing[i]={t:n,b:-1,m:1,s:ing[i].s??ing[i].b})})
   if(o.add)ing.push(...(o.add[0][0]==='@'?[]:[{t:'@'+v.t,b:-1,m:0}]),...o.add.map(t=>({t,b:-1,m:t[0]!=='@'})))
   ;(o.rs||[]).forEach(q=>{const i=st.findIndex(x=>x.t.includes(q));i<0?M(q):st.splice(i,1)})
-  ;(o.st||[]).forEach(([q,n])=>{const i=st.findIndex(x=>x.t.includes(q));i<0?M(q):(st[i]={t:n,m:1})})
+  ;(o.st||[]).forEach(([q,n])=>{const i=st.findIndex(x=>x.t.includes(q));i<0?M(q):(st[i]={t:n,m:1,b:st[i].b,v:1})})
   ;(o.rp||[]).forEach(([q,n])=>{let hit=0;st.forEach(x=>{if(x.t.includes(q)){x.t=x.t.split(q).join(n);x.m=1;hit=1}});if(!hit)M(q)})
  })
  r.ingredients=ing.map(x=>x.t);r.steps=st.map(x=>x.t)
  r._mark={ing:new Set(ing.flatMap((x,i)=>x.m?[i]:[])),step:new Set(st.flatMap((x,i)=>x.m?[i]:[]))}
- r._misses=miss;delete r._why
+ r._ingB=ing.map(x=>x.b);r._ingS=ing.map(x=>x.s??null);r._stB=st.map(x=>x.b);r._stV=st.map(x=>!!x.v)
+ r._misses=miss;delete r._why;delete r._stap
  return r
 }
 const varNames=r=>((prefs.vars||{})[r.id]||[]).map(k=>VAR[r.id]?.[k]?.t).filter(Boolean)
@@ -3293,10 +3378,6 @@ async function wake(){
  }else if(view!=='koken'&&lock){lock.release();lock=null}
 }
 document.addEventListener('visibilitychange',wake)
-function cook(r){
- const i=prefs.steps[r.id]||0,n=r.steps.length,done=i===n
- app.innerHTML='<section class="wrap cooking"><div class="rhead"><a class="back" href="'+fname(r)+'">'+icon('close')+'Kookstand sluiten</a><div class="rtools"><button data-act="nood">'+icon('phone')+'Noodlijn</button><button data-act="peek">'+icon('list')+'Ingrediënten</button></div></div><div class="cookcard">'+(done?doneScreen(r):'<div class="tag">'+r.title+'</div><h2>Stap '+(i+1)+' van '+n+'</h2><div class="progress">'+r.steps.map((s,j)=>'<button data-act="jump" data-id="'+j+'" aria-label="Stap '+(j+1)+'" class="'+(j<=i?'active':'')+'"></button>').join('')+'</div><p aria-live="polite">'+linkify(stepLine(r,r.steps[i]),concepts.filter(c=>c.re.test(r.steps[i])).map(c=>c.id))+'</p>'+cookKinker(r,i))+'<div class="cookfoot"><button class="secondary" data-act="prev" '+(!i?'disabled':'')+'>Vorige</button><button class="btn" data-act="'+(done?'finish':'next')+'">'+(done?'Terug naar recept':i===n-1?'Klaar':'Volgende stap')+'</button></div></div></section>'
-}
 function addShop(r){
  if(sameShop(r))return false
  prefs.shop[r.id]={n:measure(r),done:[],ing:r.ingredients.slice(),vn:varNames(r)};store();nav();return true
@@ -3327,6 +3408,7 @@ function together(){
  app.oninput=e=>{if(view!=='samen')return;let t=e.target;if(t.hasAttribute('data-own'))prefs.own[t.dataset.own]=t.value;else prefs.plan[t.id]=t.value;store();$('#saveinfo').textContent=stored?'Bewaard':'Alleen deze sessie'}
 }
 function route(){
+ setTimeout(tDraw)
  if(viewer.open)viewer.close()
  if(modal.open)modal.close()
  const [page,slug]=location.hash.slice(1).split('/')
@@ -3402,7 +3484,7 @@ document.addEventListener('click',e=>{
  case 'yes':prefs.shop={};prefs.extra=[];modal.close();rerenderShop();break
  case 'copy':copyList();break
  case 'close':modal.close();break
- case 'peek':popup('<h2>Ingrediënten</h2><p>'+units(r)+'</p>'+checks(r));break
+ case 'peek':cpToggle();break
  case 'jump':jump(id);break
  case 'next':{const nx=(prefs.steps[r.id]||0)+1;if(nx===r.steps.length)feedKinker(r);jump(nx);break}
  case 'prev':jump(Math.max(0,(prefs.steps[r.id]||0)-1));break
@@ -3424,12 +3506,255 @@ document.addEventListener('click',e=>{
  copyText('Hé Merijn! Zullen we '+(date?'op '+new Date(date+'T12:00:00').toLocaleDateString('nl-NL',{dateStyle:'long'})+' ':'')+'samen koken? Ik kies '+(dish==='Ons eigen recept'?(prefs.own[0]||'ons eigen recept'):dish)+'. Groetjes, Jonas','Uitnodiging gekopieerd');break}
  }
 })
+
+// ===== Kookstand: hoeveelheden per stap, ingrediëntenpaneel en timers =====
+paths.pause='M8 5v14M16 5v14'
+paths.play='M7 4.5v15l12-7.5z'
+const STAP={"4": [[0], [1, 2, 3, 4, 6], [8, 9], [5, 7, 10]], "5": [[0], [1, 2, 3, 4, 5], [6], [], [7, 8]], "6": [[0], [[6, "1 el olijfolie"], 7, 11], [10, [6, "1 el olijfolie"], [3, "3 salieblaadjes"]], [1, 2, [3, "5 salieblaadjes"]], [4, 8], [5, 9]], "7": [[0, 1, 2, 3], [4, [8, "een beetje olijfolie"]], [[8, "de rest van de olijfolie"]], [7, [5, "een scheut groentebouillon"]], [[5, "de rest van de groentebouillon"]], [6, 9]], "8": [[0, 4, 5, 6], [7], [10, 8, 9], [1, 2, 3], [], [11]], "9": [[0, 1], [], [2, 3], [4, 5], [6, 7], [8, 9]], "10": [[0, 1], [2, 3, 4], [5, 6, 7], [8], [], [9, 10, 11, 12]], "11": [[0], [1, 2], [3, 4, 6], [13, 12, 9, 10, 11, 14, 15], [7], [5]], "12": [[], [[0, "1 el olijfolie"], 2, 3], [4, 1, 5], [6], [7, 8, [0, "1 el olijfolie"], 9], [10], [11, 13]], "13": [[3, 5, 4], [0], [[1, "de helft van de 85 g plantaardige boter"]], [2, 8, [6, "200 ml kookwater"]], [7, [1, "de rest van de boter"], [6, "nog wat kookwater"]], [9, 11, 12, 13]], "14": [[1, 8, 9, 11], [0, [3, "een klontje van de 50 g plantaardige boter"]], [2], [[3, "de rest van de boter"], 4], [5, 6, 7], [10, 12]], "15": [[4, 3], [7, 2, 5, 6, 10], [9, 8, 11], [13, 14, 15, 16, 17], [0], [19, 20], [21]], "16": [[1], [2, 3, 4], [7, 6, 8, 9], [10, 11, 12], [13, 14, 15, 16, 17], [], []], "17": [[3, 4, 5, 1, 2, 6, [17, "olie"]], [9, 8, 21, [17, "olie"]], [10, 19, 11], [12, 13, 20], [14, 15], [16, [17, "zwarte peper en zout"], 22], []], "19": [[11, 12, 13, 14, 15, 16], [], [1], [2, 3], [5, 7, 8, 9, 6], [18]], "20": [[1, 2, 3], [0, 7, 8, 9], [4, 5, 6], [], [10], [15, 16, 12, 13], [14]], "21": [[1], [2, 3], [4, 5, 6, 7, 8, 9, 10, 11], [], [0, 12], [], []], "22": [[1, 2, 3, 4], [18], [13, 14, 6, 7, 8, 9, 10, 11], [12], [15, 16], [19], [], [20]], "23": [[], [1, 2, 3], [], [7, 5, 6, 9], [8, 10, 11], [[12, "100 g verse frambozen"]], [], [[12, "100 g verse frambozen"]]], "24": [[], [3, 6], [1, 5, 7, 8, 9, 2, 4], [], [], [14, 11, 12, 13], []], "25": [[1, 2, 3], [5, 6, 7, 4], [8], [10, 12, 11, 13, 14], [], [], [], [16, 17], []], "26": [[0, 1], [2], [3], [6], [4, 5], [7]], "27": [[], [1, 2, 3], [4, 5], [6, 7, 8, 9, 10, 11], [], [13, 14, 15, 16], [18]], "28": [[2, 1, 3], [4, 5, 6], [], [7, 8], [], [10], [11, 12], [13]], "29": [[], [3, 4, 5, 6, 7, 8, 9, 10], [1, 2], [11], [], [17, 18, 19, 13, 16, 14, 15], [], [22, 21, 23], [25, 26]], "30": [[], [5, 3], [0, 1, 2, 4, 6, [7, "¾ el vanille-extract"]], [], [9, [7, "¾ el vanille-extract"], 10], []], "31": [[4, 5, 1, 2, 3], [6], [], [], [8, 9, 10, 11, 12, 13, 14], [], [16]], "32": [[0], [4, 6, 3, 5], [7, 8, 9, 10, 11, 12, 13], [14, 15, 16], [], [19], [20], [], [1, 17]], "33": [[], [0, 1, 2, 3, 4, 5, 7, 6], [], [9, 10], [], [], [12, 13]], "34": [[0], [2, 3, 4, 5, 6, 7, 8], [], [10], [11], [12, 13]]}
+// Koppelt ingrediëntregels aan stappen op basis van woorden in de stap.
+// Wordt in de browser gebruikt voor ingrediënten die een variant toevoegt,
+// en in node om de vaste koppeling voor de basisrecepten te maken.
+const SM_STOP=new Set('g kg ml l liter dl cl el tl cm mm gram blik blikje blikjes blikken pak pakje pakjes zak zakje zakjes hand handen handje handjes snuf snufje takje takjes teen tenen bosje bosjes scheut scheutje scheutjes klont klontje klontjes klonten rol rollen plak plakken plakjes stuk stuks stukje stukjes kop kopje kopjes beker pot potje bol bollen vel vellen reep repen druppel druppels eetlepel eetlepels theelepel theelepels paar een eventueel wat flinke flink kleine klein grote groot middelgrote halve hele heel extra om in te voor de het van met naar smaak ongeveer à x × ca. ca circa zo nodig meer of en ook bakje bakjes doos doosje stengel stengels bol kluitje dun dunne dikke'.split(' '))
+const SM_ADJ=new Set('plantaardige plantaardig verse vers gedroogde gemalen geraspte fijne fijn grove grof droge ongezoete neutrale lauwe lauw koude koud zachte zacht gesmolten kruimige vloeibare warme warm biologische ongebrande gezouten ongezouten gehakte gepelde gekookte geschilde stevige zure zoete rijpe pure donkere lichte bruine witte rode gele groene zwarte fijngehakte geroosterde bevroren diepvries vegan gerookte gerookt gezoete kokend kokende heet hete ijskoud ijskoude volle halfvolle gemengde zongedroogde italiaanse franse griekse japanse oude jonge lichtbruine donkerbruine geweekte gewelde ontpitte zachtgekookte'.split(' '))
+const SM_BASE=['olie','melk','room','suiker','azijn','saus','bouillon','boter','bloem','poeder','pasta','siroop','sap','rasp','kaas','wijn','miso','gist','yoghurt','chocolade','deeg','water','noten','rozijnen','champignons','paddenstoelen','kruiden','peper','rijst','spijs','koffie','erwten','brood','vlokken','bonen','pompoen','blokjes','tomaten']
+const smEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+function smWords(t){
+ t=t.toLowerCase().replace(/\([^)]*\)/g,' ').split(/,|;|:/)[0]
+ return t.split(/\s+(?:of|en|met|zoals|voor|om)\s+/).map(p=>p.replace(/[\d½¼¾⅓⅔%.,]+/g,' ').split(/\s+/).filter(w=>w&&!SM_STOP.has(w)&&/[a-zà-ÿ]/.test(w)))
+}
+function smKeys(t,plur){
+ const keys=new Set()
+ const sing=Object.fromEntries(Object.entries(plur||{}).map(([a,b])=>[b,a]))
+ smWords(t).forEach(ws=>{
+  if(!ws.length)return
+  const nouns=ws.filter(w=>!SM_ADJ.has(w))
+  if(ws.length>1)keys.add(ws.join(' '))
+  if(nouns.length>1)keys.add(nouns.join(' '))
+  const n=nouns.at(-1)||ws.at(-1)
+  if(!n)return
+  keys.add(n);if(sing[n])keys.add(sing[n]);if(plur&&plur[n])keys.add(plur[n])
+  if(nouns.length>1)keys.add(nouns[0])
+  SM_BASE.forEach(b=>{if(n.endsWith(b)&&n.length>b.length+2){keys.add(b);const kop=n.slice(0,-b.length);if(kop.length>=4)keys.add(kop)}})
+  const enkel=n.match(/^(.*[^aeiou])([aeiou])([^aeiou])en$/);if(enkel)keys.add(enkel[1]+enkel[2]+enkel[2]+enkel[3])
+  if(['citroen','limoen','sinaasappel'].includes(n))['sap','rasp','schil'].forEach(x=>keys.add(n+x))
+  if(nouns.length===2&&['rasp','sap','schil'].includes(nouns[0]))keys.add(nouns[1]+nouns[0])
+ })
+ return [...keys].filter(k=>k.length>=2)
+}
+function smRe(k){
+ const stem=k.length>5?k.replace(/(tjes|jes|tje|je|en|s)$/,''):k
+ return new RegExp('(?<![a-zà-ÿ])'+smEsc(stem)+'(?:en|n|s|e|tjes|tje|jes|je|’s|\'s)?(?![a-zà-ÿ])','gi')
+}
+// ingredients: lijst regels; steps: lijst teksten. Geeft per stap de indexen.
+function smMatch(ingredients,steps,plur){
+ const cand=[]
+ ingredients.forEach((t,i)=>{if(t[0]!=='@')smKeys(t,plur).forEach(k=>cand.push({k,i}))})
+ cand.sort((a,b)=>b.k.length-a.k.length)
+ return steps.map(s=>{
+  const low=s.toLowerCase(),mask=new Array(low.length).fill(0),hit=new Map()
+  cand.forEach(({k,i})=>{
+   const re=smRe(k);let m
+   while((m=re.exec(low))){
+    const a=m.index,b=a+m[0].length
+    const free=mask.slice(a,b).every(x=>!x)
+    if(free){for(let j=a;j<b;j++)mask[j]=k.length;hit.set(i,(hit.get(i)||0)+1)}
+    else if(mask[a]===k.length)hit.set(i,(hit.get(i)||0)+1)
+   }
+  })
+  return [...hit.keys()].sort((a,b)=>a-b)
+ })
+}
+
+function stapMap(r){
+ if(r._stap)return r._stap
+ const map=STAP[r.id]||[],ib=r._ingB||r.ingredients.map((_,k)=>k),is=r._ingS||[],sb=r._stB||r.steps.map((_,k)=>k),mark=r._mark?.step||new Set(),vervangen=r._stV||[]
+ const res=r.steps.map((s,i)=>{
+  const out=[],B=sb[i]
+  if(B!=null&&B>=0&&map[B])map[B].forEach(e=>{
+   const [b,txt]=Array.isArray(e)?e:[e,null]
+   let k=ib.indexOf(b),swap=false
+   if(k<0){k=is.indexOf(b);swap=true;if(k<0)return}
+   if(out.some(o=>o[0]===k))return
+   if((swap?mark.has(i):vervangen[i])&&!smMatch([r.ingredients[k]],[s],plurals)[0].length)return
+   out.push([k,swap?null:txt])
+  })
+  return out
+ })
+ const add=r.ingredients.map((t,k)=>ib[k]===-1&&is[k]==null&&t[0]!=='@'?k:-1).filter(k=>k>=0)
+ if(add.length){
+  const hits=smMatch(add.map(k=>r.ingredients[k]),r.steps,plurals)
+  add.forEach((k,j)=>{
+   const waar=hits.map((h,i)=>h.includes(j)?i:-1).filter(i=>i>=0)
+   const i=waar.find(i=>mark.has(i))??waar[0]
+   const eerste=[...mark].sort((a,b)=>a-b)[0]
+   if(i!=null)res[i].push([k,null]);else if(eerste!=null)res[eerste].push([k,null])
+  })
+ }
+ is.forEach((b,k)=>{
+  if(b==null||r.ingredients[k][0]==='@'||res.some(l=>l.some(o=>o[0]===k)))return
+  const i=sb.findIndex(B=>B>=0&&(map[B]||[]).some(e=>(Array.isArray(e)?e[0]:e)===b))
+  if(i>=0)res[i].push([k,null])
+ })
+ return r._stap=res
+}
+const hoeveel=t=>t.replace(/((?:\d[\d,]*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛])(?:\s(?:tot|à)\s(?:\d[\d,]*[½¼¾]?|[½¼¾]))?(?:\s(?:g|kg|ml|l|liter|el|tl|cm)(?![a-zà-ÿ]))?)/g,'<b>$1</b>')
+function stapBox(r,i){
+ const f=measure(r)/r.base,list=stapMap(r)[i]||[]
+ if(!list.length)return ''
+ return '<div class="stapIng"><h3>Hiervoor nodig</h3><ul>'+list.map(([k,txt])=>'<li>'+hoeveel(scaled(txt||r.ingredients[k],f))+'</li>').join('')+'</ul></div>'
+}
+const cpOpen=()=>{let v=null;try{v=localStorage.getItem('rvj-kookpaneel')}catch{}return v==null?innerWidth>=1000:v==='1'}
+function cookPanel(r){
+ return '<aside class="cookPanel" id="cookPanel" aria-label="Ingrediënten"><div class="cpHead"><div><h2>Ingrediënten</h2><small>'+units(r)+'. Wat je nu nodig hebt, is groen.</small></div><button class="cpX" data-act="peek" aria-label="Ingrediënten sluiten">'+icon('close',20)+'</button></div><div class="cpBody ingredients">'+checks(r)+'</div></aside>'
+}
+function cpMark(r,i,keep){
+ const p=$('#cookPanel');if(!p)return
+ const nu=new Set((stapMap(r)[i]||[]).map(x=>x[0]))
+ p.querySelectorAll('input[data-i]').forEach(x=>x.closest('.tick').classList.toggle('nu',nu.has(+x.dataset.i)))
+ const body=p.querySelector('.cpBody')
+ if(keep!=null)body.scrollTop=keep
+ cpScroll()
+}
+function cpScroll(){
+ const body=$('#cookPanel .cpBody'),first=body?.querySelector('.tick.nu')
+ if(!first||!$('.cooking.cpOpen'))return
+ const a=first.offsetTop-body.offsetTop,b=a+first.offsetHeight
+ if(a<body.scrollTop||b>body.scrollTop+body.clientHeight)body.scrollTo({top:Math.max(0,a-40),behavior:'smooth'})
+}
+function cpToggle(on){
+ const c=$('.cooking');if(!c)return
+ on??=!c.classList.contains('cpOpen')
+ c.classList.toggle('cpOpen',on)
+ try{localStorage.setItem('rvj-kookpaneel',on?'1':'0')}catch{}
+ $$('.rtools [data-act=peek]').forEach(x=>x.setAttribute('aria-expanded',on))
+ if(on)setTimeout(cpScroll,350)
+}
+
+// Tijden in een stap worden knoppen die een timer starten
+const TIJD_RE=/(?<![\d,])(?:(\d+½?|½)(?:\s(?:tot|à)\s(\d+½?))?|\b(een|anderhalf))\s(seconden|minuut|minuten|uur|kwartier|halfuur)(?![a-zà-ÿ])/g
+function tijdSec(a,b,w,u){
+ const num=x=>x==='½'?.5:parseFloat(x.replace('½','.5'))
+ const lo=a?num(a):w==='anderhalf'?1.5:1,hi=b?num(b):lo
+ const m={seconden:1,minuut:60,minuten:60,uur:3600,kwartier:900,halfuur:1800}[u]
+ return [Math.round(lo*m),Math.round((hi-lo)*m)]
+}
+const klokje='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg>'
+function tijden(html,i){
+ return html.split(/(<[^>]+>)/).map(seg=>seg[0]==='<'?seg:seg.replace(TIJD_RE,(m,a,b,w,u)=>{const [s,x]=tijdSec(a,b,w,u);return '<button class="tijd" data-act="tstart" data-s="'+s+'" data-x="'+x+'" data-stap="'+i+'" aria-label="Start timer: '+m+'">'+klokje+m+'</button>'})).join('')
+}
+const heeftTijd=t=>{TIJD_RE.lastIndex=0;const h=TIJD_RE.test(t);TIJD_RE.lastIndex=0;return h}
+
+function cook(r){
+ const i=prefs.steps[r.id]||0,n=r.steps.length,done=i===n
+ const keep=$('#cookPanel .cpBody')?.scrollTop
+ const open=!done&&cpOpen()
+ const tekst=done?'':tijden(linkify(stepLine(r,r.steps[i]),concepts.filter(c=>c.re.test(r.steps[i])).map(c=>c.id)),i)
+ app.innerHTML='<section class="wrap cooking'+(open?' cpOpen':'')+'"><div class="rhead"><a class="back" href="'+fname(r)+'">'+icon('close')+'<span>Kookstand sluiten</span></a><div class="rtools"><button data-act="nood" aria-label="Noodlijn">'+icon('phone')+'<span class="lbl">Noodlijn</span></button><button data-act="tnew" aria-label="Eigen timer">'+icon('clock')+'<span class="lbl">Timer</span></button>'+(done?'':'<button data-act="peek" aria-controls="cookPanel" aria-expanded="'+open+'">'+icon('list')+'Ingrediënten</button>')+'</div></div><div id="tdSlot" aria-label="Timers"></div><div class="cookcard">'+(done?doneScreen(r):'<div class="tag">'+r.title+'</div><h2>Stap '+(i+1)+' van '+n+'</h2><div class="progress">'+r.steps.map((s,j)=>'<button data-act="jump" data-id="'+j+'" aria-label="Stap '+(j+1)+'" class="'+(j<=i?'active':'')+'"></button>').join('')+'</div><p aria-live="polite">'+tekst+'</p>'+stapBox(r,i)+cookKinker(r,i))+'<div class="cookfoot"><button class="secondary" data-act="prev" '+(!i?'disabled':'')+'>Vorige</button><button class="btn" data-act="'+(done?'finish':'next')+'">'+(done?'Terug naar recept':i===n-1?'Klaar':'Volgende stap')+'</button></div></div>'+(done?'':cookPanel(r))+'</section>'
+ if(!done)cpMark(r,i,keep)
+ tDraw()
+}
+
+// ===== Timers =====
+let timers=[]
+try{timers=JSON.parse(localStorage.getItem('rvj-timers'))||[]}catch{}
+const tSave=()=>{try{localStorage.setItem('rvj-timers',JSON.stringify(timers))}catch{}}
+const tLeft=t=>t.end?Math.max(0,Math.ceil((t.end-Date.now())/1000)):t.left
+const tFmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
+const tMin=s=>s>=3600&&s%3600===0?s/3600+' uur':s>=60?Math.round(s/60)+' min':s+' sec'
+let actx
+function tGeluid(){try{actx??=new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}}
+function tPiep(){
+ if(!actx)return
+ try{const t0=actx.currentTime;[0,.22,.44].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=d===.44?1175:880;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.35,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.19);o.connect(g).connect(actx.destination);o.start(t0+d);o.stop(t0+d+.2)})}catch{}
+}
+function tStart(o){
+ tGeluid()
+ const dubbel=timers.find(t=>!t.af&&t.rid===o.rid&&t.stap===o.stap&&t.s===o.s&&!t.eigen&&!o.eigen)
+ if(dubbel){toast('Die timer loopt al.');return}
+ timers.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),...o,end:Date.now()+o.s*1000,left:o.s,af:false})
+ tSave();tDraw()
+ toast('Timer staat op '+tMin(o.s)+'.')
+}
+function tNaam(t){return t.eigen?t.naam:'Stap '+(t.stap+1)}
+function tSub(t){
+ if(t.af)return t.x?'Kijk of het klaar is.':'De tijd is om.'
+ if(t.eigen)return t.titel||'Eigen timer'
+ return view==='koken'&&recipe&&recipe.id===t.rid?t.zin:t.titel
+}
+function tChip(t){
+ const left=tLeft(t),hier=view==='koken'&&recipe&&recipe.id===t.rid
+ const main='<span class="tTijd">'+(t.af?'Tijd!':tFmt(left))+'</span><span class="tNaam"><b>'+esc(tNaam(t))+'</b><small>'+esc(tSub(t))+'</small></span>'
+ const knoppen=t.af
+  ?'<button class="tKnop tTekst" data-act="tplus" data-tid="'+t.id+'">+'+tMin(t.x||60)+'</button><button class="tKnop tTekst" data-act="tstop" data-tid="'+t.id+'">Klaar</button>'
+  :'<button class="tKnop" data-act="tpauze" data-tid="'+t.id+'" aria-label="'+(t.end?'Pauzeer':'Ga verder')+'">'+icon(t.end?'pause':'play',15)+'</button><button class="tKnop" data-act="tstop" data-tid="'+t.id+'" aria-label="Stop timer">'+icon('close',15)+'</button>'
+ return '<div class="tChip'+(t.af?' af':'')+(t.end||t.af?'':' pauze')+'" data-tid="'+t.id+'" title="'+esc(t.zin||t.naam||'')+'">'+(hier||!t.slug?'<div class="tMain">'+main+'</div>':'<a class="tMain" href="#koken/'+t.slug+'">'+main+'</a>')+knoppen+'</div>'
+}
+function tDraw(){
+ let float=$('#tdFloat')
+ if(!float){float=document.createElement('div');float.id='tdFloat';float.setAttribute('aria-label','Timers');document.body.append(float)}
+ const slot=view==='koken'?$('#tdSlot'):null,host=slot||float
+ if(slot)float.innerHTML=''
+ host.innerHTML=timers.map(tChip).join('')
+ $$('.tijd').forEach(b=>b.classList.toggle('loopt',timers.some(t=>!t.af&&recipe&&t.rid===recipe.id&&t.stap===+b.dataset.stap&&t.s===+b.dataset.s)))
+}
+function tTick(){
+ if(!timers.length)return
+ let nieuw=false
+ timers.forEach(t=>{
+  if(!t.af&&t.end&&t.end<=Date.now()){t.af=true;t.klaarOp=Date.now();nieuw=true;tAf(t)}
+ })
+ if(nieuw){tSave();tDraw()}
+ else timers.forEach(t=>{const el=document.querySelector('.tChip[data-tid="'+t.id+'"] .tTijd');if(el&&!t.af)el.textContent=tFmt(tLeft(t))})
+ const sec=Math.floor(Date.now()/1000)
+ if(timers.some(t=>t.af&&Date.now()-t.klaarOp<60000)&&sec%3===0)tPiep()
+}
+function tAf(t){
+ tPiep()
+ try{navigator.vibrate?.([400,200,400,200,400])}catch{}
+ toast('Tijd! '+tNaam(t)+(t.eigen?'':' van '+t.titel.toLowerCase())+'.')
+ const k=$('#kTalk')
+ if(k&&view==='koken')k.innerHTML='<b>Ding!</b> De timer van '+esc(tNaam(t).toLowerCase())+' is klaar.'+(t.x?' Kijk even of het goed is.':'')
+}
+setInterval(tTick,1000)
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tTick()})
+function tEigen(){
+ popup('<div class="whyHead">'+kinker('idea',64)+'<div><small>Kookstand</small><h2>Eigen timer</h2></div></div><p>Voor iets wat niet in het recept staat, zoals de rijst ernaast.</p><form id="tForm" class="tForm"><label>Waarvoor<input name="naam" maxlength="30" placeholder="Bijvoorbeeld: rijst" autocomplete="off"></label><div class="tPresets">'+[1,3,5,10,15,20,30,45,60].map(m=>'<button type="button" class="secondary" data-act="tpreset" data-s="'+m*60+'">'+m+' min</button>').join('')+'</div><label>Of zelf aantal minuten<input name="min" type="number" min="1" max="600" inputmode="numeric" placeholder="12"></label><button class="btn">'+icon('clock',19)+'Start timer</button></form>')
+}
+function tEigenStart(s){
+ const naam=($('#tForm [name=naam]')?.value||'').trim()||'Timer'
+ modal.close()
+ tStart({eigen:true,naam,s,x:60,rid:recipe?.id??null,slug:view==='koken'?recipe?.slug:null,titel:view==='koken'?recipe?.title:'',stap:-1,zin:naam})
+}
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='tForm')return
+ e.preventDefault()
+ const m=+e.target.min.value
+ if(m>0)tEigenStart(Math.round(m*60));else e.target.min.focus()
+})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return
+ const t=timers.find(x=>x.id===b.dataset.tid)
+ switch(b.dataset.act){
+  case 'tstart':{
+   const r=recipe,i=+b.dataset.stap,p=b.closest('p')
+   const zin=(p?.textContent.split(/(?<=[.!?])\s+/).find(z=>z.includes(b.textContent))||b.textContent).trim()
+   tStart({rid:r.id,slug:r.slug,titel:r.title,stap:i,s:+b.dataset.s,x:+b.dataset.x,zin})
+   break}
+  case 'tpauze':if(t){if(t.end){t.left=tLeft(t);t.end=null}else t.end=Date.now()+t.left*1000;tSave();tDraw()}break
+  case 'tstop':if(t){timers=timers.filter(x=>x!==t);tSave();tDraw()}break
+  case 'tplus':if(t){const s=t.x||60;t.af=false;t.end=Date.now()+s*1000;t.left=s;t.x=0;tSave();tDraw()}break
+  case 'tnew':tEigen();break
+  case 'tpreset':tEigenStart(+b.dataset.s);break
+ }
+})
+window.addEventListener('hashchange',()=>setTimeout(tDraw))
+
 window.addEventListener('keydown',e=>{
  if(view==='koken'&&!modal.open){
  const i=prefs.steps[recipe.id]||0
  if(e.key==='ArrowRight'&&i<recipe.steps.length){if(i+1===recipe.steps.length)feedKinker(recipe);jump(i+1)}
  else if(e.key==='ArrowLeft'&&i>0)jump(i-1)
- else if(e.key==='Escape')location.hash=fname(recipe)
+ else if(e.key==='Escape'){if($('.cooking.cpOpen'))cpToggle(false);else location.hash=fname(recipe)}
  }
 })
 history.scrollRestoration='manual'
