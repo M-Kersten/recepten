@@ -1912,20 +1912,37 @@ html[data-thema=donker] .pLoopZeg{background:#1a3125;color:#e7eee0;border-color:
 .pLoop.inPan{position:absolute;z-index:2}
 .pLoop.zit .pLoopFig svg,.pLoop.inPan .pLoopFig svg{will-change:transform}
 .pLoop.inPan .pLoopZeg{font-size:.8rem}
-/* Zijn hoekje: een waterlelieblad. Is hij ergens anders, dan blijft het blad leeg */
-.kcBtn .kcFig{display:block;position:relative;z-index:1;transform-origin:50% 92%;transition:transform .42s cubic-bezier(.34,1.56,.64,1),opacity .18s}
-.kcBlad{position:absolute;left:50%;bottom:3px;width:38px;height:16px;transform:translateX(-50%);overflow:visible;pointer-events:none;z-index:0}
-.kcBlad .kcRing{fill:none;stroke:#8cc3dc;stroke-width:1.3;opacity:0;transform-box:fill-box;transform-origin:center}
+/* Zijn hoekje: een waterlelieblad. Pesto zit erop en steekt er een stukje bovenuit */
+#kcorner{gap:2.6rem}
+#kcorner .kcBtn{position:relative;display:block;width:104px;height:50px;padding:0;background:none!important;border:0!important;border-radius:0;box-shadow:none!important;overflow:visible;transition:transform .2s}
+#kcorner .kcBtn:hover{transform:translateY(-2px) rotate(-3deg)}
+#kcorner .kcBtn .ring{display:none}
+.kcBlad{position:absolute;left:0;bottom:0;width:100%;height:auto;overflow:visible;pointer-events:none}
+.kcBlad .blad{fill:var(--bladVul,#6fb552);stroke:var(--bladRand,var(--lijn));stroke-width:2.6;stroke-linejoin:round}
+.kcBlad .schaduw{fill:var(--bladRand,var(--lijn))}
+.kcBlad .nerf{fill:none;stroke:var(--bladNerf,#a6d686);stroke-width:1.6;stroke-linecap:round}
+.kcBlad .spoor{fill:none;stroke:var(--bladSpoor,#4f9a3e);stroke-width:3.2;stroke-linecap:round}
+.kcBlad .voortgang{fill:none;stroke:var(--bladGeel,#ffc455);stroke-width:3.2;stroke-linecap:round;transition:stroke-dasharray .6s}
+.kcBlad .kcRing{fill:none;stroke:#8cc3dc;stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
+#kcorner .kcFig{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:block;z-index:1;transform-origin:50% 92%;transition:transform .42s cubic-bezier(.34,1.56,.64,1),opacity .18s}
+#kcorner .kcFig .kinker{width:88px;height:91px;display:block}
+#kcorner .kcLvl{right:-6px;bottom:2px;z-index:2}
 #kcorner.weg .kcFig{transform:translateY(14px) scale(.2);opacity:0;transition:transform .28s cubic-bezier(.5,0,.75,0),opacity .18s .1s}
 #kcorner.zonder .kcFig{transition:none!important}
-@media(max-width:620px){.kcBlad{width:32px;height:14px;bottom:4px}}
+html[data-thema=donker] #kcorner{--bladVul:#5fa04a;--bladRand:#a9d1c1;--bladNerf:#9fd17f;--bladSpoor:#3d7d34;--bladGeel:#ffc455}
+@media(max-width:620px){
+ #kcorner{gap:2rem}
+ #kcorner .kcBtn{width:84px;height:40px}
+ #kcorner .kcFig{bottom:12px}
+ #kcorner .kcFig .kinker{width:70px;height:72px}
+}
 @media(prefers-reduced-motion:no-preference){
- #kcorner.weg .kcBlad{animation:kcBlad 3.2s ease-in-out infinite}
+ #kcorner.weg .kcBlad{animation:kcBlad 3.2s ease-in-out infinite;transform-origin:50% 60%}
  #kcorner.weg .kcRing{animation:kcRing 3.2s ease-out infinite}
 }
-@media(prefers-reduced-motion:reduce){.kcBtn .kcFig{transition:none}}
-@keyframes kcBlad{50%{transform:translateX(-50%) translateY(-1.5px) rotate(-5deg)}}
-@keyframes kcRing{0%{opacity:.85;transform:scale(.7)}100%{opacity:0;transform:scale(1.3)}}
+@media(prefers-reduced-motion:reduce){#kcorner .kcFig{transition:none}}
+@keyframes kcBlad{50%{transform:translateY(-1.5px) rotate(-3deg)}}
+@keyframes kcRing{0%{opacity:.85;transform:scale(.85)}100%{opacity:0;transform:scale(1.2)}}
 /* Opent er een venster met Pesto erin, dan springt hij daarheen */
 :is(.photoPesto,.cookKinker,.kSay,.emptyPesto,.doneKinker) svg.pesto{transition:opacity .2s}
 body.pestoPopup :is(.photoPesto,.cookKinker,.kSay,.emptyPesto,.doneKinker) svg.pesto{opacity:0}
@@ -1996,8 +2013,6 @@ body.pestoPopup :is(.photoPesto,.cookKinker,.kSay,.emptyPesto,.doneKinker) svg.p
  @keyframes chipIn{from{opacity:0;transform:translateY(-14px) scale(.8)}}
  .cookcard .hv{animation:hvPlop .5s cubic-bezier(.3,1.7,.5,1) both;animation-delay:.25s}
  @keyframes hvPlop{from{opacity:0;transform:rotate(-1.5deg) scale(.5)}}
- .tijd{animation:tijdWiebel 3s ease-in-out 1s infinite}
- @keyframes tijdWiebel{0%,88%,100%{transform:rotate(-1deg)}92%{transform:rotate(-5deg) scale(1.05)}96%{transform:rotate(3deg)}}
 }
 .deeltje{position:fixed;z-index:60;pointer-events:none;display:block;line-height:0}
 .deeltje.vonk i{display:block;width:8px;height:8px;border-radius:50%;background:#ffc455;box-shadow:0 0 0 2px #164835}
@@ -2012,6 +2027,15 @@ html[data-thema=donker] .deeltje.mandje{border-color:#bcd5ad}
  .homeIntro .hiWaarom{width:min(100%,780px);justify-self:center}
 }
 .varHead h3{display:block}
+
+.cooking .wakkerKnop .lbl,.cooking .wakkerKnop .wkSchakel{display:none!important}
+.cooking .wakkerKnop{width:36px;height:36px;box-shadow:none;justify-content:center;border-radius:12px;color:var(--muted);transition:background .2s,color .2s}
+.cooking .wakkerKnop svg{width:20px;height:20px}
+.cooking .wakkerKnop[aria-checked=true]{background:#ffe39a;color:var(--green)}
+.wakkerKnop .wkStreep{display:none}
+.wakkerKnop[aria-checked=false] .wkStreep{display:inline}
+html[data-thema=donker] .cooking .wakkerKnop[aria-checked=true]{background:#ffd56a;color:#164835}
+html[data-thema=donker] .cooking .wakkerKnop{color:#c9d6c2}
 /* Inlogscherm: Pesto bewaakt de keukendeur, schermvullend */
 .gate{position:fixed;inset:0;z-index:40;background:var(--green) var(--krabbelsLicht);background-size:440px 440px;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;justify-items:center;padding:40px 5vw 74px;gap:2vw;color:var(--cream)}
 .gate:after{content:'';position:fixed;left:0;right:0;bottom:0;height:28px;background:repeating-conic-gradient(#2c604d 0 25%,var(--green) 0 50%) 50% 0/28px 28px;pointer-events:none}
@@ -2520,11 +2544,21 @@ html[data-thema=donker][data-thema=donker] .wkSchakel i{border-color:#4b5645;bac
 html[data-thema=donker][data-thema=donker] .wakkerKnop[aria-checked=true] .wkSchakel{background-color:#324b2c}
 html[data-thema=donker] .pLoopZeg{background-color:#19201c;color:#c8eee0;border-color:#a9d1c1;box-shadow:0 3px 0 #a9d1c1}
 html[data-thema=donker][data-thema=donker] .pLoopZeg{background-color:#1a3125;color:#e7eee0;border-color:#4b5645;box-shadow:0 3px 0 #4b5645}
+html[data-thema=donker] .kcBlad .blad{fill:var(--bladVul,#415a37);stroke:var(--bladRand,#a9d1c1)}
+html[data-thema=donker] .kcBlad .schaduw{fill:var(--bladRand,var(--lijn))}
+html[data-thema=donker] .kcBlad .nerf{stroke:var(--bladNerf,#5d7150)}
+html[data-thema=donker] .kcBlad .spoor{stroke:var(--bladSpoor,#b0d1a9)}
+html[data-thema=donker] .kcBlad .voortgang{stroke:var(--bladGeel,#ffc455)}
 html[data-thema=donker] .kcBlad .kcRing{stroke:#8cc3dc}
+html[data-thema=donker][data-thema=donker] #kcorner{--bladRand:#495a53}
 @media(prefers-reduced-motion:no-preference){html[data-thema=donker] .damp i{background-color:#1d2520}}
 html[data-thema=donker] .deeltje.vonk i{background-color:#ffc455;box-shadow:0 0 0 2px #a9d1c1}
 html[data-thema=donker] .deeltje.mandje{color:#164835;background-color:#ffc455;border-color:#a9d1c1}
 html[data-thema=donker][data-thema=donker] .deeltje.mandje{border-color:#4b5645}
+html[data-thema=donker] .cooking .wakkerKnop{color:#c4cdc8}
+html[data-thema=donker] .cooking .wakkerKnop[aria-checked=true]{background-color:#44391c;color:#c8eee0}
+html[data-thema=donker][data-thema=donker] .cooking .wakkerKnop[aria-checked=true]{background-color:#ffd56a;color:#164835}
+html[data-thema=donker][data-thema=donker] .cooking .wakkerKnop{color:#c9d6c2}
 html[data-thema=donker] .gate{background-color:var(--green);color:var(--cream)}
 html[data-thema=donker] .gate:after{background-image:repeating-conic-gradient(#2c604d 0 25%,var(--green) 0 50%)}
 html[data-thema=donker] .gateMat{background-color:#c98b4e;border-color:#a9d1c1;color:#6b3f17;box-shadow:0 6px 0 #a9d1c1}
@@ -4065,7 +4099,7 @@ function drawCorner(){
  const pct=st.next?(st.n-st.cur.min)/(st.next.min-st.cur.min):1
  const hungry=last&&days>=7,mood=hungry?'honger':'blij',C=2*Math.PI*29
  c.hidden=view==='koken'||view==='recept'
- c.innerHTML='<div class="kcPanel" role="dialog" aria-label="Pesto groeit"><div class="kcHead"><small>Pesto is nu een</small><strong>'+st.cur.name+'</strong><span>'+(st.n?st.n+' keer samen gekookt':'Nog niks samen gekookt')+(hungry?'. Hij heeft honger.':'')+'</span></div><div class="stagesRow">'+stages.map((s,i)=>'<div class="'+(i<st.i?'done':i===st.i?'now':'lock')+'">'+kinker('blij',38,i)+'<span>'+s.name.replace('Meesterchef','Meester')+'</span></div>').join('')+'</div><div class="kcBar"><i style="width:'+Math.round(pct*100)+'%"></i></div><p>'+(st.next?'Nog '+(st.next.min-st.n)+' keer koken tot '+st.next.name.toLowerCase()+'. Maak de kookstand van een recept af, dan eet Pesto mee.':'Pesto is volgroeid.')+'</p></div><button class="kcBtn" data-act="corner" aria-label="Pesto: '+st.cur.name+', '+st.n+' keer gekookt"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" class="track"/><circle cx="32" cy="32" r="29" class="prog" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+(C*(1-pct)).toFixed(1)+'"/></svg>'+kcBlad()+'<span class="kcFig">'+kinker(mood,62)+'</span><b class="kcLvl">'+(st.i+1)+'</b></button>'
+ c.innerHTML='<div class="kcPanel" role="dialog" aria-label="Pesto groeit"><div class="kcHead"><small>Pesto is nu een</small><strong>'+st.cur.name+'</strong><span>'+(st.n?st.n+' keer samen gekookt':'Nog niks samen gekookt')+(hungry?'. Hij heeft honger.':'')+'</span></div><div class="stagesRow">'+stages.map((s,i)=>'<div class="'+(i<st.i?'done':i===st.i?'now':'lock')+'">'+kinker('blij',38,i)+'<span>'+s.name.replace('Meesterchef','Meester')+'</span></div>').join('')+'</div><div class="kcBar"><i style="width:'+Math.round(pct*100)+'%"></i></div><p>'+(st.next?'Nog '+(st.next.min-st.n)+' keer koken tot '+st.next.name.toLowerCase()+'. Maak de kookstand van een recept af, dan eet Pesto mee.':'Pesto is volgroeid.')+'</p></div><button class="kcBtn" data-act="corner" aria-label="Pesto: '+st.cur.name+', '+st.n+' keer gekookt"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" class="track"/><circle cx="32" cy="32" r="29" class="prog" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+(C*(1-pct)).toFixed(1)+'"/></svg>'+kcBlad(pct)+'<span class="kcFig">'+kinker(mood,88)+'</span><b class="kcLvl">'+(st.i+1)+'</b></button>'
 }
 document.addEventListener('click',e=>{const c=$('#kcorner');if(c&&c.classList.contains('open')&&!c.contains(e.target))c.classList.remove('open')})
 function feedKinker(r){
@@ -4506,7 +4540,7 @@ function popup(html){
 }
 let lock=null,wakVideo=null
 const wakkerAan=()=>{try{return localStorage.getItem('rvj-wakker')!=='0'}catch{return true}}
-const wakkerKnop=()=>'<button type="button" class="wakkerKnop" role="switch" data-act="wakker" aria-checked="'+wakkerAan()+'" aria-label="Scherm aan houden" title="Scherm aan houden tijdens het koken"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span class="lbl">Scherm aan</span><span class="wkSchakel" aria-hidden="true"><i></i></span></button>'
+const wakkerKnop=()=>'<button type="button" class="wakkerKnop" role="switch" data-act="wakker" aria-checked="'+wakkerAan()+'" aria-label="Scherm aan houden" title="Scherm aan houden tijdens het koken"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path class="wkStreep" d="M3.5 3.5l17 17"/></svg><span class="lbl">Scherm aan</span><span class="wkSchakel" aria-hidden="true"><i></i></span></button>'
 function wakVideoAan(){
  if(!wakVideo){wakVideo=document.createElement('video');wakVideo.setAttribute('playsinline','');wakVideo.muted=true;wakVideo.loop=true;wakVideo.setAttribute('aria-hidden','true');wakVideo.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0';wakVideo.src='wake.mp4';document.body.append(wakVideo)}
  wakVideo.play().catch(()=>{})
@@ -5008,7 +5042,15 @@ function pestoOpPagina(){
  const m=document.querySelector('#modal[open] svg.pesto');if(m)return m
  return [...document.querySelectorAll(PAGINA_PESTO)].find(inBeeld)||null
 }
-function kcBlad(){return '<svg class="kcBlad" viewBox="0 0 48 20" aria-hidden="true"><ellipse class="kcRing" cx="24" cy="11" rx="23" ry="8"/><path d="M24 10.5L44.7 12.9A22 7 0 1 0 40.9 15Z" fill="#5fa04a" stroke="#3d7d34" stroke-width="1.3" stroke-linejoin="round"/><path d="M24 10.5L6.5 9.4M24 10.5L12 15.8M24 10.5L30 3.9M24 10.5L39.5 5.6" stroke="#a6d686" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg>'}
+function kcBlad(pct=0){
+ // waterlelieblad met een inkeping; de gele rand groeit mee tot het volgende stadium
+ const rand='M72.9 35.1A40 13.5 0 1 1 87.6 28.6',vol=Math.round(Math.max(0,Math.min(1,pct))*100)
+ return '<svg class="kcBlad" viewBox="0 0 100 46" aria-hidden="true"><ellipse class="kcRing" cx="50" cy="24" rx="49" ry="19"/>'
+  +'<path class="schaduw" d="M50 24L91.7 31.2A46 17 0 1 0 79.6 37Z" transform="translate(0 3.5)"/>'
+  +'<path class="blad" d="M50 24L91.7 31.2A46 17 0 1 0 79.6 37Z"/>'
+  +'<path class="nerf" d="M50 24L8 21M50 24L20 35M50 24L44 8.5M50 24L74 9.5M50 24L90 17"/>'
+  +'<path class="spoor" d="'+rand+'" pathLength="100"/><path class="voortgang" d="'+rand+'" pathLength="100" style="stroke-dasharray:'+vol+' 100"/></svg>'
+}
 function eenPesto(direct){
  const c=document.getElementById('kcorner');if(!c)return
  document.body.classList.toggle('pestoPopup',!!document.querySelector('#modal[open] svg.pesto'))
@@ -5083,9 +5125,9 @@ function vloerY(){
 function hoekje(){
  const c=$('#kcorner');if(!c||c.hidden)return null
  const b=c.querySelector('.kcBtn'),f=c.querySelector('.kcFig');if(!b||!f)return null
- const r=b.getBoundingClientRect(),w=f.offsetWidth,h=f.offsetHeight
+ const r=b.getBoundingClientRect(),w=f.offsetWidth
  if(!r.width)return null
- return {xm:r.left+r.width/2,gy:r.top+r.height/2+h/2-w*grondF(),w}
+ return {xm:r.left+r.width/2,gy:r.bottom-parseFloat(getComputedStyle(f).bottom)-w*grondF(),w}
 }
 // een reeks punten afspelen; elk punt kan met een sprongetje (boog) bereikt worden
 function tocht(el,punten){
