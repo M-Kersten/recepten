@@ -1,0 +1,68 @@
+{
+ "name": "Receptjes voor Jonas",
+ "short_name": "Receptjes",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "lang": "nl",
+ "background_color": "#fffaf0",
+ "theme_color": "#164836",
+ "description": "Plantaardige recepten van Merijn, met kinker Pesto.",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Boodschappenlijst",
+   "short_name": "Boodschappen",
+   "url": "./#boodschappen",
+   "icons": [
+    {
+     "src": "icons/kort-lijst.png",
+     "sizes": "96x96"
+    }
+   ]
+  },
+  {
+   "name": "Kookwekker",
+   "short_name": "Kookwekker",
+   "url": "./?wekker=1#recepten",
+   "icons": [
+    {
+     "src": "icons/kort-wekker.png",
+     "sizes": "96x96"
+    }
+   ]
+  },
+  {
+   "name": "Verras me",
+   "short_name": "Verras me",
+   "url": "./?verras=1#recepten",
+   "icons": [
+    {
+     "src": "icons/kort-verras.png",
+     "sizes": "96x96"
+    }
+   ]
+  }
+ ]
+}
