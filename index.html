@@ -1152,8 +1152,13 @@ aside{border-right:2.5px dashed #c5d3b4}
 .menublock{border-bottom:2.5px dashed #c5d3b4}
 
 /* recept */
+.dishPhoto{margin:0}
+.dishPhoto:hover img{transform:none}
 .pic .dishPhoto{border:3px solid var(--lijn);border-radius:var(--blob);box-shadow:7px 8px 0 var(--lijn);transform:rotate(1.2deg)}
-.dishPhoto span{border:2px solid var(--lijn);font-weight:800;box-shadow:0 3px 0 var(--lijn)}
+.relatedPhoto{margin:1.75rem 0 0;align-items:center;background:var(--pestoL);border:var(--pen) solid var(--lijn);border-radius:var(--blob2);box-shadow:0 4px 0 var(--lijn)}
+.relatedPhoto:hover{background:var(--pestoL)}
+.relatedPhoto img{border:2px solid var(--lijn);border-radius:12px;transform:rotate(-3deg)}
+.relatedPhoto figcaption{font-weight:600;font-size:.9rem}
 .photoPesto .bubble{box-shadow:0 4px 0 var(--lijn)}
 .tag{display:inline-block;text-transform:none;letter-spacing:0;font:700 1.4rem/1 var(--hand);color:var(--tomato);background:#ffe4d9;border:2px solid var(--tomato);padding:.3rem .85rem .2rem;border-radius:12px 15px 12px 17px;transform:rotate(-3deg)}
 .stepper{border:var(--pen) solid var(--lijn);box-shadow:0 3px 0 var(--lijn);background:#fff}
@@ -2511,12 +2516,12 @@ function photoCard(r,lazy=false){
 function dishPhoto(r){
   const f=photoFor(r);
   if(!f)return fig(r);
-  return '<button class="dishPhoto" data-act="photo" data-key="'+f.key+'" aria-label="Foto vergroten van '+esc(f.name)+'"><img alt="'+esc(f.alt)+'" src="'+photoSrc(f)+'"><span>'+icon('zoom',19)+'Foto bekijken</span></button>';
+  return '<figure class="dishPhoto"><img alt="'+esc(f.alt)+'" src="'+photoSrc(f)+'"></figure>';
 }
 function relatedPhoto(r){
   const f=album.find(x=>x.related===r.id||(x.extra&&x.recipe===r.id));
   if(!f)return '';
-  return '<button class="relatedPhoto" data-act="photo" data-key="'+f.key+'"><img alt="" src="'+photoSrc(f)+'" loading="lazy"><span>Nog een foto<strong>'+ (f.key==='cheesecake'?'Cheesecake op de bakplaat':f.name) +'</strong></span>'+icon('zoom')+'</button>';
+  return '<figure class="relatedPhoto"><img alt="'+esc(f.alt)+'" src="'+photoSrc(f)+'" loading="lazy"><figcaption>Nog een foto<strong>'+ (f.key==='cheesecake'?'Cheesecake op de bakplaat':f.name) +'</strong></figcaption></figure>';
 }
 function showAlbum(slug){
   albumView=albumViews.find(v=>v.slug===slug)||albumViews[0];
@@ -3198,8 +3203,7 @@ document.addEventListener('click',e=>{
  if(!b){if(e.target===modal)modal.close();return}
  const {act}=b.dataset,id=+b.dataset.id,r=recipe
  switch(act){
- case 'photo':openPhoto(b.dataset.key);break
- case 'original':case 'edition':setEdition(act==='original');break
+  case 'original':case 'edition':setEdition(act==='original');break
  case 'older':case 'newer':showPhoto(act==='older'?-1:1);break
  case 'dismiss':viewer.close();break
  case 'clear':case 'reset':
