@@ -1907,6 +1907,28 @@ html[data-thema=donker] .pLoopZeg{background:#1a3125;color:#e7eee0;border-color:
 .pLoop.loopt svg.pesto .frog{animation:pLoopStap .42s ease-in-out infinite alternate!important;transform-box:fill-box;transform-origin:50% 100%}
 .pLoop.loopt svg.pesto .shadow{animation:none!important;opacity:.16}
 @keyframes pLoopStap{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-3px)}}
+/* Pesto klimt op een kaart of loopt over de rand: hij hoort bij de pagina en schuift mee */
+.pLoop.zit{position:absolute;z-index:5}
+.pLoop.inPan{position:absolute;z-index:2}
+.pLoop.zit .pLoopFig svg,.pLoop.inPan .pLoopFig svg{will-change:transform}
+.pLoop.inPan .pLoopZeg{font-size:.8rem}
+/* Zijn hoekje: een waterlelieblad. Is hij ergens anders, dan blijft het blad leeg */
+.kcBtn .kcFig{display:block;position:relative;z-index:1;transform-origin:50% 92%;transition:transform .42s cubic-bezier(.34,1.56,.64,1),opacity .18s}
+.kcBlad{position:absolute;left:50%;bottom:3px;width:38px;height:16px;transform:translateX(-50%);overflow:visible;pointer-events:none;z-index:0}
+.kcBlad .kcRing{fill:none;stroke:#8cc3dc;stroke-width:1.3;opacity:0;transform-box:fill-box;transform-origin:center}
+#kcorner.weg .kcFig{transform:translateY(14px) scale(.2);opacity:0;transition:transform .28s cubic-bezier(.5,0,.75,0),opacity .18s .1s}
+#kcorner.zonder .kcFig{transition:none!important}
+@media(max-width:620px){.kcBlad{width:32px;height:14px;bottom:4px}}
+@media(prefers-reduced-motion:no-preference){
+ #kcorner.weg .kcBlad{animation:kcBlad 3.2s ease-in-out infinite}
+ #kcorner.weg .kcRing{animation:kcRing 3.2s ease-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.kcBtn .kcFig{transition:none}}
+@keyframes kcBlad{50%{transform:translateX(-50%) translateY(-1.5px) rotate(-5deg)}}
+@keyframes kcRing{0%{opacity:.85;transform:scale(.7)}100%{opacity:0;transform:scale(1.3)}}
+/* Opent er een venster met Pesto erin, dan springt hij daarheen */
+:is(.photoPesto,.cookKinker,.kSay,.emptyPesto,.doneKinker) svg.pesto{transition:opacity .2s}
+body.pestoPopup :is(.photoPesto,.cookKinker,.kSay,.emptyPesto,.doneKinker) svg.pesto{opacity:0}
 
 /* ===== Meer beweging op de site ===== */
 /* hero: de pan krijgt een omhulsel voor de damp */
@@ -1926,7 +1948,7 @@ html[data-thema=donker] .pLoopZeg{background:#1a3125;color:#e7eee0;border-color:
  @keyframes kaartPlof{0%{scale:.92}60%{scale:1.03}100%{scale:1}}
 
  /* hero: pan dobbert, damp stijgt op */
- .potWrap .pot{animation:potDobber 5s ease-in-out infinite;transform-origin:50% 80%}
+ .potWrap{animation:potDobber 5s ease-in-out infinite;transform-origin:50% 80%}
  @keyframes potDobber{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-1deg)}}
  .damp{position:absolute;left:34%;top:6%;width:30%;height:30%;pointer-events:none}
  .damp i{position:absolute;bottom:0;width:22px;height:22px;border-radius:50%;background:#fff6e2;opacity:0;filter:blur(1px);animation:dampOp 3.6s ease-in infinite}
@@ -1981,6 +2003,15 @@ html[data-thema=donker] .pLoopZeg{background:#1a3125;color:#e7eee0;border-color:
 .deeltje.vonk i{display:block;width:8px;height:8px;border-radius:50%;background:#ffc455;box-shadow:0 0 0 2px #164835}
 .deeltje.mandje{color:#164835;background:#ffc455;border:2.5px solid #164835;border-radius:50%;padding:7px}
 html[data-thema=donker] .deeltje.mandje{border-color:#bcd5ad}
+
+/* ===== Homepage zonder Pesto-kaart: uitleg in drie stappen, daaronder de brief ===== */
+@media(min-width:901px){
+ .homeIntro{grid-template-columns:minmax(0,1fr);gap:3.4rem}
+ .homeIntro .hiLijst{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem 2.8rem;align-items:start}
+ .homeIntro .hiLijst li{grid-template-columns:1fr;gap:.85rem}
+ .homeIntro .hiWaarom{width:min(100%,780px);justify-self:center}
+}
+.varHead h3{display:block}
 /* Inlogscherm: Pesto bewaakt de keukendeur, schermvullend */
 .gate{position:fixed;inset:0;z-index:40;background:var(--green) var(--krabbelsLicht);background-size:440px 440px;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;justify-items:center;padding:40px 5vw 74px;gap:2vw;color:var(--cream)}
 .gate:after{content:'';position:fixed;left:0;right:0;bottom:0;height:28px;background:repeating-conic-gradient(#2c604d 0 25%,var(--green) 0 50%) 50% 0/28px 28px;pointer-events:none}
@@ -2489,6 +2520,7 @@ html[data-thema=donker][data-thema=donker] .wkSchakel i{border-color:#4b5645;bac
 html[data-thema=donker][data-thema=donker] .wakkerKnop[aria-checked=true] .wkSchakel{background-color:#324b2c}
 html[data-thema=donker] .pLoopZeg{background-color:#19201c;color:#c8eee0;border-color:#a9d1c1;box-shadow:0 3px 0 #a9d1c1}
 html[data-thema=donker][data-thema=donker] .pLoopZeg{background-color:#1a3125;color:#e7eee0;border-color:#4b5645;box-shadow:0 3px 0 #4b5645}
+html[data-thema=donker] .kcBlad .kcRing{stroke:#8cc3dc}
 @media(prefers-reduced-motion:no-preference){html[data-thema=donker] .damp i{background-color:#1d2520}}
 html[data-thema=donker] .deeltje.vonk i{background-color:#ffc455;box-shadow:0 0 0 2px #a9d1c1}
 html[data-thema=donker] .deeltje.mandje{color:#164835;background-color:#ffc455;border-color:#a9d1c1}
@@ -4003,7 +4035,7 @@ function pestoDo(sv,mood,ms=2600){
  sv.classList.add(...mv.split(' '));sv._mv=mv
  sv._t=setTimeout(()=>{sv.classList.remove(...mv.split(' '));sv._mv=null;base.forEach(c=>sv.classList.add(c))},ms)
 }
-const pestoHier=()=>[...document.querySelectorAll('.photoPesto svg.pesto,.cookKinker svg.pesto,.kinkerHome svg.pesto,#kcorner .kcBtn svg.pesto')].find(v=>v.getClientRects().length)
+const pestoHier=()=>pestoOpPagina()||pLoop.el?.querySelector('svg.pesto')||document.querySelector('#kcorner:not([hidden]):not(.weg) .kcFig svg.pesto')
 const sillies=['Kinker Pesto, aangenaam.','Ik heb ooit een vlieg gegeten. Deze recepten zijn lekkerder.','Niet aan mijn tong zitten. Die is van mij.','Mijn linkeroog kijkt naar het recept. Mijn rechteroog kijkt naar de koekjes.','Kwinker! Zo zeggen kinkers kwaak.','Ik kan zelf niet koken. Ik heb geen duimen. Jij wel.','Boing.','Nog één keer porren en ik ga kwinkeren.','Ik ben Pesto. Ik ben groen en ik hou van basilicum. Logisch.','Kwak. Nee wacht. Kwinker!'];
 let pokes=0
 function kinkerHome(){
@@ -4033,7 +4065,7 @@ function drawCorner(){
  const pct=st.next?(st.n-st.cur.min)/(st.next.min-st.cur.min):1
  const hungry=last&&days>=7,mood=hungry?'honger':'blij',C=2*Math.PI*29
  c.hidden=view==='koken'||view==='recept'
- c.innerHTML='<div class="kcPanel" role="dialog" aria-label="Pesto groeit"><div class="kcHead"><small>Pesto is nu een</small><strong>'+st.cur.name+'</strong><span>'+(st.n?st.n+' keer samen gekookt':'Nog niks samen gekookt')+(hungry?'. Hij heeft honger.':'')+'</span></div><div class="stagesRow">'+stages.map((s,i)=>'<div class="'+(i<st.i?'done':i===st.i?'now':'lock')+'">'+kinker('blij',38,i)+'<span>'+s.name.replace('Meesterchef','Meester')+'</span></div>').join('')+'</div><div class="kcBar"><i style="width:'+Math.round(pct*100)+'%"></i></div><p>'+(st.next?'Nog '+(st.next.min-st.n)+' keer koken tot '+st.next.name.toLowerCase()+'. Maak de kookstand van een recept af, dan eet Pesto mee.':'Pesto is volgroeid.')+'</p></div><button class="kcBtn" data-act="corner" aria-label="Pesto: '+st.cur.name+', '+st.n+' keer gekookt"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" class="track"/><circle cx="32" cy="32" r="29" class="prog" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+(C*(1-pct)).toFixed(1)+'"/></svg>'+kinker(mood,62)+'<b class="kcLvl">'+(st.i+1)+'</b></button>'
+ c.innerHTML='<div class="kcPanel" role="dialog" aria-label="Pesto groeit"><div class="kcHead"><small>Pesto is nu een</small><strong>'+st.cur.name+'</strong><span>'+(st.n?st.n+' keer samen gekookt':'Nog niks samen gekookt')+(hungry?'. Hij heeft honger.':'')+'</span></div><div class="stagesRow">'+stages.map((s,i)=>'<div class="'+(i<st.i?'done':i===st.i?'now':'lock')+'">'+kinker('blij',38,i)+'<span>'+s.name.replace('Meesterchef','Meester')+'</span></div>').join('')+'</div><div class="kcBar"><i style="width:'+Math.round(pct*100)+'%"></i></div><p>'+(st.next?'Nog '+(st.next.min-st.n)+' keer koken tot '+st.next.name.toLowerCase()+'. Maak de kookstand van een recept af, dan eet Pesto mee.':'Pesto is volgroeid.')+'</p></div><button class="kcBtn" data-act="corner" aria-label="Pesto: '+st.cur.name+', '+st.n+' keer gekookt"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" class="track"/><circle cx="32" cy="32" r="29" class="prog" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+(C*(1-pct)).toFixed(1)+'"/></svg>'+kcBlad()+'<span class="kcFig">'+kinker(mood,62)+'</span><b class="kcLvl">'+(st.i+1)+'</b></button>'
 }
 document.addEventListener('click',e=>{const c=$('#kcorner');if(c&&c.classList.contains('open')&&!c.contains(e.target))c.classList.remove('open')})
 function feedKinker(r){
@@ -4149,12 +4181,11 @@ async function sendDiscord(b){
 }
 
 function homeIntro(){
- const pijl='<svg viewBox="0 0 60 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M52 4C40 8 22 14 16 40"/><path d="M8 30l8 12 10-10"/></svg>'
  return '<section class="wrap homeIntro"><div class="hiLinks"><div class="hiUitleg"><h2>Zo werkt <em>deze site</em></h2><ul class="hiLijst">'
   +'<li><span class="hiIc hiIc1">'+icon('book',27)+'</span><p>Hier staan de gerechten die ik het vaakst maak. De meeste heb je al eens bij mij gegeten, nu kun je ze zelf maken.</p></li>'
   +'<li><span class="hiIc hiIc2">'+icon('bulb',27)+'</span><p>Ik heb veel geleerd van wat er misging. Mijn eerste kersttulband bleef vanbinnen plakkerig, en aan de babka sleutel ik na vijf keer nog steeds. Daarom schrijf ik bij de recepten ook op waarom ik iets op een bepaalde manier doe. Kom je er toch niet uit, app me dan.</p></li>'
   +'<li><span class="hiIc hiIc3">'+icon('clock',27)+'</span><p>Ga je koken, zet dan de kookstand aan. Je ziet per stap wat je nodig hebt, en met een tik op een tijd zet je een timer.</p></li>'
-  +'</ul></div><p class="hiPijl">En kinker Pesto kijkt mee.'+pijl+'</p>'+kinkerHome()+'</div>'
+  +'</ul></div></div>'
   +'<div class="hiWaarom"><span class="hiTape" aria-hidden="true"></span><h2>Waarom ik <em>kook</em></h2><p>Koken haalt me uit mijn hoofd. Met mijn handen in het deeg denk ik even nergens anders aan, en ik kan er eindeloos mee spelen.</p><p>Soms duurt het lang. Een babka kost een hele middag en de mokkataart nog meer. Aan het eind ben ik altijd blij, want dan heb ik iets gemaakt waar een ander van kan genieten.</p><p>Koken heeft me ook geholpen om contact te maken. Met een taart onder je arm loop je makkelijker een feestje binnen. Mensen uitnodigen voor echt lekker eten voelt altijd goed. Het is mijn manier om te laten zien dat ik van ze houd.</p><p>En uitleggen dat je veganist bent, gaat een stuk makkelijker als iemand net voor de tweede keer opschept.</p><p>Als je straks naar het buitenland verhuist, hoop ik dat je daar ook mensen over de vloer haalt. Ik zou zelf beginnen met een taart voor je nieuwe buren, en daarna je collega’s uitnodigen voor de bourguignon. Ik ben benieuwd wie er als eerste bij jou aan tafel zit.</p><p class="hiSign">Merijn</p></div></section>'
 }
 
@@ -4280,7 +4311,7 @@ const varNames=r=>((prefs.vars||{})[r.id]||[]).map(k=>VAR[r.id]?.[k]?.t).filter(
 function variants(r){
  const v=VAR[r.id];if(!v)return ''
  const sel=(prefs.vars||{})[r.id]||[]
- return '<section class="variants" id="variants"><div class="varHead"><h3>'+kinker('blij',46)+'Net even anders</h3>'+(sel.length?'<button class="textbtn" data-act="varreset">Terug naar het origineel</button>':'')+'</div><p class="varIntro">Kies wat je wilt. De ingrediënten, stappen en je boodschappenlijst passen zich aan.</p><div class="variantGrid">'+v.map((x,k)=>'<button class="variant" data-act="var" data-id="'+k+'" aria-pressed="'+sel.includes(k)+'"><span class="vcheck">'+icon('check',14)+'</span><strong>'+x.t+'</strong><p>'+x.d+'</p>'+(x.x&&v.filter(y=>y.x===x.x).length>1?'<small>kies er één</small>':'')+'</button>').join('')+'</div></section>'
+ return '<section class="variants" id="variants"><div class="varHead"><h3>Net even anders</h3>'+(sel.length?'<button class="textbtn" data-act="varreset">Terug naar het origineel</button>':'')+'</div><p class="varIntro">Kies wat je wilt. De ingrediënten, stappen en je boodschappenlijst passen zich aan.</p><div class="variantGrid">'+v.map((x,k)=>'<button class="variant" data-act="var" data-id="'+k+'" aria-pressed="'+sel.includes(k)+'"><span class="vcheck">'+icon('check',14)+'</span><strong>'+x.t+'</strong><p>'+x.d+'</p>'+(x.x&&v.filter(y=>y.x===x.x).length>1?'<small>kies er één</small>':'')+'</button>').join('')+'</div></section>'
 }
 function toggleVar(r,k){
  prefs.vars??={}
@@ -4966,142 +4997,296 @@ document.addEventListener('click',e=>{
 })
 window.addEventListener('hashchange',()=>setTimeout(tDraw))
 
-
-// ===== Pesto loopt af en toe over het scherm =====
-const pLoop={bezig:false,t:null,el:null,n:0}
-const pLoopLijnen=['Psst. Wat eten we vandaag?','Ik kom even kijken.','Kwinker!','Ik ruik iets lekkers.','Vergeet niet te proeven.','Ik heb honger. Jij ook?','Hoi!','Ik ga weer. Doei!','Wie heeft er zin in soep?','Even pauze.']
-const pZitMoods=['tea','juggle','hula','fly','boombox','umbrella','weights','fishing','selfie','disco','yawn','wave','lick','ufo','gum','egg']
-const kies=a=>a[Math.floor(Math.random()*a.length)]
-function pLoopPlan(eerst){clearTimeout(pLoop.t);pLoop.t=setTimeout(pLoopStart,eerst?6000+Math.random()*6000:16000+Math.random()*22000)}
-function pLoopMag(){
- return !document.hidden&&!modal.open&&$('#gate')?.hidden!==false&&!document.documentElement.classList.contains('pzOpen')&&view!=='koken'&&!pLoop.bezig&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+// ===== Er is maar één Pesto =====
+// Hij zit in zijn hoekje op een waterlelieblad, of hij is ergens anders op de pagina.
+// Nooit twee keer tegelijk in beeld. Als hij rondloopt, staat hij altijd ergens op:
+// de onderrand van het scherm, de menubalk, de bovenrand van een kaart of in de soeppan.
+const pLoop={bezig:false,t:null,el:null,n:0,stop:false,stopP:null,stopRes:null}
+const PAGINA_PESTO='.photoPesto svg.pesto,.cookKinker svg.pesto,.kSay svg.pesto,.emptyPesto svg.pesto,.doneKinker svg.pesto,#appKaart svg.pesto,#introFig svg.pesto,#modal[open] svg.pesto'
+function inBeeld(v){const r=v.getBoundingClientRect();return r.width>0&&r.bottom>12&&r.top<innerHeight-12&&r.right>0&&r.left<innerWidth}
+function pestoOpPagina(){
+ const m=document.querySelector('#modal[open] svg.pesto');if(m)return m
+ return [...document.querySelectorAll(PAGINA_PESTO)].find(inBeeld)||null
 }
-function pLoopMaak(mood,size){
+function kcBlad(){return '<svg class="kcBlad" viewBox="0 0 48 20" aria-hidden="true"><ellipse class="kcRing" cx="24" cy="11" rx="23" ry="8"/><path d="M24 10.5L44.7 12.9A22 7 0 1 0 40.9 15Z" fill="#5fa04a" stroke="#3d7d34" stroke-width="1.3" stroke-linejoin="round"/><path d="M24 10.5L6.5 9.4M24 10.5L12 15.8M24 10.5L30 3.9M24 10.5L39.5 5.6" stroke="#a6d686" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg>'}
+function eenPesto(direct){
+ const c=document.getElementById('kcorner');if(!c)return
+ document.body.classList.toggle('pestoPopup',!!document.querySelector('#modal[open] svg.pesto'))
+ const elders=!!pestoOpPagina()
+ if(elders&&pLoop.el&&!pLoop.stop)pLoopWeg()
+ const weg=elders||!!pLoop.el
+ if(c.classList.contains('weg')===weg)return
+ if(direct)c.classList.add('zonder')
+ c.classList.toggle('weg',weg)
+ if(direct){void c.offsetWidth;c.classList.remove('zonder')}
+}
+let eenRaf=0
+const eenPestoLater=()=>{if(!eenRaf)eenRaf=requestAnimationFrame(()=>{eenRaf=0;eenPesto()})}
+addEventListener('scroll',eenPestoLater,{passive:true})
+addEventListener('resize',eenPestoLater)
+new MutationObserver(eenPestoLater).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden']})
+
+const pLoopLijnen=['Psst. Wat eten we vandaag?','Ik kom even kijken.','Kwinker!','Ik ruik iets lekkers.','Vergeet niet te proeven.','Ik heb honger. Jij ook?','Hoi!','Wie heeft er zin in soep?','Even pauze.']
+const pZitMoods=['tea','juggle','hula','fly','boombox','umbrella','weights','fishing','selfie','disco','yawn','wave','lick','ufo','gum','egg','balloon','copter']
+const kies=a=>a[Math.floor(Math.random()*a.length)]
+const wacht=ms=>new Promise(r=>setTimeout(r,ms))
+const klein=()=>innerWidth<620
+function pLoopPlan(eerst){clearTimeout(pLoop.t);pLoop.t=setTimeout(()=>pLoopStart(),eerst?8000+Math.random()*6000:20000+Math.random()*22000)}
+function pLoopMag(){
+ return !document.hidden&&!modal.open&&$('#gate')?.hidden!==false&&!document.documentElement.classList.contains('pzOpen')&&view!=='koken'&&!pLoop.bezig&&!$('#kcorner')?.classList.contains('open')&&!pestoOpPagina()&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+// Wacht op een animatie of een pauze, maar stop meteen als Pesto weg moet
+function stap(p){return Promise.race(pLoop.stopP?[p,pLoop.stopP]:[p]).then(()=>{if(pLoop.stop)throw 'stop'})}
+function pLoopWeg(snel){
+ const el=pLoop.el
+ pLoop.stop=true;pLoop.stopRes?.()
+ if(!el)return
+ pLoop.el=null
+ if(snel||!el.isConnected){el.remove();return}
+ el.style.pointerEvents='none'
+ el.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).finished.then(()=>el.remove(),()=>el.remove())
+}
+function pLoopMaak(mood,size,o={}){
  pLoop.el?.remove()
- const el=document.createElement('button');el.type='button';el.className='pLoop';el.setAttribute('aria-label','Pesto loopt langs')
+ const el=document.createElement('button');el.type='button';el.className='pLoop'+(o.cls?' '+o.cls:'');el.setAttribute('aria-label','Pesto')
  el.innerHTML='<span class="pLoopFig">'+kinker(mood,size)+'</span><span class="pLoopZeg" hidden></span>'
  el.addEventListener('click',()=>pLoopPor(el))
- document.body.append(el);pLoop.el=el
+ ;(o.ouder||document.body).append(el);pLoop.el=el
+ eenPesto(o.direct)
  return el
 }
 function pLoopZeg(el,tekst,ms=2400){
  const z=el.querySelector('.pLoopZeg');if(!z)return
- z.textContent=tekst;z.hidden=false;clearTimeout(z._t);z._t=setTimeout(()=>z.hidden=true,ms)
+ z.textContent=tekst;z.hidden=false;z.style.translate='';clearTimeout(z._t);z._t=setTimeout(()=>z.hidden=true,ms)
+ // het wolkje blijft binnen het scherm
+ const r=z.getBoundingClientRect(),dx=r.left<8?8-r.left:r.right>innerWidth-8?innerWidth-8-r.right:0
+ if(dx)z.style.translate=Math.round(dx)+'px 0'
 }
 function pLoopPor(el){
  pestoDo(el.querySelector('svg.pesto'),POKE[pLoop.n++%POKE.length],2600)
  pLoopZeg(el,sillies[(pokes++)%sillies.length],2600)
 }
-const pOnder=()=>(innerWidth<=620&&view!=='koken'?82:14)
-const wacht=ms=>new Promise(r=>setTimeout(r,ms))
-const klein=()=>innerWidth<620
+
+// ----- plaatsen: waar staan zijn voeten -----
+const grondF=()=>kStage().i===0?.24:.09
+const hoogte=s=>Math.round(s*1.03)
+// linksboven van een Pesto van maat s die met zijn voeten op (xm, gy) staat
+const op=(xm,gy,s,sc=1)=>({x:xm-s/2,y:gy-hoogte(s)+s*grondF()*sc,s:sc})
+const tf=p=>`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${(p.s??1).toFixed(3)}) rotate(${(p.r||0).toFixed(2)}deg)`
+// de vloer: de menubalk onderin (telefoon) of de onderrand van het scherm
+function vloerY(){
+ const h=document.querySelector('header')
+ if(h&&getComputedStyle(h).position==='fixed'){const r=h.getBoundingClientRect();if(r.top>innerHeight*.5)return r.top+1}
+ return innerHeight-3
+}
+// waar Pesto in zijn hoekje zit (midden, grond, breedte), of null
+function hoekje(){
+ const c=$('#kcorner');if(!c||c.hidden)return null
+ const b=c.querySelector('.kcBtn'),f=c.querySelector('.kcFig');if(!b||!f)return null
+ const r=b.getBoundingClientRect(),w=f.offsetWidth,h=f.offsetHeight
+ if(!r.width)return null
+ return {xm:r.left+r.width/2,gy:r.top+r.height/2+h/2-w*grondF(),w}
+}
+// een reeks punten afspelen; elk punt kan met een sprongetje (boog) bereikt worden
+function tocht(el,punten){
+ const tot=punten.slice(1).reduce((a,p)=>a+p.ms,0);let t=0
+ const kf=[{transform:tf(punten[0]),offset:0}]
+ for(let i=1;i<punten.length;i++){
+  const a=punten[i-1],b=punten[i]
+  if(b.boog){
+   kf[kf.length-1].easing='cubic-bezier(.25,.6,.5,1)'
+   kf.push({transform:tf({x:(a.x+b.x)/2,y:Math.min(a.y,b.y)-b.boog,s:((a.s??1)+(b.s??1))/2,r:b.draai||0}),offset:(t+b.ms/2)/tot,easing:'cubic-bezier(.5,0,.75,.4)'})
+  }
+  t+=b.ms;kf.push({transform:tf(b),offset:Math.min(1,t/tot)})
+ }
+ el.style.transform=kf[0].transform
+ return el.animate(kf,{duration:tot,fill:'forwards'})
+}
+// stukje vloer in sprongetjes of glijdend afleggen
+function vloerStuk(van,naar,size,soort){
+ const uit=[],d=naar.x-van.x
+ if(soort==='huppel'){
+  const n=Math.max(1,Math.round(Math.abs(d)/150)),zwem=kStage().i===0
+  for(let i=1;i<=n;i++)uit.push({...van,x:van.x+d*i/n,boog:zwem?16:46,draai:zwem?0:5*Math.sign(d),ms:520})
+ }else uit.push({...naar,ms:Math.abs(d)/(soort==='skate'?Math.max(260,innerWidth/3.2):95)*1000})
+ return uit
+}
+
+// ----- de rondjes -----
 async function pLoopStart(soort){
  if(!pLoopMag()){pLoopPlan();return}
- pLoop.bezig=true
- try{
-  const kaarten=[...document.querySelectorAll('.card .food,.lesson,.shopgroup,.kHome,.hiWaarom,.tool,.menublock .food')].filter(k=>{const r=k.getBoundingClientRect();return r.top>90&&r.top<innerHeight-160&&r.width>140})
-  const acties=[[pHuppel,3],[pWaggel,2],[pGluur,3],[pBallon,2],[pCopter,2],[pSkate,2]]
-  if(kaarten.length)acties.push([()=>pZit(kies(kaarten)),5])
-  let r=Math.random()*acties.reduce((a,[,w])=>a+w,0),keuze=acties[0][0]
-  for(const [f,w] of acties){if((r-=w)<0){keuze=f;break}}
-  await (typeof soort==='function'?soort:keuze)()
- }catch(e){}
- pLoop.el?.remove();pLoop.el=null;pLoop.bezig=false
- pLoopPlan()
+ pLoop.bezig=true;pLoop.stop=false;pLoop.stopP=new Promise(r=>pLoop.stopRes=r)
+ try{await kiesTocht(soort)}catch(e){}
+ pLoopWeg(true);pLoop.bezig=false;pLoop.stop=false
+ eenPesto();pLoopPlan()
 }
-// Over de onderkant van het scherm huppelen
-async function pHuppel(){
- const size=klein()?78:96,links=Math.random()<.5,el=pLoopMaak(links?'mv-r':'mv-l',size)
- const w=innerWidth,y=innerHeight-pOnder()-size*1.03
- const stap=links?150:-150,start=links?-size-20:w+20,eind=links?w+20:-size-20
- const n=Math.ceil(Math.abs(eind-start)/Math.abs(stap)),kf=[]
- const kant=links?1:-1,zwem=kStage().i===0
- for(let i=0;i<=n;i++){
-  const x=start+stap*i
-  kf.push({transform:`translate(${x}px,${y}px)`,offset:i/n})
-  if(i<n)kf.push({transform:`translate(${x+stap/2}px,${y-(zwem?18:48)}px) rotate(${zwem?0:6*kant}deg)`,offset:(i+.5)/n})
+async function kiesTocht(soort){
+ if(typeof soort==='function')return soort()
+ const size=klein()?72:90,plek=plekken(size),lang=plek.filter(p=>p.b-p.a>=size*2.4),pan=panInBeeld()
+ const acties=[[()=>pVloer('huppel'),3],[()=>pVloer('waggel'),2],[()=>pVloer('skate'),2],[pOpduik,2],[pGluur,2]]
+ if(plek.length)acties.push([()=>pZit(kies(plek),size),5])
+ if(lang.length)acties.push([()=>pRichel(kies(lang),size),3])
+ if(pan)acties.push([()=>pPan(pan),5])
+ let r=Math.random()*acties.reduce((a,[,w])=>a+w,0)
+ for(const [f,w] of acties){if((r-=w)<0)return f()}
+ return acties[0][0]()
+}
+// Over de vloer: uit zijn hoekje springen en wegwandelen, of terugkomen en in zijn hoekje springen
+async function pVloer(soort,keuze){
+ const size=klein()?74:92,vy=vloerY(),w=innerWidth,h=hoekje()
+ const metHoek=!!h&&(keuze?keuze!=='rand':Math.random()<.8),terug=metHoek&&(keuze?keuze==='terug':Math.random()<.5)
+ const rechtsaf=metHoek?terug:Math.random()<.5
+ const mood=soort==='huppel'?(rechtsaf?'mv-r':'mv-l'):soort==='waggel'?(rechtsaf?'wd-r':'wd-l'):'skate'
+ const el=pLoopMaak(mood,size,{direct:metHoek&&!terug})
+ if(soort==='skate')el.classList.toggle('omdraai',!rechtsaf);else el.classList.add('loopt')
+ const rand=x=>op(x,vy,size)
+ let punten
+ if(!metHoek){const a=rand(rechtsaf?-size*.7:w+size*.7),b=rand(rechtsaf?w+size*.7:-size*.7);punten=[a,...vloerStuk(a,b,size,soort)]}
+ else{
+  const hk=op(h.xm,h.gy,size,h.w/size),bij=rand(h.xm-size*.95),ver=rand(-size*.7)
+  punten=terug?[ver,...vloerStuk(ver,bij,size,soort),{...hk,boog:size*.55,ms:560}]
+              :[hk,{...bij,boog:size*.45,ms:520},...vloerStuk(bij,ver,size,soort)]
  }
- el.classList.add('loopt')
- el.style.transform=kf[0].transform
- const halverwege=wacht(n*260)
- const anim=el.animate(kf,{duration:n*520,easing:'linear',fill:'forwards'})
- await halverwege
- if(Math.random()<.5)pLoopZeg(el,kies(pLoopLijnen),1800)
- await anim.finished
+ const anim=tocht(el,punten)
+ if(Math.random()<.5)stap(wacht(anim.effect.getTiming().duration*.4)).then(()=>pLoopZeg(el,kies(soort==='waggel'?['Ik maak even een wandelingetje.','Niet op mij letten.','Rustig aan, rustig aan.']:pLoopLijnen),1800)).catch(()=>{})
+ await stap(anim.finished)
+ if(terug){pLoop.el=null;el.remove();eenPesto(true);pestoDo($('#kcorner .kcFig svg.pesto'),'wave',1400)}
 }
-// Rustig langs waggelen
-async function pWaggel(){
- const size=klein()?74:90,links=Math.random()<.5,el=pLoopMaak(links?'wd-r':'wd-l',size)
- const w=innerWidth,y=innerHeight-pOnder()-size*1.03,start=links?-size-20:w+20,eind=links?w+20:-size-20
- el.classList.add('loopt')
- el.style.transform=`translate(${start}px,${y}px)`
- const duur=Math.abs(eind-start)/70*1000
- const anim=el.animate([{transform:`translate(${start}px,${y}px)`},{transform:`translate(${eind}px,${y}px)`}],{duration:duur,easing:'linear',fill:'forwards'})
- await wacht(duur*.45);pLoopZeg(el,kies(['Ik maak even een wandelingetje.','Niet op mij letten.','Rustig aan, rustig aan.']),2200)
- await anim.finished
+// Vanachter de onderrand even omhoog komen
+async function pOpduik(){
+ const size=klein()?84:106,vy=vloerY(),w=innerWidth,h=hoekje()
+ let xm=w*(.12+Math.random()*.6);if(h&&Math.abs(xm-h.xm)<size*1.3)xm=h.xm-size*1.7
+ const el=pLoopMaak(kies(['wave','inspect','gum','idea','lick']),size,{cls:'duik'})
+ const onder=op(xm,vy+hoogte(size)+6,size),boven=op(xm,vy+size*.2,size)
+ await stap(tocht(el,[onder,{...boven,ms:520}]).finished)
+ pLoopZeg(el,kies(['Kiekeboe!','Hoi!','Ik zat hier al de hele tijd.','Wat eten we?']),2400)
+ await stap(wacht(2700))
+ await stap(tocht(el,[boven,{...onder,ms:380}]).finished)
 }
-// Met een ballon schuin omhoog zweven
-async function pBallon(){
- const size=klein()?84:104,el=pLoopMaak('balloon',size),w=innerWidth,h=innerHeight
- const x0=w*(.1+Math.random()*.3),x1=x0+w*(.25+Math.random()*.3)
- el.style.transform=`translate(${x0}px,${h+40}px)`
- const anim=el.animate([{transform:`translate(${x0}px,${h+40}px)`},{transform:`translate(${(x0+x1)/2-40}px,${h*.45}px) rotate(-4deg)`,offset:.5},{transform:`translate(${x1}px,${-size*2.2}px) rotate(4deg)`}],{duration:9000,easing:'ease-in-out',fill:'forwards'})
- await wacht(3200);pLoopZeg(el,kies(['Wieee!','Ik zie je huis!','Hoe kom ik weer beneden?']),2200)
- await anim.finished
-}
-// Met de gardecopter over het scherm vliegen
-async function pCopter(){
- const size=klein()?80:100,links=Math.random()<.5,el=pLoopMaak('copter',size),w=innerWidth
- const y=innerHeight*(.18+Math.random()*.2),start=links?-size*1.5:w+20,eind=links?w+20:-size*1.5
- const kf=[0,.25,.5,.75,1].map((o,i)=>({transform:`translate(${start+(eind-start)*o}px,${y+(i%2?-26:14)}px) rotate(${links?4:-4}deg)`,offset:o}))
- el.style.transform=kf[0].transform
- const anim=el.animate(kf,{duration:7000,easing:'ease-in-out',fill:'forwards'})
- await wacht(2600);pLoopZeg(el,kies(['Bzzzzz!','Luchtpost voor Jonas!','Kijk, geen handen!']),2000)
- await anim.finished
-}
-// Op een deegroller over de onderkant surfen
-async function pSkate(){
- const size=klein()?80:98,links=Math.random()<.5,el=pLoopMaak('skate',size),w=innerWidth
- const y=innerHeight-pOnder()-size*1.03,start=links?-size*1.5:w+20,eind=links?w+20:-size*1.5
- el.classList.toggle('omdraai',!links)
- el.style.transform=`translate(${start}px,${y}px)`
- await el.animate([{transform:`translate(${start}px,${y}px)`},{transform:`translate(${start+(eind-start)*.5}px,${y-10}px)`,offset:.5},{transform:`translate(${eind}px,${y}px)`}],{duration:3400,easing:'cubic-bezier(.4,.1,.6,.9)',fill:'forwards'}).finished
-}
-// Vanaf de zijkant even naar binnen gluren
+// Vanaf de zijkant om de rand van het scherm gluren
 async function pGluur(mood,tekst){
  const size=klein()?90:120,el=pLoopMaak(typeof mood==='string'?mood:kies(['wave','wave','inspect','gum','idea']),size)
- const rechts=Math.random()<.6,w=innerWidth,y=Math.round(innerHeight*(.28+Math.random()*.32))
+ const rechts=Math.random()<.6,w=innerWidth,y=Math.round(innerHeight*(.26+Math.random()*.3))
  const uit=rechts?w+10:-size-10,in_=rechts?w-size*.62:-size*.38,draai=rechts?-14:14
  el.classList.add(rechts?'rechts':'links')
- el.style.transform=`translate(${uit}px,${y}px) rotate(${draai}deg)`
- await el.animate([{transform:`translate(${uit}px,${y}px) rotate(${draai}deg)`},{transform:`translate(${in_}px,${y}px) rotate(${draai}deg)`}],{duration:650,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'}).finished
+ const a={x:uit,y,r:draai},b={x:in_,y,r:draai}
+ await stap(tocht(el,[a,{...b,ms:650}]).finished)
  pLoopZeg(el,tekst||kies(pLoopLijnen),2600)
- await wacht(2900)
- await el.animate([{transform:`translate(${in_}px,${y}px) rotate(${draai}deg)`},{transform:`translate(${uit}px,${y}px) rotate(${draai}deg)`}],{duration:450,easing:'ease-in',fill:'forwards'}).finished
+ await stap(wacht(2900))
+ await stap(tocht(el,[b,{...a,ms:450}]).finished)
 }
-// Op een kaart springen en daar iets doen
-async function pZit(kaart){
- const mood=kies(pZitMoods),size=klein()?74:92,el=pLoopMaak('blij',size)
- el.classList.add('zit')
- const r=kaart.getBoundingClientRect(),x=r.left+scrollX+20+Math.random()*Math.max(0,r.width-size-40),y=r.top+scrollY-size*.86
- el.style.position='absolute'
- el.style.transform=`translate(${x}px,${y-260}px)`
- await el.animate([{transform:`translate(${x}px,${y-260}px)`,opacity:0},{transform:`translate(${x}px,${y-260}px)`,opacity:1,offset:.15},{transform:`translate(${x}px,${y+8}px) scale(1.08,.9)`,offset:.75},{transform:`translate(${x}px,${y}px)`}],{duration:900,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'}).finished
- pestoDo(el.querySelector('svg.pesto'),mood,4600)
- if(Math.random()<.6)pLoopZeg(el,kies(pLoopLijnen),2400)
- await wacht(4700)
- if(mood==='ufo'){await el.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x}px,${y-200}px) scale(.4)`,opacity:0}],{duration:800,easing:'ease-in',fill:'forwards'}).finished;return}
- await el.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+40}px,${y-120}px) rotate(12deg)`,opacity:1,offset:.6},{transform:`translate(${x+80}px,${y-60}px) rotate(20deg)`,opacity:0}],{duration:700,easing:'ease-out',fill:'forwards'}).finished
+
+// ----- kaarten: vrije plekken op de bovenrand zoeken -----
+const PLEK_KAART='.card .food,.lesson,.tool,.shopgroup,.menublock .food,.hiWaarom,.variant,.tip,.search'
+const PLEK_BLOK='p,h1,h2,h3,h4,h5,h6,li,a,button,input,select,textarea,label,img,svg,picture,figure,strong,em,b,i,small,span,nav,header,footer,table,dialog,.bubble,.pLoop,#kcorner,#toast,#appKaart,.card,.menublock,'+PLEK_KAART
+function leeg(x,y,vy){
+ if(x<6||x>innerWidth-6||y<6||y>vy-6)return false
+ const el=document.elementFromPoint(x,y)
+ return !!el&&!el.closest(PLEK_BLOK)
 }
+// bovenrand van een kaart: y op plek x, ook als de kaart een beetje scheef staat
+function randLijn(k){
+ const r=k.getBoundingClientRect(),m=getComputedStyle(k).transform
+ let hk=0;if(m&&m!=='none'){const d=new DOMMatrix(m);hk=Math.atan2(d.b,d.a)}
+ const h=k.offsetHeight,cx=r.left+r.width/2,cy=r.top+r.height/2,mx=cx+Math.sin(hk)*h/2,my=cy-Math.cos(hk)*h/2
+ return {y:x=>my+Math.tan(hk)*(x-mx),graden:hk*180/Math.PI}
+}
+function plekken(size){
+ const vy=vloerY(),uit=[],breed=size*.56,hoog=size*.78
+ for(const k of document.querySelectorAll(PLEK_KAART)){
+  if(k.closest('.pLoop,dialog')||k.getAnimations().length)continue
+  const r=k.getBoundingClientRect()
+  if(r.width<size*1.2||r.top<hoog+24||r.top>vy-100||r.left<4||r.right>innerWidth-4)continue
+  const L=randLijn(k),runs=[];let run=null
+  for(let x=r.left+18;x<=r.right-18;x+=14){
+   const y=L.y(x),ok=[.12,.4,.7,1].every(f=>leeg(x,y-4-hoog*f,vy))
+   if(ok){if(run)run[1]=x;else run=[x,x]}else if(run){runs.push(run);run=null}
+  }
+  if(run)runs.push(run)
+  for(const [a,b] of runs)if(b-a>=breed)uit.push({k,a,b})
+ }
+ return uit
+}
+// Pesto klimt vanachter de rand omhoog; alles onder de rand blijft verborgen
+function klimmer(mood,size,plek,xm){
+ const L=randLijn(plek.k),gy=L.y(xm)
+ const el=pLoopMaak(mood,size,{cls:'zit'})
+ const fig=el.querySelector('.pLoopFig'),sv=fig.querySelector('svg')
+ fig.style.clipPath=`inset(-400px -220px ${(size*grondF()).toFixed(1)}px -220px)`
+ const p={...op(xm+scrollX,gy+scrollY,size),r:L.graden}
+ el.style.transform=tf(p)
+ return {el,sv,p,L,gyPagina:gy+scrollY}
+}
+const omhoog=sv=>sv.animate([{transform:'translateY(105%)'},{transform:'translateY(-7%)',offset:.7},{transform:'translateY(0)'}],{duration:620,easing:'cubic-bezier(.3,.8,.4,1)',fill:'forwards'}).finished
+const omlaag=sv=>sv.animate([{transform:'translateY(0)'},{transform:'translateY(-8%)',offset:.25},{transform:'translateY(105%)'}],{duration:460,easing:'ease-in',fill:'forwards'}).finished
+// verschuift de kaart (filter, nieuwe lijst)? Dan gaat Pesto weg
+function bewaak(k,xm,gyPagina){
+ return setInterval(()=>{if(!k.isConnected||Math.abs(randLijn(k).y(xm)+scrollY-gyPagina)>6)pLoopWeg()},300)
+}
+// Op een kaart klimmen en daar iets doen
+async function pZit(plek,size){
+ const mood=kies(pZitMoods),xm=plek.a+size*.28+Math.random()*Math.max(0,plek.b-plek.a-size*.56)
+ const {el,sv,gyPagina}=klimmer('blij',size,plek,xm),wacht2=bewaak(plek.k,xm,gyPagina)
+ try{
+  await stap(omhoog(sv))
+  pestoDo(sv,mood,4600)
+  if(Math.random()<.6)pLoopZeg(el,kies(pLoopLijnen),2400)
+  await stap(wacht(4700))
+  if(mood==='ufo'){await stap(el.animate([{opacity:1,translate:'0 0',scale:'1'},{opacity:0,translate:'0 -160px',scale:'.4'}],{duration:800,easing:'ease-in',fill:'forwards'}).finished);return}
+  await stap(omlaag(sv))
+ }finally{clearInterval(wacht2)}
+}
+// Over de bovenrand van een kaart wandelen
+async function pRichel(plek,size){
+ const rechtsaf=Math.random()<.5,a=plek.a+size*.3,b=plek.b-size*.3
+ const x0=rechtsaf?a:b,x1=rechtsaf?b:a
+ const {el,sv,p,L,gyPagina}=klimmer(rechtsaf?'wd-r':'wd-l',size,plek,x0),wacht2=bewaak(plek.k,x0,gyPagina)
+ try{
+  await stap(omhoog(sv))
+  const q={...op(x1+scrollX,L.y(x1)+scrollY,size),r:L.graden}
+  const ms=Math.abs(x1-x0)/58*1000
+  el.classList.add('loopt')
+  const anim=tocht(el,[p,{...q,ms}])
+  // de bewaker kijkt vanaf nu naar het eindpunt van de wandeling
+  clearInterval(wacht2)
+  await stap(wacht(ms*.4));if(Math.random()<.6)pLoopZeg(el,kies(['Ik loop even over de rand.','Niet duwen!','Mooi uitzicht hier.']),2000)
+  await stap(anim.finished)
+  el.classList.remove('loopt')
+  await stap(wacht(300))
+  await stap(omlaag(sv))
+ }finally{clearInterval(wacht2)}
+}
+
+// ----- de soeppan bovenaan: even een badje -----
+function panInBeeld(){
+ const p=$('.potWrap');if(!p)return null
+ const r=p.getBoundingClientRect()
+ return r.width>140&&r.top>-r.height*.15&&r.bottom<vloerY()-10&&r.top<innerHeight*.7?p:null
+}
+async function pPan(pan){
+ const img=pan.querySelector('.pot'),W=pan.offsetWidth,H=img.offsetHeight
+ const size=Math.round(W*.25),xm=W*.455,soep=H*.455,diep=size*(kStage().i===0?.1:.26)
+ const el=pLoopMaak(kies(['blij','wave','lick','yawn']),size,{ouder:pan,cls:'inPan'})
+ const fig=el.querySelector('.pLoopFig'),sv=fig.querySelector('svg')
+ fig.style.clipPath=`inset(-400px -220px ${(diep+size*grondF()).toFixed(1)}px -220px)`
+ el.style.transform=tf(op(xm,soep+diep,size))
+ await stap(sv.animate([{transform:'translateY(70%)'},{transform:'translateY(-6%)',offset:.75},{transform:'translateY(0)'}],{duration:900,easing:'cubic-bezier(.3,.8,.4,1)',fill:'forwards'}).finished)
+ pLoopZeg(el,kies(['Even een badje.','Lekker warm hier.','Niet roeren, ik zit erin.','Deze soep is perfect.']),2600)
+ await stap(wacht(3200))
+ if(Math.random()<.5){pestoDo(sv,'wave',1600);await stap(wacht(1500))}
+ await stap(sv.animate([{transform:'translateY(0)'},{transform:'translateY(75%)'}],{duration:700,easing:'ease-in',fill:'forwards'}).finished)
+}
+
 // Spookje bij de donkere modus
 function pSpook(poging=0){
  if(!magBewegen()||view==='koken'||document.documentElement.dataset.thema!=='donker')return
- if(pLoop.bezig){if(poging<6)setTimeout(()=>pSpook(poging+1),1200);return}
- pLoop.bezig=true
- pGluur('ghost','Boe!').catch(()=>{}).finally(()=>{pLoop.el?.remove();pLoop.el=null;pLoop.bezig=false;pLoopPlan()})
+ if(pLoop.bezig){if(!poging)pLoopWeg();if(poging<8)setTimeout(()=>pSpook(poging+1),400);return}
+ if(pestoOpPagina())return
+ pLoop.bezig=true;pLoop.stop=false;pLoop.stopP=new Promise(r=>pLoop.stopRes=r)
+ pGluur('ghost','Boe!').catch(()=>{}).finally(()=>{pLoopWeg(true);pLoop.bezig=false;pLoop.stop=false;eenPesto();pLoopPlan()})
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pLoopPlan(true)})
-window.addEventListener('hashchange',()=>{pLoop.el?.remove();pLoop.el=null})
+window.addEventListener('hashchange',()=>pLoopWeg(true))
 pLoopPlan(true)
 
 
@@ -5145,7 +5330,7 @@ function receptEntree(r){
 }
 
 // Pagina's en kaarten komen speels binnen
-const pestoInBeeld=()=>[...document.querySelectorAll('.photoPesto svg.pesto,.cookKinker svg.pesto,.kinkerHome svg.pesto,#kcorner .kcBtn svg.pesto')].find(v=>{const r=v.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight})
+const pestoInBeeld=()=>pestoHier()
 let zoekT=0
 function zoekPesto(){if(Date.now()-zoekT>4000){zoekT=Date.now();pestoDo(pestoInBeeld(),'inspect',2600)}}
 const magBewegen=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -5155,7 +5340,7 @@ let animTot=0
 function onthul(){
  if(!zichtObs)return
  const nu=Date.now()<animTot
- const els=[...app.querySelectorAll('.card,.lesson,.tool,.shopgroup,.menublock,.variant,.how li,.hiLijst li,.hiWaarom,.kHome,.homeIntro .hiPijl,.extrarow')].filter(el=>!el.classList.contains('onthul'))
+ const els=[...app.querySelectorAll('.card,.lesson,.tool,.shopgroup,.menublock,.variant,.how li,.hiLijst li,.hiWaarom,.extrarow')].filter(el=>!el.classList.contains('onthul'))
  const rij=new Map()
  els.forEach(el=>{
   const b=el.getBoundingClientRect()
