@@ -1392,6 +1392,55 @@ nav .themaKnop .alsLicht,nav .themaKnop .alsDonker{display:none!important}
 .cooking .themaKnop .alsLicht,.cooking .themaKnop .alsDonker{display:none!important}
 @media(max-width:790px){nav .themaKnop{display:none}}
 html.themaWissel *,html.themaWissel *:before,html.themaWissel *:after{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease!important}
+
+/* ===== Hoeveelheden in de stap ===== */
+.cookcard .hv{display:inline-block;font-size:.66em;font-weight:800;line-height:1.25;letter-spacing:0;color:var(--green);background:#d9eec9;border:2px solid var(--lijn);border-radius:999px;padding:.08em .5em .1em;margin:0 .08em;vertical-align:.18em;white-space:nowrap;transform:rotate(-1.5deg)}
+.cookcard .hvRest{display:block;margin-top:.7rem;font-size:.62em;line-height:1.45;font-weight:700;color:var(--muted);letter-spacing:0}
+
+/* ===== Kookwekker ===== */
+.wekker .wkHint{margin:.6rem 0 .2rem;color:var(--muted)}
+.wkDial{width:min(270px,72vw);margin:.4rem auto .9rem;touch-action:none;cursor:grab;border-radius:50%;outline:none;user-select:none;-webkit-user-select:none}
+.wkDial:active{cursor:grabbing}
+.wkDial:focus-visible{box-shadow:0 0 0 4px #ffc45599}
+.wkDial svg{display:block;width:100%;height:auto;overflow:visible}
+.wkRand{fill:#ff8a6e;stroke:var(--lijn);stroke-width:5}
+.wkTaart{fill:#ffe39a;stroke:none}
+.tk{stroke:#7a2a17;stroke-width:2;stroke-linecap:round;opacity:.55}
+.tk5{stroke:var(--lijn);stroke-width:3.5;stroke-linecap:round}
+.wkNr{font:800 15px Nunito,sans-serif;fill:#5b1e10;text-anchor:middle}
+.wkStok{stroke:var(--lijn);stroke-width:6;stroke-linecap:round}
+.wkKnop{fill:#79c254;stroke:var(--lijn);stroke-width:4}
+.wkMidden{fill:#fffef8;stroke:var(--lijn);stroke-width:4}
+.wkGetal{font:800 38px Fraunces,Georgia,serif;fill:var(--green);text-anchor:middle;letter-spacing:-1px}
+.wkMin{font:800 13px Nunito,sans-serif;fill:var(--muted);text-anchor:middle}
+.wkRij{display:flex;align-items:center;justify-content:center;gap:.8rem}
+.wkPm{width:52px;padding:0!important;justify-content:center}
+.wkStart{min-width:150px;justify-content:center;gap:.5rem}
+
+/* ===== Scherm aan houden ===== */
+.wakkerKnop{display:inline-flex;align-items:center;gap:.45rem;margin-top:.7rem;padding:.35rem .8rem .35rem .6rem;border-radius:999px;border:2px solid var(--lijn);font-weight:800;font-size:.86rem;color:var(--green);background:transparent;box-shadow:0 2px 0 var(--lijn)}
+.wakkerKnop .straal{opacity:0}
+.wakkerKnop[aria-pressed=true]{background:#ffe39a}
+.wakkerKnop[aria-pressed=true] .straal{opacity:1}
+.wakkerKnop[aria-pressed=true] .wkUit,.wakkerKnop[aria-pressed=false] .wkAan{display:none}
+.wakkerKnop.kort{margin:0;padding:0;border:0;box-shadow:none;background:none;font-size:inherit;gap:.45rem}
+.wakkerKnop.kort[aria-pressed=true]{background:none;color:var(--green)}
+.wakkerKnop.kort[aria-pressed=true] svg{background:#ffe39a;border-radius:8px;box-shadow:0 0 0 3px #ffe39a}
+.wakkerKnop.kort span{display:none}
+
+/* ===== Telefoon: menu onderin ===== */
+@media(max-width:620px){
+ header{position:fixed;left:0;right:0;bottom:0;z-index:8;border-bottom:0;border-top:2.5px solid #082419;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -8px 22px rgba(8,36,25,.2)}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ body[data-view=koken]{padding-bottom:0}
+ .hero{padding-top:env(safe-area-inset-top)}
+ nav a:not(.letterlink)[aria-current]{transform:rotate(-2deg) translateY(-3px)}
+ body:not([data-view=koken]) #kcorner,body:not([data-view=koken]) #tdFloat{bottom:calc(80px + env(safe-area-inset-bottom))}
+ body:not([data-view=koken]) #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+ body:not([data-view=koken]):has(#tdFloat .tChip) #toast{bottom:calc(152px + env(safe-area-inset-bottom))}
+ .cooking .rhead .lang{display:none}
+ .cooking .rtools{gap:.7rem}
+}
 /* Inlogscherm: Pesto bewaakt de keukendeur, schermvullend */
 .gate{position:fixed;inset:0;z-index:40;background:var(--green) var(--krabbelsLicht);background-size:440px 440px;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;justify-items:center;padding:40px 5vw 74px;gap:2vw;color:var(--cream)}
 .gate:after{content:'';position:fixed;left:0;right:0;bottom:0;height:28px;background:repeating-conic-gradient(#2c604d 0 25%,var(--green) 0 50%) 50% 0/28px 28px;pointer-events:none}
@@ -1864,6 +1913,25 @@ html[data-thema=donker] .hiWaarom:before{background-image:radial-gradient(circle
 html[data-thema=donker] nav .themaKnop{border-color:#fff6e255;color:var(--cream)}
 html[data-thema=donker] nav .themaKnop:hover{background-color:#ffffff14;color:var(--yellow)}
 html[data-thema=donker] .footThema{color:var(--cream)}
+html[data-thema=donker] .cookcard .hv{color:#c8eee0;background-color:#283321;border-color:#a9d1c1}
+html[data-thema=donker] .cookcard .hvRest{color:#c4cdc8}
+html[data-thema=donker] .wekker .wkHint{color:#c4cdc8}
+html[data-thema=donker] .wkDial:focus-visible{box-shadow:0 0 0 4px #ffc45599}
+html[data-thema=donker] .wkRand{fill:#ff8a6e;stroke:#a9d1c1}
+html[data-thema=donker] .wkTaart{fill:#44391c}
+html[data-thema=donker] .tk{stroke:#d1b0a9}
+html[data-thema=donker] .tk5{stroke:#a9d1c1}
+html[data-thema=donker] .wkNr{fill:#5b1e10}
+html[data-thema=donker] .wkStok{stroke:#a9d1c1}
+html[data-thema=donker] .wkKnop{fill:#456237;stroke:#a9d1c1}
+html[data-thema=donker] .wkMidden{fill:#19201c;stroke:#a9d1c1}
+html[data-thema=donker] .wkGetal{fill:var(--green)}
+html[data-thema=donker] .wkMin{fill:#323835}
+html[data-thema=donker] .wakkerKnop{border-color:#a9d1c1;color:#c8eee0;box-shadow:0 2px 0 #a9d1c1}
+html[data-thema=donker] .wakkerKnop[aria-pressed=true]{background-color:#44391c}
+html[data-thema=donker] .wakkerKnop.kort[aria-pressed=true]{color:#c8eee0}
+html[data-thema=donker] .wakkerKnop.kort[aria-pressed=true] svg{background-color:#44391c;box-shadow:0 0 0 3px #594c2b}
+@media(max-width:620px){html[data-thema=donker] header{border-top-color:#a9d1c1;box-shadow:0 -8px 22px rgba(2,9,6,0.6)}}
 html[data-thema=donker] .gate{background-color:var(--green);color:var(--cream)}
 html[data-thema=donker] .gate:after{background-image:repeating-conic-gradient(#2c604d 0 25%,var(--green) 0 50%)}
 html[data-thema=donker] .gateMat{background-color:#c98b4e;border-color:#a9d1c1;color:#6b3f17;box-shadow:0 6px 0 #a9d1c1}
@@ -1961,6 +2029,16 @@ html[data-thema=donker] .stapIng li b{color:#cdeeb8}
 html[data-thema=donker] dialog::backdrop{background:#000a}
 html[data-thema=donker] .kcBtn,html[data-thema=donker] .kcPanel{background:#1a3125}
 html[data-thema=donker] .tip{background:#3a3218;color:#ffe2a0}
+html[data-thema=donker] .wkTaart{fill:#ffd56a}
+html[data-thema=donker] .wkMidden{fill:#1a3125;stroke:#bcd5ad}
+html[data-thema=donker] .wkGetal{fill:#f1f6ea}
+html[data-thema=donker] .wkMin{fill:#a7b9a8}
+html[data-thema=donker] .wkStok,html[data-thema=donker] .tk5{stroke:#0d2219}
+html[data-thema=donker] .wkKnop{stroke:#0d2219}
+html[data-thema=donker] .wakkerKnop[aria-pressed=true]{background:#ffd56a;color:#164835}
+html[data-thema=donker] .wakkerKnop.kort[aria-pressed=true]{background:none;color:#e7eee0}
+html[data-thema=donker] .wakkerKnop.kort[aria-pressed=true] svg{background:#ffd56a;color:#164835;box-shadow:0 0 0 3px #ffd56a}
+html[data-thema=donker] .cookcard .hv{background:#24452f;color:#d9f0c8}
 
 }</style>
 </head>
@@ -3823,7 +3901,7 @@ function ingredientPanel(r){
 }
 function method(r){return r.steps.map((s,i)=>'<li'+(r._mark?.step.has(i)?' class="varied"':'')+'><b>'+(i+1)+'</b><span>'+linkify(stepLine(r,s),whyMap(r).step[i])+'</span></li>').join('')}
 function detail(r){
- app.innerHTML='<article class="wrap section detail"><div class="rhead">'+back()+'<div class="rtools"><button data-act="nood">'+icon('phone',20)+'Noodlijn</button><button data-act="print" aria-label="Recept afdrukken">'+icon('print',20)+'Afdrukken</button></div></div><div class="detailHero"><div><div class="tag">'+r.cat+'</div><h1>'+titleFor(r)+'</h1><p>'+r.sub+'</p><div class="meta"><span>'+icon('clock',19)+r.time+'</span>'+(r.temp?'<span>'+icon('oven',19)+r.temp+'</span>':'')+'</div><a class="btn" href="#koken/'+r.slug+'">'+icon('cook')+(prefs.steps[r.id]?'Verder koken':'Start kookstand')+'</a><small class="hint">Je scherm blijft aan zolang je kookt.</small>'+kPitch(r)+'</div><div class="pic">'+dishPhoto(r)+heart(r)+photoPesto(r)+'</div></div><div class="split"><aside id="ingredients">'+ingredientPanel(r)+'</aside><section class="how"><h2>Bereiding</h2>'+learnChips(r)+'<ol>'+method(r)+'</ol>'+variants(r)+'<div class="tip">'+r.note+'<span>— Merijn</span></div>'+(r.id===17?'<p class="source">De versie voor een grote groep is gebaseerd op het <a href="https://wateetjedanwel.nl/vegan-boeuf-bourguignon/" target="_blank" rel="noopener">recept van Suzanne</a> op Wat eet je dan wel?</p>':'')+relatedPhoto(r)+'<label class="notes"><b>'+icon('edit',20)+'Mijn notities</b><textarea id="notes" placeholder="Wat doe je de volgende keer anders?">'+esc(prefs.notes[r.id])+'</textarea><small id="saveinfo">Wordt bewaard in je account</small></label></section></div></article>'
+ app.innerHTML='<article class="wrap section detail"><div class="rhead">'+back()+'<div class="rtools"><button data-act="nood">'+icon('phone',20)+'Noodlijn</button><button data-act="print" aria-label="Recept afdrukken">'+icon('print',20)+'Afdrukken</button></div></div><div class="detailHero"><div><div class="tag">'+r.cat+'</div><h1>'+titleFor(r)+'</h1><p>'+r.sub+'</p><div class="meta"><span>'+icon('clock',19)+r.time+'</span>'+(r.temp?'<span>'+icon('oven',19)+r.temp+'</span>':'')+'</div><a class="btn" href="#koken/'+r.slug+'">'+icon('cook')+(prefs.steps[r.id]?'Verder koken':'Start kookstand')+'</a>'+wakkerKnop()+''+kPitch(r)+'</div><div class="pic">'+dishPhoto(r)+heart(r)+photoPesto(r)+'</div></div><div class="split"><aside id="ingredients">'+ingredientPanel(r)+'</aside><section class="how"><h2>Bereiding</h2>'+learnChips(r)+'<ol>'+method(r)+'</ol>'+variants(r)+'<div class="tip">'+r.note+'<span>— Merijn</span></div>'+(r.id===17?'<p class="source">De versie voor een grote groep is gebaseerd op het <a href="https://wateetjedanwel.nl/vegan-boeuf-bourguignon/" target="_blank" rel="noopener">recept van Suzanne</a> op Wat eet je dan wel?</p>':'')+relatedPhoto(r)+'<label class="notes"><b>'+icon('edit',20)+'Mijn notities</b><textarea id="notes" placeholder="Wat doe je de volgende keer anders?">'+esc(prefs.notes[r.id])+'</textarea><small id="saveinfo">Wordt bewaard in je account</small></label></section></div></article>'
  $('#notes').oninput=e=>{prefs.notes[r.id]=e.target.value;store();$('#saveinfo').textContent=stored?'Bewaard':'Alleen deze sessie'}
 }
 const modal=$('#modal')
@@ -3831,12 +3909,33 @@ function popup(html){
  modal.innerHTML='<div class="dlg"><button class="x" aria-label="Sluiten" data-act="close">'+icon('close')+'</button>'+html+'</div>'
  if(!modal.open)modal.showModal()
 }
-let lock=null
-async function wake(){
- if(view==='koken'&&document.visibilityState==='visible'&&!lock){
- try{lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>lock=null}catch{}
- }else if(view!=='koken'&&lock){lock.release();lock=null}
+let lock=null,wakVideo=null
+const wakkerAan=()=>{try{return localStorage.getItem('rvj-wakker')!=='0'}catch{return true}}
+const wakkerKnop=kort=>'<button type="button" class="wakkerKnop'+(kort?' kort':'')+'" data-act="wakker" aria-pressed="'+wakkerAan()+'" aria-label="Scherm aan houden" title="Scherm aan houden"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path class="straal" d="M2.5 8v4M21.5 8v4"/></svg><span class="wkAan">Scherm blijft aan</span><span class="wkUit">Scherm mag uit</span></button>'
+function wakVideoAan(){
+ if(!wakVideo){wakVideo=document.createElement('video');wakVideo.setAttribute('playsinline','');wakVideo.muted=true;wakVideo.loop=true;wakVideo.setAttribute('aria-hidden','true');wakVideo.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0';wakVideo.src='wake.mp4';document.body.append(wakVideo)}
+ wakVideo.play().catch(()=>{})
 }
+async function wake(){
+ const moet=wakkerAan()&&['koken','recept'].includes(view)&&document.visibilityState==='visible'
+ if(moet&&!lock){
+  if('wakeLock' in navigator){try{lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>{lock=null}}catch{}}
+  if(!lock)wakVideoAan()
+ }else if(!moet){
+  if(lock){lock.release();lock=null}
+  wakVideo?.pause()
+ }
+}
+function wakkerWissel(){
+ const aan=!wakkerAan()
+ try{localStorage.setItem('rvj-wakker',aan?'1':'0')}catch{}
+ $$('[data-act=wakker]').forEach(b=>b.setAttribute('aria-pressed',aan))
+ if(!aan&&lock){lock.release();lock=null}
+ if(!aan)wakVideo?.pause()
+ wake()
+ toast(aan?'Je scherm blijft aan bij recepten en in de kookstand.':'Je scherm mag weer uit.')
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-act=wakker]'))wakkerWissel()})
 document.addEventListener('visibilitychange',wake)
 function addShop(r){
  if(sameShop(r))return false
@@ -3970,17 +4069,17 @@ document.addEventListener('click',e=>{
 // ===== Kookstand: hoeveelheden per stap, ingrediëntenpaneel en timers =====
 paths.pause='M8 5v14M16 5v14'
 paths.play='M7 4.5v15l12-7.5z'
-const STAP={"4": [[0], [1, 2, 3, 4, 6], [8, 9], [5, 7, 10]], "5": [[0], [1, 2, 3, 4, 5], [6], [], [7, 8]], "6": [[0], [[6, "1 el olijfolie"], 7, 11], [10, [6, "1 el olijfolie"], [3, "3 salieblaadjes"]], [1, 2, [3, "5 salieblaadjes"]], [4, 8], [5, 9]], "7": [[0, 1, 2, 3], [4, [8, "een beetje olijfolie"]], [[8, "de rest van de olijfolie"]], [7, [5, "een scheut groentebouillon"]], [[5, "de rest van de groentebouillon"]], [6, 9]], "8": [[0, 4, 5, 6], [7], [10, 8, 9], [1, 2, 3], [], [11]], "9": [[0, 1], [], [2, 3], [4, 5], [6, 7], [8, 9]], "10": [[0, 1], [2, 3, 4], [5, 6, 7], [8], [], [9, 10, 11, 12]], "11": [[0], [1, 2], [3, 4, 6], [13, 12, 9, 10, 11, 14, 15], [7], [5]], "12": [[], [[0, "1 el olijfolie"], 2, 3], [4, 1, 5], [6], [7, 8, [0, "1 el olijfolie"], 9], [10], [11, 13]], "13": [[3, 5, 4], [0], [[1, "de helft van de 85 g plantaardige boter"]], [2, 8, [6, "200 ml kookwater"]], [7, [1, "de rest van de boter"], [6, "nog wat kookwater"]], [9, 11, 12, 13]], "14": [[1, 8, 9, 11], [0, [3, "een klontje van de 50 g plantaardige boter"]], [2], [[3, "de rest van de boter"], 4], [5, 6, 7], [10, 12]], "15": [[4, 3], [7, 2, 5, 6, 10], [9, 8, 11], [13, 14, 15, 16, 17], [0], [19, 20], [21]], "16": [[1], [2, 3, 4], [7, 6, 8, 9], [10, 11, 12], [13, 14, 15, 16, 17], [], []], "17": [[3, 4, 5, 1, 2, 6, [17, "olie"]], [9, 8, 21, [17, "olie"]], [10, 19, 11], [12, 13, 20], [14, 15], [16, [17, "zwarte peper en zout"], 22], []], "19": [[11, 12, 13, 14, 15, 16], [], [1], [2, 3], [5, 7, 8, 9, 6], [18]], "20": [[1, 2, 3], [0, 7, 8, 9], [4, 5, 6], [], [10], [15, 16, 12, 13], [14]], "21": [[1], [2, 3], [4, 5, 6, 7, 8, 9, 10, 11], [], [0, 12], [], []], "22": [[1, 2, 3, 4], [18], [13, 14, 6, 7, 8, 9, 10, 11], [12], [15, 16], [19], [], [20]], "23": [[], [1, 2, 3], [], [7, 5, 6, 9], [8, 10, 11], [[12, "100 g verse frambozen"]], [], [[12, "100 g verse frambozen"]]], "24": [[], [3, 6], [1, 5, 7, 8, 9, 2, 4], [], [], [14, 11, 12, 13], []], "25": [[1, 2, 3], [5, 6, 7, 4], [8], [10, 12, 11, 13, 14], [], [], [], [16, 17], []], "26": [[0, 1], [2], [3], [6], [4, 5], [7]], "27": [[], [1, 2, 3], [4, 5], [6, 7, 8, 9, 10, 11], [], [13, 14, 15, 16], [18]], "28": [[2, 1, 3], [4, 5, 6], [], [7, 8], [], [10], [11, 12], [13]], "29": [[], [3, 4, 5, 6, 7, 8, 9, 10], [1, 2], [11], [], [17, 18, 19, 13, 16, 14, 15], [], [22, 21, 23], [25, 26]], "30": [[], [5, 3], [0, 1, 2, 4, 6, [7, "¾ el vanille-extract"]], [], [9, [7, "¾ el vanille-extract"], 10], []], "31": [[4, 5, 1, 2, 3], [6], [], [], [8, 9, 10, 11, 12, 13, 14], [], [16]], "32": [[0], [4, 6, 3, 5], [7, 8, 9, 10, 11, 12, 13], [14, 15, 16], [], [19], [20], [], [1, 17]], "33": [[], [0, 1, 2, 3, 4, 5, 7, 6], [], [9, 10], [], [], [12, 13]], "34": [[0], [2, 3, 4, 5, 6, 7, 8], [], [10], [11], [12, 13]]}
+const STAP={"4": [[0], [1, 2, 3, 4, 6], [8, 9], [5, 7, 10]], "5": [[0], [1, 2, 3, 4, 5], [6], [], [7, 8]], "6": [[0], [[6, "1 el"], 7, 11], [10, [6, "1 el"], [3, "3"]], [1, 2, [3, "5"]], [4, 8], [5, 9]], "7": [[0, 1, 2, 3], [4, [8, ""]], [[8, ""]], [7, [5, ""]], [[5, ""]], [6, 9]], "8": [[0, 4, 5, 6], [7], [10, 8, 9], [1, 2, 3], [], [11]], "9": [[0, 1], [], [2, 3], [4, 5], [6, 7], [8, 9]], "10": [[0, 1], [2, 3, 4], [5, 6, 7], [8], [], [9, 10, 11, 12]], "11": [[0], [1, 2], [3, 4, 6], [13, 12, 9, 10, 11, 14, 15], [7], [5]], "12": [[], [[0, "1 el"], 2, 3], [4, 1, 5], [6], [7, 8, [0, "1 el"], 9], [10], [11, 13]], "13": [[3, 5, 4], [0], [[1, "42½ g"]], [2, 8, [6, ""]], [7, [1, "42½ g"], [6, ""]], [9, 11, 12, 13]], "14": [[1, 8, 9, 11], [0, [3, ""]], [2], [[3, ""], 4], [5, 6, 7], [10, 12]], "15": [[4, 3], [7, 2, 5, 6, 10], [9, 8, 11], [13, 14, 15, 16, 17], [0], [19, 20], [21]], "16": [[1], [2, 3, 4], [7, 6, 8, 9], [10, 11, 12], [13, 14, 15, 16, 17], [], []], "17": [[3, 4, 5, 1, 2, 6, [17, ""]], [9, 8, 21, [17, ""]], [10, 19, 11], [12, 13, 20], [14, 15], [16, [17, ""], 22], []], "19": [[11, 12, 13, 14, 15, 16], [], [1], [2, 3], [5, 7, 8, 9, 6], [18]], "20": [[1, 2, 3], [0, 7, 8, 9], [4, 5, 6], [], [10], [15, 16, 12, 13], [14]], "21": [[1], [2, 3], [4, 5, 6, 7, 8, 9, 10, 11], [], [0, 12], [], []], "22": [[1, 2, 3, 4], [18], [13, 14, 6, 7, 8, 9, 10, 11], [12], [15, 16], [19], [], [20]], "23": [[], [1, 2, 3], [], [7, 5, 6, 9], [8, 10, 11], [[12, ""]], [], [[12, ""]]], "24": [[], [3, 6], [1, 5, 7, 8, 9, 2, 4], [], [], [14, 11, 12, 13], []], "25": [[1, 2, 3], [5, 6, 7, 4], [8], [10, 12, 11, 13, 14], [], [], [], [16, 17], []], "26": [[0, 1], [2], [3], [6], [4, 5], [7]], "27": [[], [1, 2, 3], [4, 5], [6, 7, 8, 9, 10, 11], [], [13, 14, 15, 16], [18]], "28": [[2, 1, 3], [4, 5, 6], [], [7, 8], [], [10], [11, 12], [13]], "29": [[], [3, 4, 5, 6, 7, 8, 9, 10], [1, 2], [11], [], [17, 18, 19, 13, 16, 14, 15], [], [22, 21, 23], [25, 26]], "30": [[], [5, 3], [0, 1, 2, 4, 6, [7, "¾ el"]], [], [9, [7, "¾ el"], 10], []], "31": [[4, 5, 1, 2, 3], [6], [], [], [8, 9, 10, 11, 12, 13, 14], [], [16]], "32": [[0], [4, 6, 3, 5], [7, 8, 9, 10, 11, 12, 13], [14, 15, 16], [], [19], [20], [], [1, 17]], "33": [[], [0, 1, 2, 3, 4, 5, 7, 6], [], [9, 10], [], [], [12, 13]], "34": [[0], [2, 3, 4, 5, 6, 7, 8], [], [10], [11], [12, 13]]}
 // Koppelt ingrediëntregels aan stappen op basis van woorden in de stap.
 // Wordt in de browser gebruikt voor ingrediënten die een variant toevoegt,
 // en in node om de vaste koppeling voor de basisrecepten te maken.
 const SM_STOP=new Set('g kg ml l liter dl cl el tl cm mm gram blik blikje blikjes blikken pak pakje pakjes zak zakje zakjes hand handen handje handjes snuf snufje takje takjes teen tenen bosje bosjes scheut scheutje scheutjes klont klontje klontjes klonten rol rollen plak plakken plakjes stuk stuks stukje stukjes kop kopje kopjes beker pot potje bol bollen vel vellen reep repen druppel druppels eetlepel eetlepels theelepel theelepels paar een eventueel wat flinke flink kleine klein grote groot middelgrote halve hele heel extra om in te voor de het van met naar smaak ongeveer à x × ca. ca circa zo nodig meer of en ook bakje bakjes doos doosje stengel stengels bol kluitje dun dunne dikke'.split(' '))
 const SM_ADJ=new Set('plantaardige plantaardig verse vers gedroogde gemalen geraspte fijne fijn grove grof droge ongezoete neutrale lauwe lauw koude koud zachte zacht gesmolten kruimige vloeibare warme warm biologische ongebrande gezouten ongezouten gehakte gepelde gekookte geschilde stevige zure zoete rijpe pure donkere lichte bruine witte rode gele groene zwarte fijngehakte geroosterde bevroren diepvries vegan gerookte gerookt gezoete kokend kokende heet hete ijskoud ijskoude volle halfvolle gemengde zongedroogde italiaanse franse griekse japanse oude jonge lichtbruine donkerbruine geweekte gewelde ontpitte zachtgekookte'.split(' '))
-const SM_BASE=['olie','melk','room','suiker','azijn','saus','bouillon','boter','bloem','poeder','pasta','siroop','sap','rasp','kaas','wijn','miso','gist','yoghurt','chocolade','deeg','water','noten','rozijnen','champignons','paddenstoelen','kruiden','peper','rijst','spijs','koffie','erwten','brood','vlokken','bonen','pompoen','blokjes','tomaten']
+const SM_BASE=['olie','melk','room','suiker','azijn','saus','bouillon','boter','bloem','poeder','pasta','siroop','sap','rasp','kaas','wijn','miso','gist','yoghurt','chocolade','deeg','water','noten','rozijnen','champignons','paddenstoelen','kruiden','peper','rijst','spijs','koffie','erwten','brood','vlokken','bonen','pompoen','blokjes','tomaten','blaadjes','blad','mosterd','aroma','extract','jam','schaafsel','gehakt','buisjes','peren']
 const smEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
 function smWords(t){
- t=t.toLowerCase().replace(/\([^)]*\)/g,' ').split(/,|;|:/)[0]
- return t.split(/\s+(?:of|en|met|zoals|voor|om)\s+/).map(p=>p.replace(/[\d½¼¾⅓⅔%.,]+/g,' ').split(/\s+/).filter(w=>w&&!SM_STOP.has(w)&&/[a-zà-ÿ]/.test(w)))
+ t=t.toLowerCase().replace(/\([^)]*\)/g,' ').split(/,\s|;|:/)[0]
+ return t.split(/\s+(?:of|en|met|zoals|voor|om|op|in|uit|naar|zonder|bij)\s+/).map(p=>p.replace(/[\d½¼¾⅓⅔%.,]+/g,' ').split(/\s+/).filter(w=>w&&!SM_STOP.has(w)&&/[a-zà-ÿ]/.test(w)))
 }
 function smKeys(t,plur){
  const keys=new Set()
@@ -3994,7 +4093,7 @@ function smKeys(t,plur){
   if(!n)return
   keys.add(n);if(sing[n])keys.add(sing[n]);if(plur&&plur[n])keys.add(plur[n])
   if(nouns.length>1)keys.add(nouns[0])
-  SM_BASE.forEach(b=>{if(n.endsWith(b)&&n.length>b.length+2){keys.add(b);const kop=n.slice(0,-b.length);if(kop.length>=4)keys.add(kop)}})
+  nouns.forEach(w=>{if(w.includes('-'))keys.add(w.split('-')[0]);SM_BASE.forEach(b=>{if(w.endsWith(b)&&w.length>b.length+2){keys.add(b);const kop=w.slice(0,-b.length);if(kop.length>=4)keys.add(kop)}})})
   const enkel=n.match(/^(.*[^aeiou])([aeiou])([^aeiou])en$/);if(enkel)keys.add(enkel[1]+enkel[2]+enkel[2]+enkel[3])
   if(['citroen','limoen','sinaasappel'].includes(n))['sap','rasp','schil'].forEach(x=>keys.add(n+x))
   if(nouns.length===2&&['rasp','sap','schil'].includes(nouns[0]))keys.add(nouns[1]+nouns[0])
@@ -4057,6 +4156,55 @@ function stapMap(r){
  })
  return r._stap=res
 }
+// Hoeveelheden komen in de tekst van de stap, direct achter het ingrediënt
+const HV_EENH='g|kg|ml|l|liter|el|tl|cm|blik|blikken|blikje|blikjes|blok|blokken|bakje|bakjes|pak|pakje|pot|potje|zakje|zakjes|teen|tenen|takje|takjes|bosje|bosjes|hand|handen|handje|handjes|snuf|snufje|scheutje|klont|klonten|klontje|rol|rollen|plakje|plakjes|vel|vellen|stuk|stuks|bol|bollen|druppels|kilo'
+const HV_RE=new RegExp('^((?:ca\\. )?(?:\\d[\\d,]*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛])(?:\\s(?:tot|à)\\s(?:\\d[\\d,]*[½¼¾]?|[½¼¾]))?)(?:\\s((?:(?:grote|kleine|flinke|middelgrote)\\s)?(?:'+HV_EENH+'))(?![a-zà-ÿ]))?')
+function hoeveelheid(t){
+ t=t.replace(/^eventueel\s+/,'')
+ let m=t.match(HV_RE)
+ if(m){let a=m[1]+(m[2]?' '+m[2]:'');const par=t.match(/\((\d[^)]*?\s(?:g|ml|kg))\)/);if(par&&!/^(g|ml|kg|el|tl)$/.test(m[2]||''))a+=' ('+par[1]+')';return a}
+ m=t.match(/^((?:een\s)?(?:snuf|snufje|handje|scheutje|scheut|klontje|beetje|paar takjes|hand))(?![a-zà-ÿ])/)
+ return m?m[1]:''
+}
+// Zoekt waar een ingrediënt in de staptekst staat: de vroegste vrije plek, of een plek die al een hoeveelheid heeft
+function smVind(regel,tekst,bezet){
+ const low=tekst.toLowerCase(),keys=smKeys(regel,plurals)
+ let vrij=null,vol=null
+ keys.forEach(k=>{const re=smRe(k);let m
+  while((m=re.exec(low))){
+   const a=m.index,b=a+m[0].length,isVrij=bezet.slice(a,b).every(x=>!x)
+   if(isVrij&&(!vrij||a<vrij[0]||(a===vrij[0]&&b>vrij[1])))vrij=[a,b]
+   if(!isVrij&&(!vol||a<vol[0]))vol=[a,b,bezet[a]]
+  }})
+ if(vrij){for(let j=vrij[0];j<vrij[1];j++)bezet[j]=vrij[1];return vrij}
+ return vol?[vol[0],vol[2],1]:null
+}
+const HV_STOP=/(?:\d[\d,½¼¾]*|[½¼¾])\s*(?:g|kg|ml|l|el|tl|cm)?\s*(?:[a-zà-ÿ’]+\s){0,2}$/i
+const HV_DEEL=/\b(?:halve|helft van (?:de|het)|rest van (?:de|het)|overige|een paar|wat|beetje)\s+(?:[a-zà-ÿ’]+\s)?$/i
+function stapTekst(r,i){
+ const f=measure(r)/r.base,t=stepLine(r,r.steps[i]),bezet=new Array(t.length).fill(0),zet=new Map(),rest=[]
+ ;(stapMap(r)[i]||[]).forEach(([k,txt])=>{
+  const regel=scaled(r.ingredients[k],f)
+  const delen=txt!=null?[[regel,txt?scaled(txt,f):'']]:regel.split(/\s+en\s+(?=[\d½¼¾]|een\s)/).map(d=>[d,hoeveelheid(d)])
+  delen.forEach(([deel,hv],n)=>{
+   if(!hv)return
+   const plek=smVind(deel,t,bezet)
+   if(!plek){if(txt==null&&n===0)rest.push(regel);return}
+   if(plek[2]){const e=zet.get(plek[1]);if(e&&!e.includes(hv))zet.set(plek[1],e+' + '+hv);return}
+   const voor=t.slice(Math.max(0,plek[0]-24),plek[0])
+   if(HV_STOP.test(voor)||(txt==null&&HV_DEEL.test(voor)))return
+   zet.set(plek[1],hv)
+  })
+ })
+ const lijst=[...zet].sort((a,b)=>b[0]-a[0])
+ let out=t
+ lijst.forEach(([p],n)=>{out=out.slice(0,p)+'\uE000'+n+'\uE001'+out.slice(p)})
+ const ids=concepts.filter(c=>c.re.test(r.steps[i])).map(c=>c.id)
+ let html=tijden(linkify(out,ids),i)
+ lijst.forEach(([p,hv],n)=>{html=html.replace('\uE000'+n+'\uE001',' <span class="hv">'+hv+'</span>')})
+ if(rest.length)html+=' <span class="hvRest">Je hebt nodig: '+rest.join(', ')+'.</span>'
+ return html
+}
 const hoeveel=t=>t.replace(/((?:\d[\d,]*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛])(?:\s(?:tot|à)\s(?:\d[\d,]*[½¼¾]?|[½¼¾]))?(?:\s(?:g|kg|ml|l|liter|el|tl|cm)(?![a-zà-ÿ]))?)/g,'<b>$1</b>')
 function stapBox(r,i){
  const f=measure(r)/r.base,list=stapMap(r)[i]||[]
@@ -4108,8 +4256,8 @@ function cook(r){
  const i=prefs.steps[r.id]||0,n=r.steps.length,done=i===n
  const keep=$('#cookPanel .cpBody')?.scrollTop
  const open=!done&&cpOpen()
- const tekst=done?'':tijden(linkify(stepLine(r,r.steps[i]),concepts.filter(c=>c.re.test(r.steps[i])).map(c=>c.id)),i)
- app.innerHTML='<section class="wrap cooking'+(open?' cpOpen':'')+'"><div class="rhead"><a class="back" href="'+fname(r)+'">'+icon('close')+'<span>Kookstand sluiten</span></a><div class="rtools"><button data-act="nood" aria-label="Noodlijn">'+icon('phone')+'<span class="lbl">Noodlijn</span></button><button data-act="tnew" aria-label="Eigen timer">'+icon('clock')+'<span class="lbl">Timer</span></button>'+themaKnop('kookThema')+''+(done?'':'<button data-act="peek" aria-controls="cookPanel" aria-expanded="'+open+'">'+icon('list')+'Ingrediënten</button>')+'</div></div><div id="tdSlot" aria-label="Timers"></div><div class="cookcard">'+(done?doneScreen(r):'<div class="tag">'+r.title+'</div><h2>Stap '+(i+1)+' van '+n+'</h2><div class="progress">'+r.steps.map((s,j)=>'<button data-act="jump" data-id="'+j+'" aria-label="Stap '+(j+1)+'" class="'+(j<=i?'active':'')+'"></button>').join('')+'</div><p aria-live="polite">'+tekst+'</p>'+stapBox(r,i)+cookKinker(r,i))+'<div class="cookfoot"><button class="secondary" data-act="prev" '+(!i?'disabled':'')+'>Vorige</button><button class="btn" data-act="'+(done?'finish':'next')+'">'+(done?'Terug naar recept':i===n-1?'Klaar':'Volgende stap')+'</button></div></div>'+(done?'':cookPanel(r))+'</section>'
+ const tekst=done?'':stapTekst(r,i)
+ app.innerHTML='<section class="wrap cooking'+(open?' cpOpen':'')+'"><div class="rhead"><a class="back" href="'+fname(r)+'">'+icon('close')+'<span><span class="lang">Kookstand </span>sluiten</span></a><div class="rtools"><button data-act="nood" aria-label="Noodlijn">'+icon('phone')+'<span class="lbl">Noodlijn</span></button><button data-act="tnew" aria-label="Kookwekker">'+icon('clock')+'<span class="lbl">Kookwekker</span></button>'+themaKnop('kookThema')+''+wakkerKnop(1)+''+(done?'':'<button data-act="peek" aria-controls="cookPanel" aria-expanded="'+open+'">'+icon('list')+'Ingrediënten</button>')+'</div></div><div id="tdSlot" aria-label="Timers"></div><div class="cookcard">'+(done?doneScreen(r):'<div class="tag">'+r.title+'</div><h2>Stap '+(i+1)+' van '+n+'</h2><div class="progress">'+r.steps.map((s,j)=>'<button data-act="jump" data-id="'+j+'" aria-label="Stap '+(j+1)+'" class="'+(j<=i?'active':'')+'"></button>').join('')+'</div><p aria-live="polite">'+tekst+'</p>'+cookKinker(r,i))+'<div class="cookfoot"><button class="secondary" data-act="prev" '+(!i?'disabled':'')+'>Vorige</button><button class="btn" data-act="'+(done?'finish':'next')+'">'+(done?'Terug naar recept':i===n-1?'Klaar':'Volgende stap')+'</button></div></div>'+(done?'':cookPanel(r))+'</section>'
  if(!done)cpMark(r,i,keep)
  tDraw()
 }
@@ -4166,31 +4314,57 @@ function tTick(){
  if(nieuw){tSave();tDraw()}
  else timers.forEach(t=>{const el=document.querySelector('.tChip[data-tid="'+t.id+'"] .tTijd');if(el&&!t.af)el.textContent=tFmt(tLeft(t))})
  const sec=Math.floor(Date.now()/1000)
- if(timers.some(t=>t.af&&Date.now()-t.klaarOp<60000)&&sec%3===0)tPiep()
+ if(timers.some(t=>t.af&&Date.now()-t.klaarOp<60000)&&sec%3===0){tPiep();if(sec%6===0)tTril()}
+}
+function tTril(){
+ try{if(navigator.vibrate&&navigator.vibrate([500,180,500,180,700]))return}catch{}
+ // iPhone: Safari kent geen trilfunctie; een switch-vinkje geeft op iOS 18 een tikje
+ try{let l=$('#tikje');if(!l){l=document.createElement('label');l.id='tikje';l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-200px;top:0;opacity:0';l.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.append(l)}
+  ;[0,160,320,700,860].forEach(d=>setTimeout(()=>l.click(),d))}catch{}
 }
 function tAf(t){
- tPiep()
- try{navigator.vibrate?.([400,200,400,200,400])}catch{}
+ tPiep();tTril()
  toast('Tijd! '+tNaam(t)+(t.eigen?'':' van '+t.titel.toLowerCase())+'.')
  const k=$('#kTalk')
  if(k&&view==='koken')k.innerHTML='<b>Ding!</b> De timer van '+esc(tNaam(t).toLowerCase())+' is klaar.'+(t.x?' Kijk even of het goed is.':'')
 }
 setInterval(tTick,1000)
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tTick()})
+let wkMin=10
+try{wkMin=+localStorage.getItem('rvj-wekker')||10}catch{}
 function tEigen(){
- popup('<div class="whyHead">'+kinker('idea',64)+'<div><small>Kookstand</small><h2>Eigen timer</h2></div></div><p>Voor iets wat niet in het recept staat, zoals de rijst ernaast.</p><form id="tForm" class="tForm"><label>Waarvoor<input name="naam" maxlength="30" placeholder="Bijvoorbeeld: rijst" autocomplete="off"></label><div class="tPresets">'+[1,3,5,10,15,20,30,45,60].map(m=>'<button type="button" class="secondary" data-act="tpreset" data-s="'+m*60+'">'+m+' min</button>').join('')+'</div><label>Of zelf aantal minuten<input name="min" type="number" min="1" max="600" inputmode="numeric" placeholder="12"></label><button class="btn">'+icon('clock',19)+'Start timer</button></form>')
+ const tik=Array.from({length:60},(_,m)=>{const a=m*6*Math.PI/180,l=m%5?7:14,r1=103,r2=r1-l;return '<line x1="'+(120+r1*Math.sin(a)).toFixed(1)+'" y1="'+(120-r1*Math.cos(a)).toFixed(1)+'" x2="'+(120+r2*Math.sin(a)).toFixed(1)+'" y2="'+(120-r2*Math.cos(a)).toFixed(1)+'" class="'+(m%5?'tk':'tk5')+'"/>'}).join('')
+ const getallen=[0,10,20,30,40,50].map(m=>{const a=m*6*Math.PI/180;return '<text x="'+(120+74*Math.sin(a)).toFixed(1)+'" y="'+(126-74*Math.cos(a)).toFixed(1)+'" class="wkNr">'+m+'</text>'}).join('')
+ popup('<div class="wekker"><div class="whyHead">'+kinker('idea',64)+'<div><small>Kookstand</small><h2>Kookwekker</h2></div></div><p class="wkHint">Draai aan de wekker en druk op start.</p>'
+  +'<div class="wkDial" id="wkDial" role="slider" tabindex="0" aria-label="Minuten" aria-valuemin="1" aria-valuemax="60"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="114" class="wkRand"/><path id="wkTaart" class="wkTaart"/>'+tik+getallen+'<g id="wkWijzer"><line x1="120" y1="120" x2="120" y2="28" class="wkStok"/><circle cx="120" cy="28" r="14" class="wkKnop"/></g><circle cx="120" cy="120" r="44" class="wkMidden"/><text x="120" y="126" class="wkGetal" id="wkGetal">10</text><text x="120" y="150" class="wkMin">min</text></svg></div>'
+  +'<div class="wkRij"><button type="button" class="secondary wkPm" data-act="wkmin" aria-label="Minuut minder">'+icon('minus',20)+'</button><button type="button" class="btn wkStart" data-act="wkstart">'+icon('clock',20)+'Start</button><button type="button" class="secondary wkPm" data-act="wkplus" aria-label="Minuut meer">'+icon('plus',20)+'</button></div></div>')
+ wkZet(wkMin)
+ const d=$('#wkDial')
+ const hoek=e=>{const b=d.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;return (Math.atan2(x,-y)*180/Math.PI+360)%360}
+ let slepen=false
+ const zet=e=>{let m=Math.round(hoek(e)/6);if(m===0||m===60)m=wkMin>30?60:1;else if(wkMin>=50&&m<=10)m=60;else if(wkMin<=10&&m>=50)m=1;wkZet(m)}
+ d.addEventListener('pointerdown',e=>{slepen=true;try{d.setPointerCapture(e.pointerId)}catch{};zet(e)})
+ d.addEventListener('pointermove',e=>{if(slepen)zet(e)})
+ d.addEventListener('pointerup',()=>slepen=false)
+ d.addEventListener('pointercancel',()=>slepen=false)
+ d.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowRight'){wkZet(wkMin+1);e.preventDefault()}if(e.key==='ArrowDown'||e.key==='ArrowLeft'){wkZet(wkMin-1);e.preventDefault()}if(e.key==='Enter')wkStart()})
 }
-function tEigenStart(s){
- const naam=($('#tForm [name=naam]')?.value||'').trim()||'Timer'
+function wkZet(m){
+ const oud=wkMin
+ wkMin=Math.max(1,Math.min(60,m))
+ const a=wkMin*6,rad=a*Math.PI/180,x=120+103*Math.sin(rad),y=120-103*Math.cos(rad)
+ $('#wkTaart')?.setAttribute('d',wkMin>=60?'M120 17a103 103 0 1 1-.01 0z':'M120 120L120 17A103 103 0 '+(a>180?1:0)+' 1 '+x.toFixed(1)+' '+y.toFixed(1)+'z')
+ $('#wkWijzer')?.setAttribute('transform','rotate('+a+' 120 120)')
+ const g=$('#wkGetal');if(g)g.textContent=wkMin
+ $('#wkDial')?.setAttribute('aria-valuenow',wkMin)
+ if(oud!==wkMin)try{navigator.vibrate?.(5)}catch{}
+}
+function wkStart(){
+ try{localStorage.setItem('rvj-wekker',wkMin)}catch{}
  modal.close()
- tStart({eigen:true,naam,s,x:60,rid:recipe?.id??null,slug:view==='koken'?recipe?.slug:null,titel:view==='koken'?recipe?.title:'',stap:-1,zin:naam})
+ const n=timers.filter(t=>t.eigen).length
+ tStart({eigen:true,naam:'Kookwekker'+(n?' '+(n+1):''),s:wkMin*60,x:60,rid:view==='koken'?recipe?.id:null,slug:view==='koken'?recipe?.slug:null,titel:view==='koken'?recipe?.title:'',stap:-1,zin:wkMin+' minuten'})
 }
-document.addEventListener('submit',e=>{
- if(e.target.id!=='tForm')return
- e.preventDefault()
- const m=+e.target.min.value
- if(m>0)tEigenStart(Math.round(m*60));else e.target.min.focus()
-})
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return
  const t=timers.find(x=>x.id===b.dataset.tid)
@@ -4204,7 +4378,9 @@ document.addEventListener('click',e=>{
   case 'tstop':if(t){timers=timers.filter(x=>x!==t);tSave();tDraw()}break
   case 'tplus':if(t){const s=t.x||60;t.af=false;t.end=Date.now()+s*1000;t.left=s;t.x=0;tSave();tDraw()}break
   case 'tnew':tEigen();break
-  case 'tpreset':tEigenStart(+b.dataset.s);break
+  case 'wkmin':wkZet(wkMin-1);break
+  case 'wkplus':wkZet(wkMin+1);break
+  case 'wkstart':wkStart();break
  }
 })
 window.addEventListener('hashchange',()=>setTimeout(tDraw))
